@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 import { Sky } from './vendor/Sky.js';
-import { makeMap } from './map.js?210df76a';
-import { loadScene, loadFile } from './unpack.js?210df76a';
-import { bake, surface } from './look.js?210df76a';
-import { makeDrive, kindOf } from './drive.js?210df76a';
-import { loadVehicles, choose, drivable, underneath, onlyShadow } from './vehicles.js?210df76a';
-import { makeSound } from './sound.js?210df76a';
-import { step as show, bytes, breathe, done, fail } from './loading.js?210df76a';
+import { makeMap } from './map.js?c810b574';
+import { loadScene, loadFile } from './unpack.js?c810b574';
+import { bake, surface } from './look.js?c810b574';
+import { makeDrive, kindOf } from './drive.js?c810b574';
+import { loadVehicles, choose, drivable, underneath, onlyShadow } from './vehicles.js?c810b574';
+import { makeSound } from './sound.js?c810b574';
+import { step as show, bytes, breathe, done, fail } from './loading.js?c810b574';
 
 const $ = id => document.getElementById(id), msg = $('msg');
 const R = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
@@ -310,12 +310,12 @@ const body = new THREE.Group(), parts = {};
   const limb = (x, y, r, a, b, c1, c2, foot) => { const j = new THREE.Group(); j.position.set(x, y, 0); body.add(j); mk(cap(r, a - r), c1, 0, -a / 2, 0, j); const k = new THREE.Group(); k.position.y = -a; j.add(k); mk(cap(r * .82, b - r), c2, 0, -b / 2, 0, k); if (foot) { const f = mk(cap(.048, .15), 0x22201e, 0, -b - .02, -.06, k); f.rotation.x = Math.PI / 2; } else mk(new THREE.SphereGeometry(.045, 12, 10), 0x9a6a4a, 0, -b - .02, 0, k); return [j, k]; };
   parts.l = limb(-.095, .9, .078, .42, .4, 0x2b3038, 0x2b3038, 1); parts.r = limb(.095, .9, .078, .42, .4, 0x2b3038, 0x2b3038, 1); parts.la = limb(-.235, 1.39, .05, .29, .25, 0x2f5d8a, 0x9a6a4a); parts.ra = limb(.235, 1.39, .05, .29, .25, 0x2f5d8a, 0x9a6a4a);
   scene.add(body); }
-const PLACES = [[29, -36, -.12], [-1.5, 117, -.24], [69, 133, 2.92], [19.5, -8, 1.2], [-60, 92, -.45], [73, -544, 1.48], [-352, -1147, 1.8], [103, -1477, -.2], [1993, -1797, -.75], [499, -1688, .19], [208.3, -2291.8, 0]]; // x, z, yaw
+const PLACES = [[29, -36, -.12], [-1.5, 117, -.24], [69, 133, 2.92], [19.5, -8, 1.2], [-60, 92, -.45], [73, -544, 1.48], [-352, -1147, 1.8], [103, -1477, -.2], [1993, -1797, -.75], [499, -1688, .19], [208.3, -2291.8, 0], [1276.5, -2524.9, 1.32], [-1284.5, -3601.5, 1.16]]; // x, z, yaw
 const keys = {}, me = V3(29, .17, -36); let yaw = -.12, pitch = -.04, third = true, speed = 0, phase = 0, face = yaw, playing = false, camD = 3.4;
 const go = n => { drive.exit(true); me.set(PLACES[n][0], 0, PLACES[n][1]); push(me); me.y = level(me.x, me.z); yaw = face = PLACES[n][2]; pitch = -.04; dirty = true; if (fly) { me.y += 30; pitch = -.32; lift = 0; vel.set(0, 0, 0); } };
 
 // ------------------------------------------------------------- flying
-const vel = V3(), want = V3(), AIR = 16, AIR_FAST = 55, TOP = 350, SIDE = 700, WEST = 860, NORTH = 3360, EAST = 2380; let lift = 0;
+const vel = V3(), want = V3(), AIR = 16, AIR_FAST = 55, TOP = 350, SIDE = 700, WEST = 1560, NORTH = 3880, EAST = 2380; let lift = 0;
 const free = (x, z) => { if (!allowed(x, z) || inside(meta.shore, x, z) || meta.solids.some(p => inside(p, x, z))) return false; const p = { x, z }; push(p); return Math.hypot(p.x - x, p.z - z) < .01; };
 function land() { // nearest open ground below: never on a roof, in a wall or in the lake
   const p0 = { x: me.x, z: me.z }; keepIn(p0); const x0 = p0.x, z0 = p0.z;

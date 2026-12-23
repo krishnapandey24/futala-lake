@@ -1,6 +1,6 @@
 # Futala Lake walk
 
-A walkable 3D model of Futala Lake, Seminary Hills Road, Surendragarh and Bal Udyan in Nagpur. It runs in the browser.
+A walkable 3D model of Futala Lake, Seminary Hills Road, Surendragarh, Bal Udyan and Katol Road (Gittikhadan Chowk to the Katol Naka toll) in Nagpur. It runs in the browser.
 
 **Play: https://krishnapandey24.github.io/futala-lake/** (computer with keyboard and mouse)
 
