@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Futala Lake walk</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#aebfcb;font:15px/1.5 -apple-system,system-ui,sans-serif;color:#fff}
+canvas{display:block;outline:none}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 0 9vh 7vw;background:linear-gradient(0deg,rgba(18,24,26,.82),rgba(18,24,26,.12) 75%);cursor:pointer}
+#start[hidden]{display:none}
+h1{font-size:46px;line-height:1.1;font-weight:650;margin:0 0 10px}
+#msg{font-size:19px;margin:0 0 22px}
+dl{display:grid;grid-template-columns:auto auto;gap:4px 20px;margin:0}dt{font-weight:600}dd{margin:0;opacity:.88}
+#openmap{margin-top:20px;padding:9px 18px;font:inherit;font-weight:600;color:#1d2624;background:#fff;border:0;border-radius:8px;cursor:pointer}#openmap:hover{background:#f1e6da}#openmap:focus-visible{outline:3px solid #ffb98a}
+#credit{position:fixed;left:14px;bottom:10px;font-size:11px;opacity:.7;color:#fff;pointer-events:none}#start[hidden]~#credit{display:none}
+#tip{position:fixed;left:14px;top:12px;max-width:70vw;font-size:14px;text-shadow:0 1px 3px #000a;pointer-events:none}
+#start:not([hidden])~#tip{display:none}
+#pos{position:fixed;right:14px;bottom:10px;font-size:13px;text-shadow:0 1px 3px #000a;font-variant-numeric:tabular-nums;pointer-events:none}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head>
+<body><div id="start"><h1>Futala Lake</h1><p id="msg" role="status">Loading…</p>
+<dl><dt>W A S D or arrows</dt><dd>Walk</dd><dt>Shift</dt><dd>Run</dd><dt>Mouse</dt><dd>Look around</dd><dt>F</dt><dd>Fly, or land again</dd><dt>E and Q</dt><dd>Up and down while flying</dd><dt>V</dt><dd>First or third person</dd><dt>T</dt><dd>Afternoon or sunset</dd><dt>M</dt><dd>Map: click a place to go there</dd><dt>0 to 9</dt><dd>Jump to a place</dd><dt>G</dt><dd>Jump to Gittikhadan Road</dd><dt>Esc</dt><dd>Release the mouse</dd></dl><button id="openmap">Open the map</button></div>
+<small id="credit">Map data © OpenStreetMap contributors, Overture Maps</small><div id="tip">F to fly, M for the map</div><div id="pos"></div><script type="module" src="game.js"></script></body></html>
