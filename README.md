@@ -4,6 +4,24 @@ A walkable 3D model of Futala Lake, Seminary Hills Road, Surendragarh and Bal Ud
 
 **Play: https://krishnapandey24.github.io/futala-lake/** (computer with keyboard and mouse)
 
-W A S D to walk, Shift to run, F to fly, M for the map, T for sunset.
+W A S D to walk, Shift to run, F to fly, M for the map, T for sunset. Walk up to a vehicle and press E to drive it, H for the horn, N for sound on or off.
 
 A personal, non-commercial project. House fronts, colours and signs are approximate. Map data © OpenStreetMap contributors and Overture Maps Foundation. Drawn with [three.js](https://threejs.org).
+
+## Credits
+
+Vehicle models, made lighter and adapted for the game:
+
+- Maruti Swift ([source](https://sketchfab.com/3d-models/none-e044b2bf74c34dbbba73be7abfdd9593), CC BY-NC-SA) and Hyundai Creta ([source](https://sketchfab.com/3d-models/none-fa88bbdbe0df406b8eab167b9591d2f2), CC BY-NC) by Ddiaz Design
+- Maruti Dzire ([source](https://sketchfab.com/3d-models/none-95451c00cb2d48778f67d798167e7237)) and Maruti Ertiga ([source](https://sketchfab.com/3d-models/none-4f14afac3ac44ec4a2fb153e18452f8b)) by BHP3D, CC BY
+- TVS Jupiter ([source](https://sketchfab.com/3d-models/none-ec06d06938f24660bb244712ac82f1ad)) by Shyam Barange, CC BY
+- Auto rickshaw by Nirmal.Justin on Sketchfab, CC BY
+- Tata Nexon from [Blendkit](https://www.blendkit.com/asset-gallery-detail/266af5fb-dbd5-40e7-94c6-f780c6158231), Bajaj Pulsar by [raobott](https://sketchfab.com/3d-models/none-8a76e4c77c46435ca5371ee10ed2956e)
+
+Sounds, cut and turned into loops:
+
+- Auto rickshaw by kalhan ([1](https://freesound.org/s/261055/), [2](https://freesound.org/s/261158/)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Cars: [Hyundai Kona](https://freesound.org/p/45205/) by KVV Audio, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Scooters: [CPI scooter](https://freesound.org/s/97159/) by loljames, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- Asian koel: [XC1029034](https://xeno-canto.org/1029034) by Ujjal Kishor De, CC BY-SA
+- Free recordings (CC0) from freesound.org by Athul_PR, kyles, Calcuttan, SukritSen, ganiket, laughatlantic, 3bagbrew, Singular_Estudio, Dengue800 and johnnydekk

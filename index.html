@@ -4,7 +4,7 @@
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#aebfcb;font:15px/1.5 -apple-system,system-ui,sans-serif;color:#fff}
 canvas{display:block;outline:none}
-#start{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 0 9vh 7vw;cursor:pointer}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 0 max(9vh,96px) 7vw;cursor:pointer}
 #start[hidden]{display:none}
 h1{font-size:46px;line-height:1.1;font-weight:650;margin:0 0 10px}
 #msg{font-size:19px;margin:0 0 22px}
@@ -28,21 +28,23 @@ h1{font-size:46px;line-height:1.1;font-weight:650;margin:0 0 10px}
 #steps b{font-weight:400}#steps span{opacity:.85;font-variant-numeric:tabular-nums}
 #again{margin:0 0 22px;padding:9px 18px;font:inherit;font-weight:600;color:#1d2624;background:#fff;border:0;border-radius:8px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#bar::after,#steps li.now::before{animation-duration:4s}}
-@media (max-height:760px){#start{padding-bottom:7vh}h1{font-size:34px}#msg{margin-bottom:12px}#load{margin-bottom:14px}dl{font-size:13px;gap:1px 16px}}
+@media (max-height:760px){#start{padding-bottom:84px}h1{font-size:34px}#msg{margin-bottom:12px}#load{margin-bottom:14px}dl{font-size:13px;gap:1px 16px}}
 @media (max-height:560px){#start:not(.ready) dl{display:none}}
 dl{display:grid;grid-template-columns:auto auto;gap:4px 20px;margin:0}dt{font-weight:600}dd{margin:0;opacity:.88}
 #openmap{margin-top:20px;padding:9px 18px;font:inherit;font-weight:600;color:#1d2624;background:#fff;border:0;border-radius:8px;cursor:pointer}#openmap:hover{background:#f1e6da}#openmap:focus-visible{outline:3px solid #ffb98a}
-#credit{position:fixed;left:14px;bottom:10px;font-size:11px;opacity:.7;color:#fff;pointer-events:none}#start[hidden]~#credit{display:none}
+#credit{position:fixed;left:7vw;right:14px;bottom:10px;font-size:10.5px;line-height:1.4;opacity:.7;color:#fff;pointer-events:none}#start[hidden]~#credit{display:none}
 #tip{position:fixed;left:14px;top:12px;max-width:70vw;font-size:14px;text-shadow:0 1px 3px #000a;pointer-events:none}
-#start:not([hidden])~#tip{display:none}
+#start:not([hidden])~#tip,#start:not([hidden])~#use,#start:not([hidden])~#speed{display:none}
+#use,#speed{position:fixed;left:50%;transform:translateX(-50%);pointer-events:none;text-shadow:0 1px 3px #000a}#use[hidden],#speed[hidden]{display:none}
+#use{bottom:13vh;padding:7px 14px;border-radius:8px;background:rgba(18,24,26,.72);font-weight:600;text-shadow:none}#speed{bottom:22px;font-size:40px;line-height:1;font-weight:650;font-variant-numeric:tabular-nums}#speed small{font-size:15px;font-weight:500}
 #pos{position:fixed;right:14px;bottom:10px;font-size:13px;text-shadow:0 1px 3px #000a;font-variant-numeric:tabular-nums;pointer-events:none}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head>
 <body><div id="start"><div id="photo"></div><h1>Futala Lake</h1><p id="msg" role="status">Starting…</p><button id="again" onclick="location.reload()">Try again</button>
 <div id="load"><div><span id="pct">0%</span>&nbsp;</div><div id="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
 <ul id="steps"><li><b>Download the map and houses</b><span></span></li><li><b>Unpack them</b><span></span></li><li><b>Build streets and houses</b><span></span></li><li><b>Plant trees and place shops</b><span></span></li><li><b>Switch on the sun</b><span></span></li></ul></div>
-<dl><dt>W A S D or arrows</dt><dd>Walk</dd><dt>Shift</dt><dd>Run</dd><dt>Mouse</dt><dd>Look around</dd><dt>F</dt><dd>Fly, or land again</dd><dt>E and Q</dt><dd>Up and down while flying</dd><dt>V</dt><dd>First or third person</dd><dt>T</dt><dd>Afternoon or sunset</dd><dt>M</dt><dd>Map: click a place to go there</dd><dt>0 to 9</dt><dd>Jump to a place</dd><dt>G</dt><dd>Jump to Gittikhadan Road</dd><dt>Esc</dt><dd>Release the mouse</dd></dl><button id="openmap">Open the map</button></div>
-<small id="credit">Map data © OpenStreetMap contributors, Overture Maps</small><div id="tip">F to fly, M for the map</div><div id="pos"></div><script>// anything that goes wrong before the game runs, for example an old browser
+<dl><dt>W A S D or arrows</dt><dd>Walk</dd><dt>Shift</dt><dd>Run</dd><dt>Mouse</dt><dd>Look around</dd><dt>E</dt><dd>Get in or on a vehicle, and out again</dd><dt>H</dt><dd>Horn, while driving</dd><dt>N</dt><dd>Sound on or off</dd><dt>F</dt><dd>Fly, or land again</dd><dt>E and Q</dt><dd>Up and down while flying</dd><dt>V</dt><dd>First or third person</dd><dt>T</dt><dd>Afternoon or sunset</dd><dt>M</dt><dd>Map: click a place to go there</dd><dt>0 to 9</dt><dd>Jump to a place</dd><dt>G</dt><dd>Jump to Gittikhadan Road</dd><dt>Esc</dt><dd>Release the mouse</dd></dl><button id="openmap">Open the map</button></div>
+<small id="credit">Map data © OpenStreetMap contributors, Overture Maps<br>Vehicles: Ddiaz Design, BHP3D, Blendkit, raobott, Shyam Barange, Nirmal.Justin. Sounds: kalhan, loljames, KVV Audio and others on freesound.org, Ujjal Kishor De on xeno-canto.org</small><div id="tip">F to fly, M for the map</div><div id="pos"></div><div id="use" role="status" hidden></div><div id="speed" hidden>0<small> km/h</small></div><script>// anything that goes wrong before the game runs, for example an old browser
 const stuck = t => { const s = document.getElementById('start'); if (s.classList.contains('ready') || s.classList.contains('failed')) return; s.classList.add('failed'); document.getElementById('msg').textContent = t; };
 addEventListener('error', e => stuck(e.target?.tagName === 'SCRIPT' ? 'The game did not load. Check your internet connection.' : /webgl/i.test(e.message || '') ? 'This browser cannot show 3D graphics. Try an up-to-date Chrome, Edge or Safari on a computer.' : 'Something went wrong while loading.'), true);
-addEventListener('unhandledrejection', () => stuck('Something went wrong while loading.'));</script><script type="module" src="game.js?635c2ff6"></script></body></html>
+addEventListener('unhandledrejection', () => stuck('Something went wrong while loading.'));</script><script type="module" src="game.js?210df76a"></script></body></html>

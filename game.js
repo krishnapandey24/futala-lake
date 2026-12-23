@@ -1,9 +1,12 @@
 import * as THREE from 'three';
 import { Sky } from './vendor/Sky.js';
-import { makeMap } from './map.js?635c2ff6';
-import { loadScene } from './unpack.js?635c2ff6';
-import { bake, surface } from './look.js?635c2ff6';
-import { step as show, bytes, breathe, done, fail } from './loading.js?635c2ff6';
+import { makeMap } from './map.js?210df76a';
+import { loadScene, loadFile } from './unpack.js?210df76a';
+import { bake, surface } from './look.js?210df76a';
+import { makeDrive, kindOf } from './drive.js?210df76a';
+import { loadVehicles, choose, drivable, underneath, onlyShadow } from './vehicles.js?210df76a';
+import { makeSound } from './sound.js?210df76a';
+import { step as show, bytes, breathe, done, fail } from './loading.js?210df76a';
 
 const $ = id => document.getElementById(id), msg = $('msg');
 const R = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
@@ -196,10 +199,12 @@ const palmMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.
 // ------------------------------------------------------------- instances shown by distance
 let fly = false; const sets = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = V3(0, 1, 0);
 function instances(list, parts) { // parts: {geo, mat, from, to, shadow}
-  const m = list.map(([x, y, z, r, s]) => M.compose(V3(x, y, z), Q.setFromAxisAngle(UP, r), V3(s, s, s)).clone());
+  const m = list.map(([x, y, z, r, s, lean, , nose = 0]) => M.compose(V3(x, y, z), lean || nose ? Q.setFromEuler(new THREE.Euler(lean, r, nose, 'YZX')) : Q.setFromAxisAngle(UP, r), V3(s, s, s)).clone());
   for (const p of parts) {
-    const i = new THREE.InstancedMesh(p.geo, p.mat, list.length); i.castShadow = !!p.shadow; i.receiveShadow = p.receive !== false; i.frustumCulled = false; i.count = 0; scene.add(i); sets.push({ i, m, list, a: p.from || 0, b: p.to, wide: p.wide });
+    const i = new THREE.InstancedMesh(p.geo, p.mat, list.length); i.castShadow = !!p.shadow; i.receiveShadow = p.receive !== false; i.frustumCulled = false; i.count = 0; scene.add(i); sets.push({ i, m, list, a: p.from || 0, b: p.to, wide: p.wide, quick: p.quick });
+    if (list[0]?.[6]) i.setColorAt(0, list[0][6]);
   }
+  return sets.at(-1);
 }
 const away = b => Math.hypot(Math.max(b.min.x - me.x, 0, me.x - b.max.x), Math.max(b.min.z - me.z, 0, me.z - b.max.z), Math.max(0, me.y - b.max.y));
 function trim() { // less detail far away; called when the viewer has moved a few metres
@@ -207,10 +212,10 @@ function trim() { // less detail far away; called when the viewer has moved a fe
   for (const d of detail) { const near = !d.sq || squares.get(d.sq).near; d.m.visible = near; if (!near) continue;
     const r = away(d.b), k = r > FAR[2] ? 3 : r > FAR[1] ? 2 : r > FAR[0] ? 1 : 0; if (k !== d.now) { d.now = k; d.g.setDrawRange(0, d.n[k]); } }
 }
-function refresh(x, z) {
+function refresh(x, z, quick = false) { // quick: only the vehicles, whose finest detail reaches a few metres
   const up = fly ? (me.y - H(x, z)) ** 2 : 0; // height counts as distance too
-  for (const s of sets) { let n = 0; const air = d => fly && d === 130 ? 230 : d, a = air(s.a) ** 2, b = (air(s.b) * (fly && s.wide ? 2.5 : 1)) ** 2; // detailed trees reach farther from the air
-    s.list.forEach((l, k) => { const d = (l[0] - x) ** 2 + (l[2] - z) ** 2 + up; if (d >= a && d < b) s.i.setMatrixAt(n++, s.m[k]); }); s.i.count = n; s.i.visible = n > 0; s.i.instanceMatrix.needsUpdate = true; }
+  for (const s of sets) { if (quick && !s.quick) continue; let n = 0; const air = d => fly && d === 130 ? 230 : d, a = air(s.a) ** 2, b = (air(s.b) * (fly && s.wide ? 2.5 : 1)) ** 2; // detailed trees reach farther from the air
+    s.list.forEach((l, k) => { const d = (l[0] - x) ** 2 + (l[2] - z) ** 2 + up; if (d >= a && d < b) { if (l[6]) s.i.setColorAt(n, l[6]); s.i.setMatrixAt(n++, s.m[k]); } }); if (s.i.instanceColor) s.i.instanceColor.needsUpdate = true; s.i.count = n; s.i.visible = n > 0; s.i.instanceMatrix.needsUpdate = true; }
 }
 // undergrowth: low leafy clumps, thinner with distance
 function bush(h, w, tint) {
@@ -233,6 +238,18 @@ for (const [n, k] of kinds.entries()) { show(3, .1 + .4 * n / kinds.length); awa
   l.forEach(({ t, r }, k) => i.setMatrixAt(k, new THREE.Matrix4().makeScale(r, 1, r).setPosition(t[0], H(t[0], t[1]), t[1]))); scene.add(i);
 }
 const paint = surface('none', { roughness: .38 }), RANGE = { 'Shop signs': 110, 'Water tanks': 380, Vehicles: 230, 'Street furniture': 330 };
+// is the point inside this outline? Long outlines (the road network has over 100,000 corners) are sorted into 4 m strips once, so that only the edges at the same height are looked at
+const strips = new WeakMap();
+function sorted(r) { const m = new Map(); for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] !== r[j][1]) for (let k = Math.floor(Math.min(r[i][1], r[j][1]) / 4), e = Math.floor(Math.max(r[i][1], r[j][1]) / 4); k <= e; k++) (m.get(k) || m.set(k, []).get(k)).push(r[i], r[j]); strips.set(r, m); return m; }
+function inside(r, x, z) {
+  let c = false; if (r.length < 40) { for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > z) !== (r[j][1] > z) && x < (r[j][0] - r[i][0]) * (z - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; }
+  const e = (strips.get(r) || sorted(r)).get(Math.floor(z / 4)); if (e) for (let i = 0; i < e.length; i += 2) { const a = e[i], b = e[i + 1]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c;
+}
+const level = (x, z) => H(x, z) + step0(x, z), step0 = (x, z) => meta.prom.some(p => inside(p, x, z)) ? .17 : meta.plaza.some(p => inside(p, x, z)) ? .12 : meta.paths.some(p => inside(p[0], x, z) && !p.slice(1).some(h => inside(h, x, z))) ? .15 : .03;
+/** How a vehicle stands on sloping ground: height, nose up or down, and for wide ones the tilt to the side. The same as while driving (drive.js) */
+const standing = (k, x, z, h) => { const c = Math.cos(h), e = -Math.sin(h), r = k.base / 2, W = k.size[1], a = level(x + c * r, z + e * r), b = level(x - c * r, z - e * r); return [(a + b) / 2, Math.atan2(a - b, k.base), k.bike ? 0 : Math.atan2(H(x + e * W, z - c * W) - H(x - e * W, z + c * W), 2 * W)]; };
+const models = await loadVehicles(f => loadFile(`vehicles/${f}`), breathe), real = new Map(models.map(m => [m, []]));
+const parked = new Map(), spotOf = (x, z) => `${x.toFixed(2)},${z.toFixed(2)}`; // which picture belongs to which parked vehicle
 built = 0; for (const p of meta.props) {
   show(3, .5 + .4 * ++built / meta.props.length); await breathe();
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(f32(p.p).slice(), 3)); g.setAttribute('normal', new THREE.BufferAttribute(f32(p.n).slice(), 3)); g.setAttribute('color', new THREE.BufferAttribute(u8(p.c), 4, true));
@@ -242,15 +259,14 @@ built = 0; for (const p of meta.props) {
     const w = (b.max.x - b.min.x) / 2, h = b.max.y - b.min.y, d = new THREE.CylinderGeometry(w * .8, w * .96, h, 8, 1).translate((b.max.x + b.min.x) / 2, b.min.y + h / 2, (b.max.z + b.min.z) / 2); d.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(d.attributes.position.count * 4).map((_, i) => i % 4 === 3 ? 1 : m[i % 4] / c.count), 4));
     instances(p.inst, [{ geo: g, mat: paint, to: 60, shadow: true }, { geo: d, mat: paint, from: 60, to: RANGE[p.group], shadow: true, wide: true }]); continue;
   }
-  instances(p.inst, [{ geo: g, mat: paint, to: RANGE[p.group], shadow: !p.text, wide: true }]);
+  if (p.group === 'Vehicles' && /^(car[^CD]?|scooter|auto)$/.test(p.name)) { // the real models take the places of the plain ones
+    for (const [x, , z, h] of p.inst) { const c = choose(p.name, x, z), l = real.get(c.m), [y, nose, roll] = standing(c.m.k, x, z, h); c.nose = nose; c.roll = roll; parked.set(spotOf(x, z), { real: c, list: l, n: l.length, y, h }); l.push([x, y, z, h, 1, c.lean + roll, c.colour, nose, roll]); } continue;
+  }
+  const set = instances(p.inst, [{ geo: g, mat: paint, to: RANGE[p.group], shadow: !p.text, wide: true }]);
+  if (p.group === 'Vehicles') p.inst.forEach((q, n) => parked.set(spotOf(q[0], q[2]), { set, n, y: q[1], h: q[3] }));
 }
-// is the point inside this outline? Long outlines (the road network has over 100,000 corners) are sorted into 4 m strips once, so that only the edges at the same height are looked at
-const strips = new WeakMap();
-function sorted(r) { const m = new Map(); for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] !== r[j][1]) for (let k = Math.floor(Math.min(r[i][1], r[j][1]) / 4), e = Math.floor(Math.max(r[i][1], r[j][1]) / 4); k <= e; k++) (m.get(k) || m.set(k, []).get(k)).push(r[i], r[j]); strips.set(r, m); return m; }
-function inside(r, x, z) {
-  let c = false; if (r.length < 40) { for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > z) !== (r[j][1] > z) && x < (r[j][0] - r[i][0]) * (z - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; }
-  const e = (strips.get(r) || sorted(r)).get(Math.floor(z / 4)); if (e) for (let i = 0; i < e.length; i += 2) { const a = e[i], b = e[i + 1]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c;
-}
+for (const [m, list] of real) if (list.length) instances(list, [{ geo: m.geo.whole, mat: m.dress(m.geo.whole), to: m.k.near || 12, quick: true }, { geo: m.geo.lod1, mat: onlyShadow, to: m.k.near || 12, shadow: true, receive: false, quick: true }, { geo: m.geo.lod1, mat: m.skin, from: m.k.near || 12, to: 45, shadow: true, quick: true }, { geo: m.geo.lod2, mat: m.skin, from: 45, to: RANGE.Vehicles, shadow: true, wide: true, quick: true }]);
+for (const [m, list] of real) if (list.length) { const u = underneath(m), size = new THREE.Matrix4().makeScale(...u.s).setPosition(u.x, .012, 0), s = instances(list.map(l => l), [{ geo: u.g, mat: u.mat, to: 70, receive: false, quick: true }]); s.list = list; s.m = list.map(l => M.compose(V3(l[0], l[1], l[2]), Q.setFromEuler(new THREE.Euler(l[8], l[3], l[7], 'YZX')), V3(1, 1, 1)).clone().multiply(size)); s.i.renderOrder = 1; }
 const box = r => r.reduce((b, [x, z]) => [Math.min(b[0], x), Math.min(b[1], z), Math.max(b[2], x), Math.max(b[3], z)], [1e9, 1e9, -1e9, -1e9]);
 const hard = [...meta.roads, ...meta.paths, ...meta.prom.map(p => [p]), ...meta.plaza.map(p => [p]), [meta.shore], ...meta.solids.map(p => [p])].map(p => ({ p, b: box(p[0]) }));
 const hardAt = new Map(), HC = 40; for (const h of hard) for (let i = Math.floor(h.b[0] / HC); i <= Math.floor(h.b[2] / HC); i++) for (let j = Math.floor(h.b[1] / HC); j <= Math.floor(h.b[3] / HC); j++) { const k = i * 5000 + j; (hardAt.get(k) || hardAt.set(k, []).get(k)).push(h); } // what lies in each 40 m square
@@ -264,7 +280,8 @@ function paved(x, z) { return (hardAt.get(Math.floor(x / HC) * 5000 + Math.floor
 
 // ------------------------------------------------------------- what you can and cannot walk through
 const CELL = 8, grid = new Map(), key = (x, z) => Math.floor(x / CELL) * 5000 + Math.floor(z / CELL);
-const store = (o, x0, z0, x1, z1) => { for (let i = Math.floor(x0 / CELL); i <= Math.floor(x1 / CELL); i++) for (let j = Math.floor(z0 / CELL); j <= Math.floor(z1 / CELL); j++) { const k = i * 5000 + j; (grid.get(k) || grid.set(k, []).get(k)).push(o); } };
+let log = null; // while set, notes where shapes are stored, so that a vehicle's own shape can be taken out again
+const store = (o, x0, z0, x1, z1) => { for (let i = Math.floor(x0 / CELL); i <= Math.floor(x1 / CELL); i++) for (let j = Math.floor(z0 / CELL); j <= Math.floor(z1 / CELL); j++) { const k = i * 5000 + j; (grid.get(k) || grid.set(k, []).get(k)).push(o); if (log) log.push([k, o]); } };
 const RAD = .34, pad = RAD + .1;
 const seg = (a, b, tall) => store({ a, b, tall }, Math.min(a[0], b[0]) - pad, Math.min(a[1], b[1]) - pad, Math.max(a[0], b[0]) + pad, Math.max(a[1], b[1]) + pad);
 const ring = (p, tall) => p.forEach((q, i) => { const n = p[(i + 1) % p.length]; if (q[0] !== n[0] || q[1] !== n[1]) seg(q, n, tall); });
@@ -272,7 +289,8 @@ const disc = (x, z, r) => store({ x, z, r }, x - r - pad, z - r - pad, x + r + p
 const slab = (x, z, h, l, w) => { const c = Math.cos(h), s = -Math.sin(h); ring([[l, w], [l, -w], [-l, -w], [-l, w]].map(([a, b]) => [x + a * c - b * s, z + a * s + b * c])); };
 meta.solids.forEach(p => ring(p, true)); ring(meta.shore);
 meta.posts.forEach(p => disc(p[0], p[1], .16)); meta.trees.forEach(t => { if ((Math.abs(t[0]) < 460 && Math.abs(t[1]) < 460) || treeOff(t) < 60) disc(t[0], t[1], .3 * t[3]); });
-meta.cars.forEach(([x, z, h, k]) => k === 'scooter' ? slab(x, z, h, .8, .2) : slab(x, z, h, k === 'auto' ? 1.2 : k === 'truck' ? 2.7 : k === 'bus' ? 3.6 : 1.95, k === 'auto' ? .66 : k === 'truck' ? 1 : k === 'bus' ? 1.05 : .84));
+const vehicleShape = (x, z, h, k, size) => { log = []; if (size) slab(x, z, h, size[0] - .06, size[1] - (size[1] < .5 ? .1 : 0)); else if (k === 'scooter') slab(x, z, h, .8, .2); else slab(x, z, h, k === 'auto' ? 1.2 : k === 'truck' ? 2.7 : k === 'bus' ? 3.6 : 1.95, k === 'auto' ? .66 : k === 'truck' ? 1 : k === 'bus' ? 1.05 : .84); const l = log; log = null; return l; };
+const vehicles = []; meta.cars.forEach(([x, z, h, kind]) => { const p = parked.get(spotOf(x, z)), k = p?.real?.m.k || kindOf(kind), cells = vehicleShape(x, z, h, kind, p?.real && k.size); if (k && p) vehicles.push({ x, z, h: p.h, kind, k, cells, set: p.set, n: p.n, y: p.y, real: p.real, list: p.list }); });
 meta.stalls.forEach(([x, z, h]) => slab(x, z, h, .62, 1.05)); meta.benches.forEach(([x, z, h]) => slab(x, z, h, .22, .85));
 const nearest = (o, x, z) => { if (o.r !== undefined) return [o.x, o.z, o.r]; const dx = o.b[0] - o.a[0], dz = o.b[1] - o.a[1], t = Math.max(0, Math.min(1, ((x - o.a[0]) * dx + (z - o.a[1]) * dz) / (dx * dx + dz * dz))); return [o.a[0] + dx * t, o.a[1] + dz * t, 0]; };
 function push(p) {
@@ -283,7 +301,6 @@ function push(p) {
 const side = (a, b, x, z) => (b[0] - a[0]) * (z - a[1]) - (b[1] - a[1]) * (x - a[0]);
 const crossed = (x0, z0, x1, z1) => [key(x0, z0), key(x1, z1)].some(k => (grid.get(k) || []).some(o => o.a && side(o.a, o.b, x0, z0) * side(o.a, o.b, x1, z1) < 0 && side([x0, z0], [x1, z1], ...o.a) * side([x0, z0], [x1, z1], ...o.b) < 0)); // did this step go through a wall
 const gap = (x, z) => Math.min(9, ...(grid.get(key(x, z)) || []).map(o => { const q = nearest(o, x, z); return Math.hypot(x - q[0], z - q[1]) - q[2]; })); // room around a point; stops you being squeezed through a wall in a narrow gap
-const level = (x, z) => H(x, z) + step0(x, z), step0 = (x, z) => meta.prom.some(p => inside(p, x, z)) ? .17 : meta.plaza.some(p => inside(p, x, z)) ? .12 : meta.paths.some(p => inside(p[0], x, z) && !p.slice(1).some(h => inside(h, x, z))) ? .15 : .03;
 
 // ------------------------------------------------------------- the person you control
 const body = new THREE.Group(), parts = {};
@@ -294,8 +311,8 @@ const body = new THREE.Group(), parts = {};
   parts.l = limb(-.095, .9, .078, .42, .4, 0x2b3038, 0x2b3038, 1); parts.r = limb(.095, .9, .078, .42, .4, 0x2b3038, 0x2b3038, 1); parts.la = limb(-.235, 1.39, .05, .29, .25, 0x2f5d8a, 0x9a6a4a); parts.ra = limb(.235, 1.39, .05, .29, .25, 0x2f5d8a, 0x9a6a4a);
   scene.add(body); }
 const PLACES = [[29, -36, -.12], [-1.5, 117, -.24], [69, 133, 2.92], [19.5, -8, 1.2], [-60, 92, -.45], [73, -544, 1.48], [-352, -1147, 1.8], [103, -1477, -.2], [1993, -1797, -.75], [499, -1688, .19], [208.3, -2291.8, 0]]; // x, z, yaw
-const me = V3(29, .17, -36); let yaw = -.12, pitch = -.04, third = true, speed = 0, phase = 0, face = yaw, playing = false, camD = 3.4;
-const go = n => { me.set(PLACES[n][0], 0, PLACES[n][1]); push(me); me.y = level(me.x, me.z); yaw = face = PLACES[n][2]; pitch = -.04; dirty = true; if (fly) { me.y += 30; pitch = -.32; lift = 0; vel.set(0, 0, 0); } };
+const keys = {}, me = V3(29, .17, -36); let yaw = -.12, pitch = -.04, third = true, speed = 0, phase = 0, face = yaw, playing = false, camD = 3.4;
+const go = n => { drive.exit(true); me.set(PLACES[n][0], 0, PLACES[n][1]); push(me); me.y = level(me.x, me.z); yaw = face = PLACES[n][2]; pitch = -.04; dirty = true; if (fly) { me.y += 30; pitch = -.32; lift = 0; vel.set(0, 0, 0); } };
 
 // ------------------------------------------------------------- flying
 const vel = V3(), want = V3(), AIR = 16, AIR_FAST = 55, TOP = 350, SIDE = 700, WEST = 860, NORTH = 3360, EAST = 2380; let lift = 0;
@@ -306,7 +323,7 @@ function land() { // nearest open ground below: never on a roof, in a wall or in
   return false;
 }
 function setFly(b) {
-  if (b === fly || (!b && !land())) return; fly = b; speed = 0; vel.set(0, 0, 0); shownX = 1e9;
+  if (b) drive.exit(true); if (b === fly || (!b && !land())) return; fly = b; speed = 0; vel.set(0, 0, 0); shownX = 1e9;
   if (fly) { lift = me.y + 28; pitch = Math.min(pitch, -.3); } else { lift = 0; pitch = -.04; face = yaw; me.y = Math.min(me.y, H(me.x, me.z) + 3); }
   noteUntil = 1;
 }
@@ -318,9 +335,20 @@ function flyStep(dt) {
   me.x = Math.max(-WEST, Math.min(EAST, me.x)); me.z = Math.max(-NORTH, Math.min(SIDE, me.z)); me.y = Math.max(H(me.x, me.z) + 1.7, Math.min(TOP, me.y));
   body.visible = false; camera.position.copy(me); camera.lookAt(me.x - Math.sin(yaw) * cp, me.y + Math.sin(pitch), me.z - Math.cos(yaw) * cp);
 }
+let lookedAt = 0; // when the mouse last moved
+const drive = makeDrive({ scene, camera, me, body, parts, keys, vehicles, H, level, keepIn, allowed, crossed, nearest, land, free, playing: () => playing, third: () => third, idle: () => (performance.now() - lookedAt) / 1000,
+  yaw: a => a === undefined ? yaw : yaw = a, pitch: a => a === undefined ? pitch : pitch = a,
+  around: (x, z, r, f) => { for (let i = Math.floor((x - r) / CELL); i <= Math.floor((x + r) / CELL); i++) for (let j = Math.floor((z - r) / CELL); j <= Math.floor((z + r) / CELL); j++) for (const o of grid.get(i * 5000 + j) || []) f(o); },
+  wall: (x, z) => (grid.get(key(x, z)) || []).some(o => { if (!o.tall) return false; const q = nearest(o, x, z); return Math.hypot(x - q[0], z - q[1]) < .3; }),
+  take: o => { if (o.real) { const m = drivable(o.real.m, o.real.colour); m.position.set(o.x, o.y, o.z); m.rotation.set(o.real.lean + o.real.roll, o.h, o.real.nose, 'YZX'); o.list[o.n] = [1e9, 0, 1e9, 0, 1]; shownX = 1e9; return m; }
+    const m = new THREE.Mesh(o.set.i.geometry, paint); m.castShadow = m.receiveShadow = true; m.position.set(o.x, o.y, o.z); m.rotation.y = o.h; o.set.list[o.n] = [1e9, 0, 1e9, 0, 1]; shownX = 1e9; return m; }, // from the parked pictures into a thing of its own
+  block: o => vehicleShape(o.x, o.z, o.h, o.kind, o.real && o.k.size), unblock: l => l.forEach(([k, o]) => { const c = grid.get(k); c.splice(c.indexOf(o), 1); }),
+  changed: o => { $('speed').hidden = !o; speed = 0; vel.set(0, 0, 0); if (o) say(o.k.bike ? 'W go, S brake, A D steer, Space back brake, H horn, E get off' : 'W go, S brake and reverse, A D steer, Space handbrake, H horn, E get out'); else { yaw = face = Math.atan2(Math.sin(yaw), Math.cos(yaw)); noteUntil = 1; } } });
+{ const m = new THREE.Mesh(vehicles.find(o => o.set).set.i.geometry, paint); m.visible = false; m.castShadow = m.receiveShadow = true; scene.add(m); } // so that the first ride starts without a pause
+let quickX = 1e9, quickZ = 1e9;
 let reach = 65;
 function follow() { // things that move with the viewer: detail nearby, shadows, sky
-  if (Math.hypot(me.x - shownX, me.z - shownZ, fly ? me.y - shownY : 0) > 7) { shownX = me.x; shownZ = me.z; shownY = me.y; refresh(me.x, me.z); trim(); }
+  if (Math.hypot(me.x - shownX, me.z - shownZ, fly ? me.y - shownY : 0) > 7) { shownX = me.x; shownZ = me.z; shownY = me.y; refresh(me.x, me.z); trim(); quickX = me.x; quickZ = me.z; } else if (Math.hypot(me.x - quickX, me.z - quickZ) > 2) { quickX = me.x; quickZ = me.z; refresh(me.x, me.z, true); }
   const g0 = H(me.x, me.z), h = fly ? me.y - g0 : 0, r = h < 12 ? 65 : h < 45 ? 130 : 260, sc = sun.shadow.camera; // wider, softer shadows higher up
   if (r !== reach) { reach = r; sc.left = sc.bottom = -r; sc.right = sc.top = r; sc.far = 420 + (r - 65) * 2.5; sc.updateProjectionMatrix(); sun.shadow.normalBias = .05 * r / 65; }
   const near = h < 12 ? .08 : h < 45 ? .4 : 1.2; if (camera.near !== near) { camera.near = near; camera.updateProjectionMatrix(); }
@@ -340,18 +368,19 @@ function openView() { // look the way that is open farthest
   return best[1];
 }
 function jumpTo(x, z) { // walking: the nearest open ground; flying: the same height above the new place. Returns how far off the click it had to go
-  if (x < -WEST || x > EAST || z < -NORTH || z > SIDE) return false; const from = [me.x, me.y, me.z], up = me.y - H(me.x, me.z); me.x = x; me.z = z; vel.set(0, 0, 0); lift = 0; speed = 0;
+  if (x < -WEST || x > EAST || z < -NORTH || z > SIDE) return false; drive.exit(true); const from = [me.x, me.y, me.z], up = me.y - H(me.x, me.z); me.x = x; me.z = z; vel.set(0, 0, 0); lift = 0; speed = 0;
   if (fly) me.y = H(x, z) + Math.max(30, up); else { if (!roomy(x, z) && !land()) { me.set(...from); return false; } me.y = level(me.x, me.z); yaw = face = openView(); pitch = -.04; }
   shownX = 1e9; dirty = true; return Math.hypot(me.x - x, me.z - z);
 }
 const map = makeMap({ meta, edge: EDGE, places: PLACES, here: () => ({ x: me.x, z: me.z, yaw }), jump: (x, z) => x === null ? go(z) : jumpTo(x, z), closed: far => { begin(); if (far > 12) say(`You can't walk there, so this is the nearest street (${Math.round(far)} m away). Press F to fly.`); } });
 function openMap() { if (!ready) return; for (const k in keys) keys[k] = false; playing = false; map.show(); $('start').hidden = true; if (document.pointerLockElement) document.exitPointerLock(); }
-const keys = {}, WALK = 1.6, RUN = 5.2;
-addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey) return; if (map.isOpen()) { if (e.code === 'KeyM' || e.code === 'Escape') { map.hide(); begin(); } return; } if (e.code === 'KeyM' && !e.repeat) { openMap(); return; } keys[e.code] = true; if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault(); if (e.repeat || !playing) return; if (e.code === 'KeyF') setFly(!fly); if (e.code === 'KeyV') third = !third; if (e.code === 'KeyT') { sunset = !sunset; setTime(); } if (/^Digit[0-9]$/.test(e.code)) go((+e.code.slice(5) + 9) % 10); if (e.code === 'KeyG') go(10); });
+const sound = makeSound({ me, H, camera, keys, trees: meta.trees, shore: meta.shore, paved, load: f => loadFile('sounds/' + f), playing: () => playing, third: () => third, flying: () => fly, airspeed: () => vel.length(), sunset: () => sunset, phase: () => phase, speed: () => speed, current: () => drive.current(), drive: () => drive.state });
+const WALK = 1.6, RUN = 5.2;
+addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey) return; if (map.isOpen()) { if (e.code === 'KeyM' || e.code === 'Escape') { map.hide(); begin(); } return; } if (e.code === 'KeyM' && !e.repeat) { openMap(); return; } keys[e.code] = true; if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault(); if (e.repeat || !playing) return; if (e.code === 'KeyF') setFly(!fly); if (e.code === 'KeyE' && !fly) { if (drive.current()) drive.exit(); else drive.enter(); } if (e.code === 'KeyV') third = !third; if (e.code === 'KeyT') { sunset = !sunset; setTime(); } if (/^Digit[0-9]$/.test(e.code)) go((+e.code.slice(5) + 9) % 10); if (e.code === 'KeyG') go(10); if (e.code === 'KeyN') say(sound.toggle() ? 'Sound on' : 'Sound off, N to switch it on'); });
 addEventListener('keyup', e => { keys[e.code] = false; }); addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 const el = renderer.domElement; let drag = false;
-const look = e => { yaw -= Math.max(-150, Math.min(150, e.movementX)) * .0023; pitch = Math.max(-1.2, Math.min(1.2, pitch - Math.max(-150, Math.min(150, e.movementY)) * .0021)); };
-const begin = () => { if (!ready) return; playing = true; $('start').hidden = true; try { el.requestPointerLock()?.catch?.(() => {}); } catch { } };
+const look = e => { lookedAt = performance.now(); yaw -= Math.max(-150, Math.min(150, e.movementX)) * .0023; pitch = Math.max(-1.2, Math.min(1.2, pitch - Math.max(-150, Math.min(150, e.movementY)) * .0021)); };
+const begin = () => { if (!ready) return; playing = true; sound.start(); $('start').hidden = true; try { el.requestPointerLock()?.catch?.(() => {}); } catch { } };
 $('start').addEventListener('click', begin); $('openmap').addEventListener('click', e => { e.stopPropagation(); openMap(); }); el.addEventListener('pointerdown', () => { drag = true; if (document.pointerLockElement !== el) begin(); }); addEventListener('pointerup', () => drag = false);
 addEventListener('pointermove', e => { if (document.pointerLockElement === el || (drag && playing)) look(e); });
 document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && !map.isOpen()) { playing = false; msg.textContent = 'Click to keep walking'; $('start').hidden = false; } });
@@ -359,6 +388,7 @@ document.addEventListener('pointerlockchange', () => { if (!document.pointerLock
 let shownX = 1e9, shownZ = 1e9, shownY = 0, ready = false, fps = 60, slow = 0; const v = V3(), eye = V3(), tgt = V3();
 function step(dt) {
   if (fly) { flyStep(dt); follow(); return; }
+  if (drive.current()) { if (drive.step(dt)) { follow(); return; } }
   const f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0), s = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0), moving = playing && (f || s);
   const goal = moving ? (keys.ShiftLeft || keys.ShiftRight ? RUN : WALK) : 0; speed += (goal - speed) * Math.min(1, dt * 9);
   if (moving) { v.set(s * Math.cos(yaw) - f * Math.sin(yaw), 0, -s * Math.sin(yaw) - f * Math.cos(yaw)).normalize(); const w = Math.atan2(-v.x, -v.z); let d = w - face; d = Math.atan2(Math.sin(d), Math.cos(d)); face += d * Math.min(1, dt * 11); }
@@ -382,12 +412,14 @@ function step(dt) {
 let last = performance.now(), tick = 0, turn = 0;
 sun.shadow.autoUpdate = false; const draw = () => { if (!(turn++ & 1)) sun.shadow.needsUpdate = true; renderer.render(scene, camera); }; // the sun's nearby shadows are redrawn every second frame
 function loop(now) {
-  requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; if (noteUntil && now > noteUntil) { noteUntil = 0; $('tip').textContent = fly ? FLYTIP : 'F to fly, M for the map'; } if (map.isOpen()) return; clock.value += dt; step(dt); draw();
+  requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; if (noteUntil && now > noteUntil) { noteUntil = 0; $('tip').textContent = fly ? FLYTIP : drive.current() ? 'E to get out' : 'F to fly, M for the map'; } if (map.isOpen()) { sound.step(dt); return; } clock.value += dt; step(dt); draw(); sound.step(dt);
   if (raw < .5) fps += (1 / Math.max(raw, .001) - fps) * .04;
+  if (drive.current()) $('speed').firstChild.data = drive.speed();
+  if (tick % 10 === 0 && !fly) { const o = drive.offer(); if (o !== undefined) { $('use').hidden = !o; if (o) $('use').textContent = o.k.bike ? `E: ride the ${o.k.name}` : `E: drive the ${o.k.name}`; } } else if (fly) $('use').hidden = true;
   if (++tick % 20 === 0) { const [la, lo] = meta.origin; $('pos').textContent = `${(la - me.z / 110740).toFixed(5)}, ${(lo + me.x / 103800).toFixed(5)}  ·  ${fly ? Math.round(me.y - H(me.x, me.z)) + ' m up  ·  ' : ''}${Math.round(fps)} fps`; if (!document.hidden && ready && fps < 38 && ratio > .85) { if (++slow > 6) { ratio = Math.max(.8, ratio - .2); renderer.setPixelRatio(ratio); slow = 0; } } else slow = 0; }
 }
 show(3, 1); show(4, .1, 'last step, a few seconds'); msg.textContent = 'Almost ready…'; await breathe(0);
 setTime(); step(.016); await renderer.compileAsync(scene, camera); show(4, .6); await breathe(0); draw(); draw(); // the first picture sends everything nearby to the graphics chip
 ready = true; done();
-window.game = { map, openMap, jumpTo, me, H, level, allowed, onRoad, setFly, camera, flying: () => fly, go, keys, step, push, grid, renderer, scene, sunset: b => { sunset = b; setTime(); }, view: b => third = b, aim: (y, p = -.04) => { yaw = face = y; pitch = p; }, play: b => { playing = b; $('start').hidden = b; }, stats: () => ({ fps: Math.round(fps), ratio, tris: renderer.info.render.triangles, calls: renderer.info.render.calls }), draw };
+window.game = { drive, sound, map, openMap, jumpTo, me, H, level, allowed, onRoad, setFly, camera, flying: () => fly, go, keys, step, push, grid, renderer, scene, sunset: b => { sunset = b; setTime(); }, view: b => third = b, aim: (y, p = -.04) => { yaw = face = y; pitch = p; }, play: b => { playing = b; $('start').hidden = b; }, stats: () => ({ fps: Math.round(fps), ratio, tris: renderer.info.render.triangles, calls: renderer.info.render.calls }), draw };
 requestAnimationFrame(loop);
