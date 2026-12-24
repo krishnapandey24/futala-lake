@@ -1,10 +1,10 @@
 // Surendragarh main road, north-east side, stops 518 to 525: from the pink house beside the leaning pole to the boutique building beside Mona Kirana.
 // Corners were measured from two cameras each (east and north in metres of the map). See surendra_a.js for how to read it.
 // The map's terrain falls away behind this side of the road; the real ground there is level, so it is built up here with ramps.
-import { line, fillRect } from './exact.js?b189b400';
-import { makeView } from './trace.js?b189b400';
-import { board, patch, dot, figure, pushp, goods } from './surendra_a.js?b189b400';
-import { kit } from './surendra_e.js?b189b400';
+import { line, fillRect } from './exact.js?423d292d';
+import { makeView } from './trace.js?423d292d';
+import { board, patch, dot, figure, pushp, goods } from './surendra_a.js?423d292d';
+import { kit } from './surendra_e.js?423d292d';
 
 const CAM = { 517: [21.1692033, 79.0475759], 518: [21.1692676, 79.0475082], 519: [21.169342, 79.0474373], 520: [21.1694082, 79.0473722], 521: [21.1694766, 79.0473054], 522: [21.1695386, 79.0472319], 523: [21.1695963, 79.0471572], 524: [21.1696542, 79.047085], 525: [21.1697784, 79.0469376], 526: [21.1698383, 79.0468664], 527: [21.169896, 79.0467883], 528: [21.1699448, 79.0466967], 529: [21.1699547, 79.0466052], 530: [21.1699505, 79.046511], 531: [21.1699576, 79.046411], 532: [21.1699701, 79.0463126], 533: [21.1699856, 79.046218], 534: [21.1699939, 79.04612], 535: [21.1700095, 79.046023] };
 const HEAD = { 517: 44, 518: 44, 519: 44, 520: 44, 521: 44, 522: 43, 523: 43, 524: 43, 525: 43, 526: 43, 527: 27, 528: 17, 529: 17, 530: 10, 531: 4, 532: 4, 533: 4, 534: 4, 535: 4 };

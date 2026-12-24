@@ -1,12 +1,13 @@
 // Playing together: joins the server's world to the game. Who is here, where they are, and who sits in which vehicle. Without a server none of this does anything, and the game is played alone.
 import * as THREE from 'three';
-import { SERVER } from './config.js?b189b400';
-import { player, again } from './login.js?b189b400';
-import { MOVING } from './protocol.js?b189b400';
-import { connect } from './client.js?b189b400';
-import { makeTrack } from './track.js?b189b400';
-import { makeAvatars } from './avatar.js?b189b400';
-import { modelOf, seatAt, seatsOf } from './seats.js?b189b400';
+import { SERVER } from './config.js?423d292d';
+import { player, again } from './login.js?423d292d';
+import { grant, may, REFUSED, words } from './rights.js?423d292d';
+import { MOVING } from './protocol.js?423d292d';
+import { connect } from './client.js?423d292d';
+import { makeTrack } from './track.js?423d292d';
+import { makeAvatars } from './avatar.js?423d292d';
+import { modelOf, seatAt, seatsOf } from './seats.js?423d292d';
 const r2 = v => Math.round(v * 100) / 100, r3 = v => Math.round(v * 1000) / 1000, FAST = 80; // m/s: quicker than anything here moves, so it was a jump
 
 /** g: scene, camera, me, drive, heli, say, wear, spread, mode() → 'w' or 'f', face(), yaw(), pitch(), away(), horn(), third() */
@@ -24,15 +25,16 @@ export function makeTogether(g) {
   // ---- what the server says
   const on = {
     welcome(m) {
-      id = m.you; g.wear(m.col, id); const first = !was0; was0 = true; if (first) g.spread(); folk.clear(); for (const p of m.players) join(p); const cur = mine(), told = new Set();
+      id = m.you; grant(m.can); g.wear(m.col, id); const first = !was0; was0 = true; if (first) g.spread(); folk.clear(); for (const p of m.players) join(p); const cur = mine(), told = new Set();
       for (const c of m.cars) { const o = find(c.v); if (!o) continue; told.add(o); if (o === cur && !c.who.includes(id)) { Object.assign(o, { who: c.who, turns: c.n }); } else seats(c); }
       if (cur && !cur.who?.includes(id)) net.say({ t: 'sit', v: num(cur), m: model(cur), c: poseNow(cur) }); // I got in while the line was down
       for (const o of [...all, H]) if (!told.has(o) && o !== cur) { o.who = o === H ? [null] : null; if (o === H) { if (heli.moved()) heli.home0(); } else if (o.home && o.moved !== false) drive.rest(o, o.home); } list();
     },
+    can(m) { const { more, less } = grant(m.can); g.say([more.length && `You may now: ${words(more)}`, less.length && `You may no longer: ${words(less)}`].filter(Boolean).join('. ')); },
     join(p) { join(p); g.say(`${p.id} joined`); list(); }, left({ id: q }) { folk.delete(q); g.say(`${q} left`); list(); },
     gone({ id: q }) { const p = folk.get(q); if (p) p.gone = true; list(); }, back({ id: q }) { const p = folk.get(q); if (p) p.gone = false; list(); },
     u({ l }) { const now = performance.now(); for (const [q, s] of l) { const p = folk.get(q); if (p) hear(p, s, now); } },
-    seats, no({ v, why }) { const o = find(v); if (o && o === mine()) { if (why === 'full' || why === 'moving') g.say(why === 'full' ? 'No other seat is free' : 'Wait until it stands still'); if (!o.who?.includes(id)) leaveNow(o); } else g.say({ full: 'Every seat is taken', moving: 'Wait until it stops' }[why] || 'You cannot get in now'); asked = null; },
+    seats, no({ v, why }) { const o = find(v); if (o && o === mine()) { if (why === 'full' || why === 'moving') g.say(why === 'full' ? 'No other seat is free' : 'Wait until it stands still'); if (!o.who?.includes(id)) leaveNow(o); } else g.say({ full: 'Every seat is taken', moving: 'Wait until it stops', rights: REFUSED }[why] || 'You cannot get in now'); asked = null; },
   }; let was0 = false;
   const leaveNow = o => { if (o === H) heli.exit(true); else drive.exit(true); };
   function join(p) { folk.set(p.id, { id: p.id, col: p.col, gone: p.gone, track: makeTrack([3]), x: 0, y: 0, z: 0, face: 0 }); if (p.s) hear(folk.get(p.id), p.s, performance.now()); }
@@ -47,7 +49,7 @@ export function makeTogether(g) {
   // ---- what the player does
   const link = () => net?.live();
   function use() { // E
-    if (heli.on()) { heli.exit(); return; } if (drive.current()) { drive.exit(); return; } const o = drive.closest() || (heli.near() ? H : null); if (!o) return;
+    if (heli.on()) { heli.exit(); return; } if (drive.current()) { drive.exit(); return; } const o = drive.closest() || (heli.near() ? H : null); if (!o) return; if (o === H && !may('heli')) { g.say(REFUSED); return; }
     if (!link()) { if (o === H ? !others(H) : !others(o)) o === H ? heli.enter() : drive.enter(o); return; } if (full(o)) { g.say(o === H ? `${names(o)[0]} is flying it` : 'Every seat is taken'); return; }
     asked = o; net.say({ t: 'sit', v: num(o), m: model(o), c: poseNow(o) });
   }

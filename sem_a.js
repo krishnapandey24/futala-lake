@@ -1,9 +1,9 @@
 // Seminary Hills Road, section A: Veterinary Square to the gate recess with the yellow guard house, stops 1000 to 1024 (November 2025). semAL is the south side, semAR the north side.
 // Places are metres on the map (east, north), measured by crossing the lines of sight of neighbouring stops; heights are metres above the middle of the road. See exact.js, trace.js and sem_road.js.
-import { fillRect, line } from './exact.js?b189b400';
-import { board, patch, dot, figure } from './surendra_a.js?b189b400';
-import { kit } from './surendra_e.js?b189b400';
-import { L, R, MID, beside } from './sem_road.js?b189b400';
+import { fillRect, line } from './exact.js?423d292d';
+import { board, patch, dot, figure } from './surendra_a.js?423d292d';
+import { kit } from './surendra_e.js?423d292d';
+import { L, R, MID, beside } from './sem_road.js?423d292d';
 
 const K = '1E1E20', GUL = ['5E8A34', '6E9C3C', '7FAE48', '4C7429', '8DBA52'], WEED = ['5F7F38', '748F46', '4F6E30', '86964E', '6A7A3A'], DARK = ['3F5E2A', '4A6C30', '587C38', '35502A'], STICK = ['8E7A5E', '7E6C54', '9A8868', '6E5E4A'], PACK = ['C8452E', 'E0B23A', '3A6AB0', '4A8A4A', 'E6E2D8', 'B83A6A', 'D8763A', '4E3630'];
 const midY = x => { for (let i = 1; i < MID.length; i++) if (x >= MID[i][0]) { const [a, b] = [MID[i - 1], MID[i]]; return b[1] + (a[1] - b[1]) * (x - b[0]) / (a[0] - b[0]); } return MID.at(-1)[1]; };

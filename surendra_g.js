@@ -1,9 +1,9 @@
 // Surendragarh main street, west side of the south end, stops 19.5 to 27. See surendra_a.js for how to read it.
 // Corners were measured from two Street View cameras each (M: a measured point -> the map); black = pictures 26 and 27 have a black bar at the left.
-import { fillRect, line } from './exact.js?b189b400';
-import { makeView, POLES } from './trace.js?b189b400';
-import { board, patch, dot, figure, goods } from './surendra_a.js?b189b400';
-import { kit } from './surendra_e.js?b189b400';
+import { fillRect, line } from './exact.js?423d292d';
+import { makeView, POLES } from './trace.js?423d292d';
+import { board, patch, dot, figure, goods } from './surendra_a.js?423d292d';
+import { kit } from './surendra_e.js?423d292d';
 
 const CAM = { 195: [21.1684406, 79.0484373], 20: [21.1685796, 79.0484035], 205: [21.168662, 79.0484344], 21: [21.1687466, 79.0484611], 215: [21.1688355, 79.0484897], 22: [21.1689239, 79.0485108], 225: [21.1690135, 79.0485349], 23: [21.1691024, 79.0485511], 235: [21.1691963, 79.0485597], 24: [21.1692851, 79.0485656], 25: [21.1693747, 79.0485748], 26: [21.1694642, 79.048586], 265: [21.1695567, 79.0485709], 27: [21.1696473, 79.0485701] };
 const HEAD = { 195: 265, 20: 280, 205: 285, 21: 285, 215: 285, 22: 282, 225: 282, 23: 280, 235: 280, 24: 275, 25: 272, 26: 268, 265: 267, 27: 265 };

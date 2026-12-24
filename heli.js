@@ -2,7 +2,7 @@
 // Everything is modelled here in code. Sizes come from a dimensioned drawing of the Mi-8; place, heading, windows, lettering and paint from Street View (November 2025), see docs/how-we-built-it.md.
 // Own axes: nose along +x, up +y, right-hand side +z, the origin on the ground under the rotor mast. In the drawing s is metres behind the tip of the nose, so x = MAST - s.
 import * as THREE from 'three';
-import { surface } from './look.js?b189b400';
+import { surface } from './look.js?423d292d';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t), RAD = Math.PI / 180, MAST = 5.55;
 const lin = (r, g, b) => { const c = new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace); return [c.r, c.g, c.b]; };
@@ -407,7 +407,7 @@ export function makeHeli(g) {
     /** For the others: where it is, how fast the rotor turns, whether it stands */
     pose: () => [s.x, s.y, s.z, s.h, s.pitch, s.roll, s.rpm, speed(), s.load, (s.landed ? 1 : 0) + (s.perched ? 2 : 0)],
     /** Someone else flies it (b), or has got out; c: where it stands then */
-    guest(b, c) { if (b === guest) { if (!b && c && !on) this.follow(c); return; } guest = b; if (b) { used = true; if (cells) { g.unblock(cells); cells = null; } } else { if (c) this.follow(c); s.vx = s.vy = s.vz = 0; if (!on) { if (cells) g.unblock(cells); settle(); } } moved = true; },
+    guest(b, c) { if (b === guest) { if (!b && c && !on) { this.follow(c); s.vx = s.vy = s.vz = 0; if (!cells) settle(); } return; } guest = b; if (b) { used = true; if (cells) { g.unblock(cells); cells = null; } } else { if (c) this.follow(c); s.vx = s.vy = s.vz = 0; if (!on) { if (cells) g.unblock(cells); settle(); } } moved = true; },
     follow(c) { [s.x, s.y, s.z, s.h, s.pitch, s.roll, s.rpm, , s.load] = c; const l = Math.round(c[9]); s.landed = !!(l & 1); s.perched = !!(l & 2); s.to = null; s.hit = 0; moved = true; },
     /** Back on its stand, as at the start */
     home0() { if (on) return; if (cells) g.unblock(cells); Object.assign(s, { x: PAD.x, y: home.road + PAD.lift, z: PAD.z, h: HEAD, pitch: PAD.nose, roll: 0, rpm: 0, vx: 0, vy: 0, vz: 0, landed: true, perched: true, to: null, phase: PARKED.turn }); used = guest = false; settle(); moved = true; }, state: s, model: body, home, roofs, on: () => on, speed: () => Math.round(speed() * 3.6),
@@ -416,6 +416,6 @@ export function makeHeli(g) {
       if (guest) { show(dt); return false; } if (!on) { if (s.rpm > 0) { s.rpm = Math.max(0, s.rpm - dt / 9 * (.25 + s.rpm)); s.load *= Math.exp(-dt * 2); if (!s.rpm) { s.phase = PARKED.turn + Math.round((s.phase - PARKED.turn) / 1.2566) * 1.2566; } } rest(dt); show(dt); moved = false; return false; }
       if ((scan -= dt) < 0) { if (roofs.work(s.x, s.z, 260, 3)) scan = .4; } const h = s.h; fly(dt); if (s.landed) rest(dt); if (leaving && s.landed && speed() < .5 && out()) { show(dt); return false; } me.set(s.x, s.y + 1, s.z); show(dt); look(dt, s.h - h); return true; },
     /** The line of help at the bottom, and the speed; often */
-    signs(car) { if (on) { const q = $('speed'); q.firstChild.data = Math.round(speed() * 3.6); q.lastElementChild.textContent = ` km/h · ${Math.max(0, Math.round(s.landed ? 0 : s.y - Math.max(g.H(s.x, s.z), -.95)))} m up`; return; } const w = !car && near(); if (w !== shown) { shown = w; if (w) $('use').textContent = 'E: fly the helicopter'; if (w || !car) $('use').hidden = !w; } },
+    signs(car) { if (on) { const q = $('speed'); q.firstChild.data = Math.round(speed() * 3.6); q.lastElementChild.textContent = ` km/h · ${Math.max(0, Math.round(s.landed ? 0 : s.y - Math.max(g.H(s.x, s.z), -.95)))} m up`; return; } const w = !car && near() && g.may(); if (w !== shown) { shown = w; if (w) $('use').textContent = 'E: fly the helicopter'; if (w || !car) $('use').hidden = !w; } },
   };
 }

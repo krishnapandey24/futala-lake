@@ -22,7 +22,7 @@ export const MODELS = [
   { file: 'bullet', name: 'Royal Enfield Bullet 350', of: 'scooter', share: 0, colours: [BLACK, BLACK, 0x4a0d12, BLACK, 0x3d4347], k: { ...BIKE, size: [1.05, .34], top: kmh(110), acc: 2.9, grip: 6, seat: [-.27, .80, 0], eye: [-.12, 1.54, 0] } },
   { file: 'auto', name: 'auto rickshaw', of: 'auto', share: 1, colours: [WHITE], k: { open: true, size: [1.28, .66], top: 15, acc: 1.6, brake: 5.5, back: 2.5, lock: .7, grip: 6, seat: [.28, .70, 0], eye: [.42, 1.36, 0], cam: [5.2, 1.7], glass: .14 } },
 ];
-import { KNOWN } from './known.js?b189b400'; // vehicles whose model and colour are written down from Street View
+import { KNOWN } from './known.js?423d292d'; // vehicles whose model and colour are written down from Street View
 const LETTER = { W: WHITE, K: BLACK, S: SILVER, R: RED };
 const STEER = { splendor: [[.905, .855], [-.301, .555]], shine: [[.945, .945], [-.31, .642]], activa: [[.90, .95], [-.36, .72]], pulsar: [[1.064, .717], [-.53, 1]], bullet: [[1.03, .845], [-.452, .892]] }; // steering axis on the photo: a point and the direction
 

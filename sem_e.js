@@ -1,9 +1,9 @@
 // Seminary Hills Road, botanical garden to the lawn (stops 1112 to 1150, November 2025), from the line through (-222, 1008) to the line through (-76, 634).
 // Places were measured from the pictures with the real height of the ground, where possible from two stops; they are written as metres of the map (east, north).
 // Walls, rails and stalls follow the falling road: every piece asks for the ground where it stands.
-import { fillRect, line } from './exact.js?b189b400';
-import { makeView } from './trace.js?b189b400';
-import { CAM, HC, L, R, MID, off, beside } from './sem_road.js?b189b400';
+import { fillRect, line } from './exact.js?423d292d';
+import { makeView } from './trace.js?423d292d';
+import { CAM, HC, L, R, MID, off, beside } from './sem_road.js?423d292d';
 
 const K = '1C1C1E', IRON = '3E322E', SILVER = 'A9AEB0', STEEL = 'BFC2C2', BAMBOO = ['9A8668', 'A89272', '8A7658'], BARK = '5A4A3E', DBARK = '51473E';
 const TEAK = ['94A846', 'A8BA54', '7E943C', 'BCC466'], FEATHER = ['5E7A34', '6E8C3E', '4C662C', '7E9A48'], DARK = ['3E5628', '4C6630', '5A7638', '34481F'], LIGHT = ['7A9A44', '8EAE50', '688838', 'A2BC5C'], CREEP = ['5E7A34', '6E8A3A', '4A6428', '86984A'], DRY = ['8A7A54', '7A6A48', '9A8A60', '6A7A3A'], WEED = ['6E8A3C', '7E9A46', '5A7430', '94A450'];

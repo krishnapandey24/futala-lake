@@ -1,6 +1,6 @@
 // Getting into the parked vehicles and driving them. A vehicle's nose points along its own +x, up is +y, its right side is +z.
 import * as THREE from 'three';
-import { eyeAt, seatAt } from './seats.js?b189b400';
+import { eyeAt, seatAt } from './seats.js?423d292d';
 
 // size: half length, half width; base: between the wheels; top speed in m/s; acc, brake in m/s2; lock: steering in radians; seat: x, y, z of the driver (who sits on the right in India); eye: the first-person view, over the bonnet while the car windows are solid; cam: distance and height of the camera
 const CAR = { name: 'car', size: [1.95, .84], base: 2.45, top: 44, acc: 3.4, brake: 8.5, back: 6, lock: .62, grip: 7.5, seat: [-.1, .62, .36], eye: [.85, 1.3, 0], cam: [6, 1.55] };

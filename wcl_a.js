@@ -1,9 +1,9 @@
 // From below Telankhedi temple to the fields before the headquarters road, stops 1300 to 1337 (s 10 to 489 along the base line of wcl_road.js): painted wall and food stalls, Shetkari Bhavan,
 // the giant bicycle, gates of the mining institute, of the staff colony and of the Anushakti flats, dairy office. As in November 2025; s 10 to 34 as in June 2022.
 // Places are s (metres along the road) and o (metres to the north of the base line, south minus), measured by crossing the lines of sight of neighbouring stops.
-import { fillRect, line } from './exact.js?b189b400';
-import { tools } from './wcl_tools.js?b189b400';
-import { L, R, at, so } from './wcl_road.js?b189b400';
+import { fillRect, line } from './exact.js?423d292d';
+import { tools } from './wcl_tools.js?423d292d';
+import { L, R, at, so } from './wcl_road.js?423d292d';
 
 /** leaf colours dimmed: the crowns of the pictures are darker than single leaves */
 const dim = (l, k) => l.map(h => [0, 2, 4].map(i => Math.round(parseInt(h.substr(i, 2), 16) * k).toString(16).padStart(2, '0')).join(''));

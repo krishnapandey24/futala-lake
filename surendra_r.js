@@ -1,9 +1,9 @@
 // Surendragarh main road, south-west side, stops 518 to 526: from Himani Beauty Parlour to the cream house with the tin gate (x 258 to 188, y 1970 to 2036). The rest up to stop 535 is not built yet.
 // Corners were measured from two cameras each (east and north in metres of the map); see surendra_a.js for how to read it.
-import { line, fillRect } from './exact.js?b189b400';
-import { makeView, POLES } from './trace.js?b189b400';
-import { board, patch, dot, figure, goods } from './surendra_a.js?b189b400';
-import { kit } from './surendra_e.js?b189b400';
+import { line, fillRect } from './exact.js?423d292d';
+import { makeView, POLES } from './trace.js?423d292d';
+import { board, patch, dot, figure, goods } from './surendra_a.js?423d292d';
+import { kit } from './surendra_e.js?423d292d';
 
 const CAM = { 518: [21.1692676, 79.0475082, 224], 519: [21.169342, 79.0474373, 224], 520: [21.1694082, 79.0473722, 224], 521: [21.1694766, 79.0473054, 224], 522: [21.1695386, 79.0472319, 223], 523: [21.1695963, 79.0471572, 223], 524: [21.1696542, 79.047085, 223], 525: [21.1697784, 79.0469376, 223], 526: [21.1698383, 79.0468664, 223], 527: [21.169896, 79.0467883, 207], 528: [21.1699448, 79.0466967, 197], 529: [21.1699547, 79.0466052, 197], 530: [21.1699505, 79.046511, 190], 531: [21.1699576, 79.046411, 184], 532: [21.1699701, 79.0463126, 184], 533: [21.1699856, 79.046218, 184], 534: [21.1699939, 79.04612, 184], 535: [21.1700095, 79.046023, 184] };
 const K = '1F1F21', LEAF = ['6F8A3C', '5E7A34', '86A04A', '4F6A2E'], DARK = ['4F6E30', '5E7E38', '3F5A28', '6E8E44'], MANGO = ['3E5C28', '34502A', '4A6A30', '5E7E3C', '6E8E44'], GRASS = ['4E6430', '435828', '5C7238', '6A7C44', '70704A', '3E5226'], STONE = ['A8A296', '8E887C', '9A948A', '7E786E', 'B8B2A6'];
