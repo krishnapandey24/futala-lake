@@ -18,6 +18,8 @@ Vehicle models, made lighter and adapted for the game:
 - Auto rickshaw by Nirmal.Justin on Sketchfab, CC BY
 - Tata Nexon from [Blendkit](https://www.blendkit.com/asset-gallery-detail/266af5fb-dbd5-40e7-94c6-f780c6158231), Bajaj Pulsar by [raobott](https://sketchfab.com/3d-models/none-8a76e4c77c46435ca5371ee10ed2956e)
 
+People: bodies and movements from the [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox), Copyright (c) 2020 Microsoft, [MIT licence](characters/LICENSE.txt), made lighter and recoloured; the sarees and salwar kameez are made for this game.
+
 Sounds, cut and turned into loops:
 
 - Auto rickshaw by kalhan ([1](https://freesound.org/s/261055/), [2](https://freesound.org/s/261158/)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

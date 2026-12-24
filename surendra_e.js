@@ -1,8 +1,8 @@
 // Surendragarh main street north of surendra_a.js .. surendra_c.js, up to Renuka Jewellers and the Hocco shop (around 21.1712, 79.0477).
 // Positions were measured from two Street View cameras each. See surendra_a.js for how to read it.
-import { fillRect } from './exact.js?c113dec9';
-import { makeView } from './trace.js?c113dec9';
-import { board, patch, dot, figure, pushp, goods } from './surendra_a.js?c113dec9';
+import { fillRect } from './exact.js?e92ca471';
+import { makeView } from './trace.js?e92ca471';
+import { board, patch, dot, figure, pushp, goods } from './surendra_a.js?e92ca471';
 
 const CAM = { 36: [21.1709206, 79.0478978], 365: [21.1709891, 79.0478324], 37: [21.1710596, 79.0477715], 375: [21.1711281, 79.0477097], 38: [21.1712023, 79.0476556], 385: [21.1712775, 79.047605], 39: [21.1713546, 79.0475563], 395: [21.1714436, 79.0475182] };
 const M = (x, y) => [x - 1.8, y - .4], K = '1F1F21', LEAF = ['6F8A3C', '5E7A34', '86A04A', '4F6A2E'], DARK = ['4F6E30', '5E7E38', '3F5A28', '6E8E44'], MARI = ['E08A2A', 'D8622A', 'E8C23A'];

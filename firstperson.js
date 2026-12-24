@@ -1,7 +1,7 @@
 // First person: your own arms, body and legs, hands on the real handlebar or wheel, and a simple cabin for vehicles whose model has none.
 // The body's own frame: right is +x, up is +y, forward is -z, as the figure in game.js. A vehicle's frame: nose +x, up +y, right +z.
 import * as THREE from 'three';
-import { onlyShadow } from './vehicles.js?c113dec9';
+import { onlyShadow } from './vehicles.js?e92ca471';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
 const SKIN = 0x9a6a4a, SHIRT = 0x2f5d8a, CLOTH = 0x2b3038, SHOE = 0x22201e; // the same as the figure seen in third person (game.js)
@@ -84,7 +84,7 @@ function makeBody() {
 // eye: the driver's eyes; hip; grip: right hand on the bar [middle, where the thumb points], the left hand mirrors it; foot: right ankle; down: left foot on the ground when standing still
 // wheel: [centre, radius of the rim, how far it leans], cut: how the piece that turns is found in the model, dial: [centre, radius, lean, angle at 0, angle at the end, km/h at the end]
 const BIKE = { eye: [-.22, 1.47, 0], hip: [-.32, .83], foot: [.02, .30, .17], down: [-.22, .085, .33], toe: .25, knee: .55 };
-const FP = {
+export const FP = {
   splendor: { ...BIKE, grip: [[.226, .990, .230], [.64, .12, -.76]] },
   shine: { ...BIKE, eye: [-.24, 1.49, 0], grip: [[.241, 1.012, .240], [.55, .13, -.82]] },
   pulsar: { ...BIKE, eye: [-.26, 1.49, 0], grip: [[.160, 1.032, .312], [.56, 0, -.83]] },

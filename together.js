@@ -1,12 +1,12 @@
 // Playing together: joins the server's world to the game. Who is here, where they are, and who sits in which vehicle. Without a server none of this does anything, and the game is played alone.
 import * as THREE from 'three';
-import { SERVER } from './config.js?c113dec9';
-import { player, again } from './login.js?c113dec9';
-import { MOVING } from './protocol.js?c113dec9';
-import { connect } from './client.js?c113dec9';
-import { makeTrack } from './track.js?c113dec9';
-import { makeAvatars } from './avatar.js?c113dec9';
-import { modelOf, poseOf, seatAt, seatsOf } from './seats.js?c113dec9';
+import { SERVER } from './config.js?e92ca471';
+import { player, again } from './login.js?e92ca471';
+import { MOVING } from './protocol.js?e92ca471';
+import { connect } from './client.js?e92ca471';
+import { makeTrack } from './track.js?e92ca471';
+import { makeAvatars } from './avatar.js?e92ca471';
+import { modelOf, seatAt, seatsOf } from './seats.js?e92ca471';
 const r2 = v => Math.round(v * 100) / 100, r3 = v => Math.round(v * 1000) / 1000, FAST = 80; // m/s: quicker than anything here moves, so it was a jump
 
 /** g: scene, camera, me, drive, heli, say, wear, spread, mode() → 'w' or 'f', face(), yaw(), pitch(), away(), horn(), third() */
@@ -24,7 +24,7 @@ export function makeTogether(g) {
   // ---- what the server says
   const on = {
     welcome(m) {
-      id = m.you; g.wear(m.col); const first = !was0; was0 = true; if (first) g.spread(); folk.clear(); for (const p of m.players) join(p); const cur = mine(), told = new Set();
+      id = m.you; g.wear(m.col, id); const first = !was0; was0 = true; if (first) g.spread(); folk.clear(); for (const p of m.players) join(p); const cur = mine(), told = new Set();
       for (const c of m.cars) { const o = find(c.v); if (!o) continue; told.add(o); if (o === cur && !c.who.includes(id)) { Object.assign(o, { who: c.who, turns: c.n }); } else seats(c); }
       if (cur && !cur.who?.includes(id)) net.say({ t: 'sit', v: num(cur), m: model(cur), c: poseNow(cur) }); // I got in while the line was down
       for (const o of [...all, H]) if (!told.has(o) && o !== cur) { o.who = o === H ? [null] : null; if (o === H) { if (heli.moved()) heli.home0(); } else if (o.home && o.moved !== false) drive.rest(o, o.home); } list();
@@ -35,7 +35,7 @@ export function makeTogether(g) {
     seats, no({ v, why }) { const o = find(v); if (o && o === mine()) { if (why === 'full' || why === 'moving') g.say(why === 'full' ? 'No other seat is free' : 'Wait until it stands still'); if (!o.who?.includes(id)) leaveNow(o); } else g.say({ full: 'Every seat is taken', moving: 'Wait until it stops' }[why] || 'You cannot get in now'); asked = null; },
   }; let was0 = false;
   const leaveNow = o => { if (o === H) heli.exit(true); else drive.exit(true); };
-  function join(p) { folk.set(p.id, { id: p.id, col: p.col, gone: p.gone, track: makeTrack([3]), phase: 0, amount: 0, run: 0, x: 0, y: 0, z: 0, face: 0 }); if (p.s) hear(folk.get(p.id), p.s, performance.now()); }
+  function join(p) { folk.set(p.id, { id: p.id, col: p.col, gone: p.gone, track: makeTrack([3]), x: 0, y: 0, z: 0, face: 0 }); if (p.s) hear(folk.get(p.id), p.s, performance.now()); }
   function hear(p, s, now) { p.s = s; if (!s.k) return; p.track.push(s.k, [...s.p, s.f], s.j, now); if (s.c) for (const o of [...drive.held(), H]) if (o.who?.[0] === p.id) { (o.track ||= makeTrack([3])).push(s.k, s.c, s.j, now); o.horn = !!s.h; } }
   function seats(m) { // who sits where in one vehicle
     const o = find(m.v); if (!o) return; const before = o.who?.[0], cur = mine(), i = m.who.indexOf(id), driver = m.who[0]; o.who = m.who; o.turns = m.n; if (driver !== before) { (o.track ||= makeTrack([3])).clear(); o.horn = false; } o.last = m.c;
@@ -68,16 +68,16 @@ export function makeTogether(g) {
       } });
     },
     /** Before the own step: the vehicles others drive */
-    before(now, dt) { for (const o of [...drive.held()]) { if (o.closing && now > o.closing) { o.closing = 0; if (!others(o)) { drive.rest(o, o.last); continue; } } const c = o.track?.at(now) || o.last, w = folk.get(o.who?.[0]); drive.follow(o, !c[7] || w && !w.gone ? c : [...c.slice(0, 7), 0], dt); } if (H.who[0] && H.who[0] !== id) { const c = H.track.at(now) || H.last; if (c) heli.follow(c); } },
+    before(now, dt) { for (const o of [...drive.held()]) { if (o.closing && now > o.closing) { o.closing = 0; if (!others(o)) { drive.rest(o, o.last); continue; } } const c = o.track?.at(now) || o.last, w = folk.get(o.who?.[0]); if (c) drive.follow(o, !c[7] || w && !w.gone ? c : [...c.slice(0, 7), 0], dt); } if (H.who[0] && H.who[0] !== id) { const c = H.track.at(now) || H.last; if (c) heli.follow(c); } },
     /** After it: the other players */
     after(now, dt) {
-      stamp = now; const cur = mine(); if (was && was !== cur) { if (link()) net.say({ t: 'leave', c: poseNow(was) }); if (was.who) was.who = was.who.map(w => w === id ? null : w); } was = cur; if (state === 'alone') { if (avatars.tags.size) avatars.show([]); return; }
+      stamp = now; const cur = mine(); if (was && was !== cur) { if (link()) net.say({ t: 'leave', c: poseNow(was) }); if (was.who) was.who = was.who.map(w => w === id ? null : w); } was = cur; if (state === 'alone') { if (avatars.tags.size) avatars.show([], dt); return; }
       const out = [], sits = new Map(); for (const o of new Set([...drive.held(), ...(drive.current() ? [drive.current()] : []), H])) (o.who || []).forEach((w, i) => { if (w && w !== id) sits.set(w, [o, i]); });
-      for (const p of folk.values()) { if (!p.s) continue; const q = sits.get(p.id), v = { id: p.id, col: p.col, dim: p.gone || p.s.a };
-        if (q) { const [o, i] = q; if (o === H) { const s = heli.state; Object.assign(v, { x: s.x, y: s.y, z: s.z, tag: 6 }); } else { const [x, y, z] = seatAt(o, i, seated(o)); T.makeTranslation(x, y - .93, z).multiply(turn).premultiply(o.mesh.matrixWorld); const m = M.get(p.id) || M.set(p.id, new THREE.Matrix4()).get(p.id); m.copy(T); if (o.k.open) v.sit = { matrix: m, pose: poseOf(o, i) }; const e = m.elements; Object.assign(v, { x: e[12] + e[4] * .9, y: e[13], z: e[14] + e[6] * .9, tag: (o.k.bike ? 1.95 : 1.85) + .26 * i }); if (o === cur && !g.third()) v.tag = false; } p.x = v.x; p.y = v.y; p.z = v.z; p.amount = 0; }
-        else { const d = p.track.at(now); if (!d) continue; const real = Math.min(9, Math.hypot(d[0] - p.x, d[2] - p.z) / Math.max(dt, .004)); [p.x, p.y, p.z, p.face] = d; const fly = p.s.m === 'f', go = fly || real < .05 ? 0 : real; p.speed = (p.speed || 0) + (go - (p.speed || 0)) * Math.min(1, dt * 10); p.amount = Math.min(1, p.speed / 1.4); p.run = Math.max(0, Math.min(1, (p.speed - 2) / 3)); p.phase += p.speed * dt * (2.35 - p.run * .85) * 1.9; Object.assign(v, { x: p.x, y: p.y, z: p.z, face: p.face, phase: p.phase, amount: p.amount, run: p.run, ...(fly ? { lean: .35 } : {}) }); }
+      for (const p of folk.values()) { if (!p.s) continue; const q = sits.get(p.id), v = { id: p.id, col: p.col, dim: p.gone || p.s.a, look: p.s.l };
+        if (q) { const [o, i] = q; if (o === H) { const s = heli.state; Object.assign(v, { x: s.x, y: s.y, z: s.z, tag: 6 }); } else { const [x, y, z] = seatAt(o, i, seated(o)); T.makeTranslation(x, y - .93, z).multiply(turn).premultiply(o.mesh.matrixWorld); const m = M.get(p.id) || M.set(p.id, new THREE.Matrix4()).get(p.id); m.copy(T); if (o.k.open) v.sit = [o, i, seated(o)]; const e = m.elements; Object.assign(v, { x: e[12] + e[4] * .9, y: e[13], z: e[14] + e[6] * .9, tag: (o.k.bike ? 1.95 : 1.85) + .26 * i }); if (o === cur && !g.third()) v.tag = false; } p.x = v.x; p.y = v.y; p.z = v.z; p.speed = 0; }
+        else { const d = p.track.at(now); if (!d) continue; const real = Math.min(9, Math.hypot(d[0] - p.x, d[2] - p.z) / Math.max(dt, .004)); [p.x, p.y, p.z, p.face] = d; const fly = p.s.m === 'f', go = fly || real < .05 ? 0 : real; p.speed = (p.speed || 0) + (go - (p.speed || 0)) * Math.min(1, dt * 10); Object.assign(v, { x: p.x, y: p.y, z: p.z, face: p.face, speed: p.speed, ...(fly ? { lean: .35 } : {}) }); }
         out.push(v); }
-      avatars.show(out); if (now > due) { due = now + 400; list(); }
+      avatars.show(out, dt); if (now > due) { due = now + 400; list(); }
     },
     /** The line at the bottom beside a vehicle */
     offer(o) { const l = names(o, id), n = seatsOf(o); if (!l.length) return o.k.bike ? `E: ride the ${o.k.name}` : `E: drive the ${o.k.name}`; if (full(o)) return `${o.k.name}: every seat is taken`; const who = o.who[0]; return who ? `E: ride along with ${who} (${n - l.length} of ${n} seats free)` : `E: drive the ${o.k.name}, ${l.join(' and ')} ${l.length > 1 ? 'are' : 'is'} inside`; },

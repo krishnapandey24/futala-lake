@@ -1,9 +1,9 @@
 // MG Nagar road, north side, section B: from the lane at stop 808 (x = 402) west to x = 245. Street View November 2025, stops 808 to 822.
 // Positions were measured from two Street View cameras each where two see the same corner. See surendra_a.js for how to read it.
-import { line, fillRect } from './exact.js?c113dec9';
-import { makeView } from './trace.js?c113dec9';
-import { board, patch, dot, figure, goods } from './surendra_a.js?c113dec9';
-import { kit } from './surendra_e.js?c113dec9';
+import { line, fillRect } from './exact.js?e92ca471';
+import { makeView } from './trace.js?e92ca471';
+import { board, patch, dot, figure, goods } from './surendra_a.js?e92ca471';
+import { kit } from './surendra_e.js?e92ca471';
 
 const CAM = { 808: [21.1665852, 79.0488822], 809: [21.1665888, 79.0487836], 810: [21.1665919, 79.0486866], 811: [21.1665963, 79.048591], 812: [21.1665996, 79.0484924], 813: [21.1666047, 79.0482995], 814: [21.166607, 79.0482007], 815: [21.1666109, 79.0481043], 816: [21.1666163, 79.0480026], 817: [21.1666215, 79.0479039], 818: [21.1666282, 79.0477132], 819: [21.166634, 79.0476157], 820: [21.1666434, 79.0475168], 821: [21.1666514, 79.0474159], 822: [21.1666669, 79.0472632] };
 /** middle of the road; its tarmac ends 4.05 m north of it */

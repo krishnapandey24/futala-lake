@@ -1,5 +1,5 @@
 // Where everybody sits. How many seats a model has is in protocol.js, because the server must know it too.
-import { SEATS } from './protocol.js?c113dec9';
+import { SEATS } from './protocol.js?e92ca471';
 export const modelOf = o => o.real ? o.real.m.file : o.kind.replace(/[A-Z]$/, '');
 export const seatsOf = o => SEATS[modelOf(o)] ?? 1;
 // middle of the hips, measured on the models: x to the front, y up. rows: [x, y, how far to the side the outer two sit, how many]
@@ -16,5 +16,3 @@ export function seatAt(o, i, n = 1) {
 const CLOSED = { nexon: [-.13, 1.265, .36], van: [.66, 1.4, .34], pickup: [.86, 1.38, .34], truck: [1.48, 1.74, .45], bus: [2.36, 1.8, .5] }; // the driver's eyes in the cabins of firstperson.js
 /** Eyes of one who rides along */
 export function eyeAt(o, i, n) { const c = CLOSED[modelOf(o)]; if (!i || !o.k.open && !c) return o.k.eye; const [x, y, z] = seatAt(o, i, n); if (c) return i === 1 ? [c[0], c[1], -c[2]] : [x + (x === o.k.seat[0] ? c[0] - x : .08), c[1], z]; return o.k.bike ? [x + .02, y + 1.02, i % 2 ? .17 : -.17] : /* over the shoulder of the one in front */ [x + .05, y + .66, z]; }
-/** How arms and legs are bent: [thigh up, knees apart, knee, arm forward, elbow, arms apart] in radians */
-export const poseOf = (o, i) => o.k.bike ? i ? [1.18, .34, -1.3, .62, .55, .05] : [1.12, .2, -1.15, .95, .42, .06] : i ? [1.42, .06, -1.25, .3, .85, .02] : modelOf(o) === 'auto' ? [1.44, .16, -1.32, .72, .62, .04] : o.k.base > 2.2 ? [1.42, .1, -.62, .95, .42, .06] : [1.12, .1, -1.15, .95, .42, .06];

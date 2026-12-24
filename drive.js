@@ -1,7 +1,6 @@
 // Getting into the parked vehicles and driving them. A vehicle's nose points along its own +x, up is +y, its right side is +z.
 import * as THREE from 'three';
-import { bend } from './avatar.js?c113dec9';
-import { eyeAt, poseOf, seatAt } from './seats.js?c113dec9';
+import { eyeAt, seatAt } from './seats.js?e92ca471';
 
 // size: half length, half width; base: between the wheels; top speed in m/s; acc, brake in m/s2; lock: steering in radians; seat: x, y, z of the driver (who sits on the right in India); eye: the first-person view, over the bonnet while the car windows are solid; cam: distance and height of the camera
 const CAR = { name: 'car', size: [1.95, .84], base: 2.45, top: 44, acc: 3.4, brake: 8.5, back: 6, lock: .62, grip: 7.5, seat: [-.1, .62, .36], eye: [.85, 1.3, 0], cam: [6, 1.55] };
@@ -18,7 +17,7 @@ export const kindOf = k => /^car[CD]$/.test(k) ? null : KINDS[k] || KINDS[k.repl
 
 /** g: what driving needs from the game (see game.js) */
 export function makeDrive(g) {
-  const { scene, camera, me, body, parts, keys } = g, V = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const { scene, camera, me, body, keys } = g, V = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const all = g.vehicles; // {x, z, h, kind, k, set, n, cells, mesh}
   const live = new Set(), wide = []; // vehicles that others drive or sit in: they are no longer part of the fixed surroundings
   let place = 0, lastH = 0; // the seat one has taken: 0 is the driver's
@@ -68,8 +67,7 @@ export function makeDrive(g) {
   }
   /** Another seat of the same vehicle */
   function sit(i) { if (!v || i === place) return; place = i; s.rider = !!i; s.f = s.side = s.steer = s.spin = 0; lastH = v.h; if (i) live.add(v); else live.delete(v); leaving = false; blend = 1; from.copy(camera.position); pose(true); g.changed(v); }
-  function pose(on) { const sit = on && v.k.open; body.visible = !on || !!sit; if (!sit) { for (const p of [parts.l, parts.r]) { p[0].rotation.set(0, 0, 0); p[1].rotation.x = 0; } return; }
-    bend(parts, poseOf(v, place)); }
+  const pose = on => { body.visible = !on || !!v.k.open; }; // how one sits is in riding.js
 
   // push the vehicle out of what it touches. It is a row of circles; a touch at the nose or tail also turns it
   function collide(o) {

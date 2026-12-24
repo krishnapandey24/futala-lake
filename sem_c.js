@@ -1,9 +1,9 @@
 // Seminary Hills Road, section C: L.A.D. Square, from stop 1049 at (-82, 1446) to stop 1064 at (-190, 1294), with the first 35 m of its two side roads (November 2025).
 // Everything is traced in the pictures of the stops; the foot of each thing is looked up on the sloping ground. See trace.js, exact.js and surendra_a.js for how to read it.
-import { line, fillRect } from './exact.js?c113dec9';
-import { makeView, POLES } from './trace.js?c113dec9';
-import { board, patch, dot, figure } from './surendra_a.js?c113dec9';
-import { HC, CAM, L, R, MID, off, beside } from './sem_road.js?c113dec9';
+import { line, fillRect } from './exact.js?e92ca471';
+import { makeView, POLES } from './trace.js?e92ca471';
+import { board, patch, dot, figure } from './surendra_a.js?e92ca471';
+import { HC, CAM, L, R, MID, off, beside } from './sem_road.js?e92ca471';
 
 const HEAD = { 1049: 153, 1050: 147, 1051: 135, 1052: 135, 1053: 135, 1054: 135, 1055: 134, 1056: 133, 1057: 133, 1058: 126, 1059: 117, 1060: 115, 1061: 106, 1062: 105, 1063: 99, 1064: 96 }; // looking left; right is half a turn more, along the road a quarter
 const K = '1F1F21', RAD = Math.PI / 180, STICK = ['8E7A5E', '7E6C54', '9A8868', '6E5E4A'], IRON = '5A4A42';

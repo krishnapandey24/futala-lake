@@ -1,53 +1,54 @@
-import { makePeople } from './people.js?c113dec9';
+import { makePeople } from './people.js?e92ca471';
 import * as THREE from 'three';
-import { player, ready as readyText } from './login.js?c113dec9';
-import { makeBody } from './avatar.js?c113dec9';
-import { makeTogether } from './together.js?c113dec9';
+import { player, ready as readyText } from './login.js?e92ca471';
+import { makeBody } from './avatar.js?e92ca471';
+import { loadCast, makeActors } from './characters.js?e92ca471';
+import { makeTogether } from './together.js?e92ca471';
 import { Sky } from './vendor/Sky.js';
-import { makeMap } from './map.js?c113dec9';
-import { loadScene, loadFile } from './unpack.js?c113dec9';
-import { bake, surface } from './look.js?c113dec9';
-import { makeDrive, kindOf } from './drive.js?c113dec9';
-import { loadVehicles, choose, drivable, underneath, onlyShadow } from './vehicles.js?c113dec9';
-import { makeSound } from './sound.js?c113dec9';
-import { makeHeli, landmark } from './heli.js?c113dec9';
-import { makeGnat } from './gnat.js?c113dec9';
-import { makeView, remembered } from './firstperson.js?c113dec9';
-import { step as show, bytes, breathe, done, fail } from './loading.js?c113dec9';
-import { makePlaces } from './exact.js?c113dec9';
-import { friendsColony } from './friendscolony.js?c113dec9';
-import { surendraA } from './surendra_a.js?c113dec9';
-import { surendraB } from './surendra_b.js?c113dec9';
-import { surendraC, surendraD, surendraWires } from './surendra_c.js?c113dec9';
-import { surendraE, surendraF } from './surendra_e.js?c113dec9';
-import { surendraG } from './surendra_g.js?c113dec9';
-import { surendraH } from './surendra_h.js?c113dec9';
-import { surendraP } from './surendra_p.js?c113dec9';
-import { surendraQ } from './surendra_q.js?c113dec9';
-import { surendraR } from './surendra_r.js?c113dec9';
-import { surendraS } from './surendra_s.js?c113dec9';
-import { surendraT } from './surendra_t.js?c113dec9';
-import { surendraU } from './surendra_u.js?c113dec9';
-import { mgA } from './mg_a.js?c113dec9';
-import { mgB } from './mg_b.js?c113dec9';
-import { mgC } from './mg_c.js?c113dec9';
-import { mgD } from './mg_d.js?c113dec9';
-import { mgE } from './mg_e.js?c113dec9';
-import { mgF } from './mg_f.js?c113dec9';
-import { semAL, semAR } from './sem_a.js?c113dec9';
-import { semBL, semBR } from './sem_b.js?c113dec9';
-import { semCL, semCR } from './sem_c.js?c113dec9';
-import { semDL, semDR } from './sem_d.js?c113dec9';
-import { semEL, semER } from './sem_e.js?c113dec9';
-import { semFL, semFR } from './sem_f.js?c113dec9';
-import { telGate, telSteps, telHall, telRear } from './tel_temple.js?c113dec9';
-import { telMid } from './tel_m.js?c113dec9';
-import { telAL, telAR } from './tel_a.js?c113dec9';
-import { telBL, telBR } from './tel_b.js?c113dec9';
-import { telCL, telCR } from './tel_c.js?c113dec9';
-import { telDL } from './tel_d.js?c113dec9';
-import { telER } from './tel_e.js?c113dec9';
-import { surendraN, surendraO } from './surendra_n.js?c113dec9';
+import { makeMap } from './map.js?e92ca471';
+import { loadScene, loadFile } from './unpack.js?e92ca471';
+import { bake, surface } from './look.js?e92ca471';
+import { makeDrive, kindOf } from './drive.js?e92ca471';
+import { loadVehicles, choose, drivable, underneath, onlyShadow } from './vehicles.js?e92ca471';
+import { makeSound } from './sound.js?e92ca471';
+import { makeHeli, landmark } from './heli.js?e92ca471';
+import { makeGnat } from './gnat.js?e92ca471';
+import { makeView, remembered } from './firstperson.js?e92ca471';
+import { step as show, bytes, breathe, done, fail } from './loading.js?e92ca471';
+import { makePlaces } from './exact.js?e92ca471';
+import { friendsColony } from './friendscolony.js?e92ca471';
+import { surendraA } from './surendra_a.js?e92ca471';
+import { surendraB } from './surendra_b.js?e92ca471';
+import { surendraC, surendraD, surendraWires } from './surendra_c.js?e92ca471';
+import { surendraE, surendraF } from './surendra_e.js?e92ca471';
+import { surendraG } from './surendra_g.js?e92ca471';
+import { surendraH } from './surendra_h.js?e92ca471';
+import { surendraP } from './surendra_p.js?e92ca471';
+import { surendraQ } from './surendra_q.js?e92ca471';
+import { surendraR } from './surendra_r.js?e92ca471';
+import { surendraS } from './surendra_s.js?e92ca471';
+import { surendraT } from './surendra_t.js?e92ca471';
+import { surendraU } from './surendra_u.js?e92ca471';
+import { mgA } from './mg_a.js?e92ca471';
+import { mgB } from './mg_b.js?e92ca471';
+import { mgC } from './mg_c.js?e92ca471';
+import { mgD } from './mg_d.js?e92ca471';
+import { mgE } from './mg_e.js?e92ca471';
+import { mgF } from './mg_f.js?e92ca471';
+import { semAL, semAR } from './sem_a.js?e92ca471';
+import { semBL, semBR } from './sem_b.js?e92ca471';
+import { semCL, semCR } from './sem_c.js?e92ca471';
+import { semDL, semDR } from './sem_d.js?e92ca471';
+import { semEL, semER } from './sem_e.js?e92ca471';
+import { semFL, semFR } from './sem_f.js?e92ca471';
+import { telGate, telSteps, telHall, telRear } from './tel_temple.js?e92ca471';
+import { telMid } from './tel_m.js?e92ca471';
+import { telAL, telAR } from './tel_a.js?e92ca471';
+import { telBL, telBR } from './tel_b.js?e92ca471';
+import { telCL, telCR } from './tel_c.js?e92ca471';
+import { telDL } from './tel_d.js?e92ca471';
+import { telER } from './tel_e.js?e92ca471';
+import { surendraN, surendraO } from './surendra_n.js?e92ca471';
 
 const $ = id => document.getElementById(id), msg = $('msg');
 const R = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
@@ -299,7 +300,9 @@ function inside(r, x, z) {
   let c = false; if (r.length < 40) { for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > z) !== (r[j][1] > z) && x < (r[j][0] - r[i][0]) * (z - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; }
   const e = (strips.get(r) || sorted(r)).get(Math.floor(z / 4)); if (e) for (let i = 0; i < e.length; i += 2) { const a = e[i], b = e[i + 1]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c;
 }
-const level = (x, z) => { let y = H(x, z) + step0(x, z); for (const r of RAMPS) if (Math.abs(x - r.o[0]) < 30 && Math.abs(z - r.o[1]) < 30 && inside(r.p, x, z)) y = Math.max(y, r.y0 + (r.y1 - r.y0) * ((x - r.o[0]) * r.v[0] + (z - r.o[1]) * r.v[1])); return y; }, step0 = (x, z) => meta.prom.some(p => inside(p, x, z)) ? .17 : meta.plaza.some(p => inside(p, x, z)) ? .12 : meta.paths.some(p => inside(p[0], x, z) && !p.slice(1).some(h => inside(h, x, z))) ? .15 : .03;
+const high = new Map(), cell = v => Math.floor(v / 24); // raised dividers, by squares of 24 m; filled from people.json
+const divider = (x, z) => { for (const [ax, az, bx, bz, w, h] of high.get(cell(x) + ',' + cell(z)) || []) { const u = bx - ax, v = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * u + (z - az) * v) / (u * u + v * v || 1))); if (Math.hypot(x - ax - u * t, z - az - v * t) < w) return h; } return 0; };
+const level = (x, z) => { let y = H(x, z) + Math.max(step0(x, z), divider(x, z)); for (const r of RAMPS) if (Math.abs(x - r.o[0]) < 30 && Math.abs(z - r.o[1]) < 30 && inside(r.p, x, z)) y = Math.max(y, r.y0 + (r.y1 - r.y0) * ((x - r.o[0]) * r.v[0] + (z - r.o[1]) * r.v[1])); return y; }, step0 = (x, z) => meta.prom.some(p => inside(p, x, z)) ? .17 : meta.plaza.some(p => inside(p, x, z)) ? .12 : meta.paths.some(p => inside(p[0], x, z) && !p.slice(1).some(h => inside(h, x, z))) ? .15 : .03;
 /** How a vehicle stands on sloping ground: height, nose up or down, and for wide ones the tilt to the side. The same as while driving (drive.js) */
 const standing = (k, x, z, h) => { const c = Math.cos(h), e = -Math.sin(h), r = k.base / 2, W = k.size[1], a = level(x + c * r, z + e * r), b = level(x - c * r, z - e * r); return [(a + b) / 2, Math.atan2(a - b, k.base), k.bike ? 0 : Math.atan2(H(x + e * W, z - c * W) - H(x - e * W, z + c * W), 2 * W)]; };
 const models = await loadVehicles(f => loadFile(`vehicles/${f}`), breathe), real = new Map(models.map(m => [m, []]));
@@ -357,7 +360,7 @@ const crossed = (x0, z0, x1, z1) => [key(x0, z0), key(x1, z1)].some(k => (grid.g
 const gap = (x, z) => Math.min(9, ...(grid.get(key(x, z)) || []).map(o => { const q = nearest(o, x, z); return Math.hypot(x - q[0], z - q[1]) - q[2]; })); // room around a point; stops you being squeezed through a wall in a narrow gap
 
 // ------------------------------------------------------------- the person you control
-const { body, parts, wear } = makeBody(scene); let shirt = '#2f5d8a';
+const actors = makeActors({ scene, camera, cast: await loadCast(loadFile, breathe) }), { body, wear, show: showMe } = makeBody({ scene, camera, actors }); let shirt = '#2f5d8a', going = 0;
 const PLACES = [[29, -36, -.12], [-1.5, 117, -.24], [69, 133, 2.92], [19.5, -8, 1.2], [-60, 92, -.45], [73, -544, 1.48], [-352, -1147, 1.8], [103, -1477, -.2], [1993, -1797, -.75], [499, -1688, .19], [208.3, -2291.8, 0], [1276.5, -2524.9, 1.32], [-1284.5, -3601.5, 1.16], [80, -2993, 2.65], [88.5, -425.5, .87], [360, -2058, .42], [372, -1873, .86], [245, -2298.4, 1.45], [470, -1677.6, 1.52], [478, -1518.5, 1.68], [-127, -1413, 2.6], [-57, -587, -2.6], [444.3, -749, 0], [232, -729, 1.45]]; // x, z, yaw
 const keys = {}, me = V3(29, .17, -36); let yaw = -.12, pitch = -.04, third = remembered(), speed = 0, phase = 0, face = yaw, playing = false, camD = 3.4;
 const go = n => { if (heli.on()) { heli.jump(PLACES[n][0], PLACES[n][1]); shownX = 1e9; dirty = true; return; } drive.exit(true); me.set(PLACES[n][0], 0, PLACES[n][1]); push(me); me.y = level(me.x, me.z); yaw = face = PLACES[n][2]; pitch = -.04; dirty = true; if (fly) { me.y += 30; pitch = -.32; lift = 0; vel.set(0, 0, 0); } };
@@ -386,7 +389,7 @@ function flyStep(dt) {
 }
 let lookedAt = 0; // when the mouse last moved
 let team = null; // the others, when playing together
-const drive = makeDrive({ self: () => team?.self(), say: t => say(t), scene, camera, me, body, parts, keys, vehicles, H, level, keepIn, allowed, crossed, nearest, land, free, playing: () => playing, third: () => third, idle: () => (performance.now() - lookedAt) / 1000,
+const drive = makeDrive({ self: () => team?.self(), say: t => say(t), scene, camera, me, body, keys, vehicles, H, level, keepIn, allowed, crossed, nearest, land, free, playing: () => playing, third: () => third, idle: () => (performance.now() - lookedAt) / 1000,
   yaw: a => a === undefined ? yaw : yaw = a, pitch: a => a === undefined ? pitch : pitch = a,
   around: (x, z, r, f) => { for (let i = Math.floor((x - r) / CELL); i <= Math.floor((x + r) / CELL); i++) for (let j = Math.floor((z - r) / CELL); j <= Math.floor((z + r) / CELL); j++) for (const o of grid.get(i * 5000 + j) || []) f(o); },
   wall: (x, z) => (grid.get(key(x, z)) || []).some(o => { if (!o.tall) return false; const q = nearest(o, x, z); return Math.hypot(x - q[0], z - q[1]) < .3; }),
@@ -445,7 +448,8 @@ addEventListener('pointermove', e => { if (document.pointerLockElement === el ||
 document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && !map.isOpen()) { playing = false; msg.textContent = player.open ? 'Click to keep walking' : readyText(); $('start').hidden = false; } });
 
 const streets = JSON.parse(new TextDecoder().decode(await loadFile('people.json')));
-const people = makePeople({ scene, me, level, gap, crossed, paved, drive, walk: [...meta.walk, ...streets.lines], up: () => aloft() ? me.y - H(me.x, me.z) : 0, busy: streets.busy,
+for (const [l, w, h] of streets.raised || []) for (let i = 1; i < l.length; i++) { const [ax, az] = l[i - 1], [bx, bz] = l[i]; for (let u = cell(Math.min(ax, bx) - w); u <= cell(Math.max(ax, bx) + w); u++) for (let v = cell(Math.min(az, bz) - w); v <= cell(Math.max(az, bz) + w); v++) { const k = u + ',' + v; if (!high.has(k)) high.set(k, []); high.get(k).push([ax, az, bx, bz, w, h]); } }
+const people = makePeople({ actors, me, level, gap, crossed, paved, drive, walk: [...meta.walk, ...streets.lines], up: () => aloft() ? me.y - H(me.x, me.z) : 0, busy: streets.busy,
   built: (x, z) => { let n = 0; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) if ((grid.get(key(x + i * CELL, z + j * CELL)) || []).some(o => o.tall)) n++; return Math.min(1, n / 16); } });
 let shownX = 1e9, shownZ = 1e9, shownY = 0, ready = false, fps = 60, slow = 0; const v = V3(), eye = V3(), tgt = V3();
 function step(dt) {
@@ -459,10 +463,7 @@ function step(dt) {
   drive.shove(me); { const x1 = me.x, z1 = me.z; keepIn(me); if ((me.x !== x1 || me.z !== z1) && crossed(ox, oz, me.x, me.z)) { me.x = ox; me.z = oz; } }
   me.y += (level(me.x, me.z) - me.y) * Math.min(1, dt * 14);
   const real = Math.hypot(me.x - ox, me.z - oz) / Math.max(dt, 1e-4), g = Math.min(1, real / 1.4), run = Math.max(0, Math.min(1, (real - 2) / 3)); phase += real * dt * (2.35 - run * .85) * 1.9;
-  const sw = Math.sin(phase), A = g * (.46 + run * .42);
-  parts.l[0].rotation.x = sw * A; parts.r[0].rotation.x = -sw * A; parts.l[1].rotation.x = -g * (.12 + (.55 + run * .75) * Math.max(0, Math.cos(phase))); parts.r[1].rotation.x = -g * (.12 + (.55 + run * .75) * Math.max(0, -Math.cos(phase)));
-  parts.la[0].rotation.x = -sw * A * .85; parts.ra[0].rotation.x = sw * A * .85; parts.la[0].rotation.z = -.09; parts.ra[0].rotation.z = .09; parts.la[1].rotation.x = parts.ra[1].rotation.x = .18 + run * 1.25;
-  const bob = Math.abs(Math.cos(phase)) * g * (.025 + run * .03); body.position.set(me.x, me.y + bob - .02, me.z); body.rotation.set(-run * .12, face, 0, 'YXZ'); body.visible = third;
+  const bob = Math.abs(Math.cos(phase)) * g * (.025 + run * .03); body.position.copy(me); body.rotation.set(0, face, 0, 'YXZ'); body.visible = third; going = real;
   tgt.set(me.x, me.y + 1.62 + (third ? 0 : bob * .6), me.z); const cp = Math.cos(pitch); v.set(v.x, 0, v.z);
   const lx = -Math.sin(yaw) * cp, ly = Math.sin(pitch), lz = -Math.cos(yaw) * cp;
   if (third) { // pull the camera in when a building is behind you
@@ -472,12 +473,15 @@ function step(dt) {
   camera.position.copy(eye); camera.lookAt(eye.x + lx, eye.y + ly, eye.z + lz);
   pov.step(dt, { phase, amount: g, run, x: (me.x - ox) / Math.max(dt, 1e-4), z: (me.z - oz) / Math.max(dt, 1e-4), time: clock.value }); follow();
 }
-team = makeTogether({ scene, camera, me, drive, heli, say, wear: c => { shirt = c; wear(c); }, colour: () => shirt, mode: () => fly ? 'f' : 'w', face: () => face, yaw: () => yaw, pitch: () => pitch, third: () => third, away: () => document.hidden || map.isOpen(), horn: () => playing && !!keys.KeyH && !!drive.current() && !drive.seat(), pause: () => { playing = false; document.exitPointerLock?.(); },
+team = makeTogether({ scene, camera, actors, me, drive, heli, say, wear: (c, id) => { shirt = c; wear(c, id); }, colour: () => shirt, mode: () => fly ? 'f' : 'w', face: () => face, yaw: () => yaw, pitch: () => pitch, third: () => third, away: () => document.hidden || map.isOpen(), horn: () => playing && !!keys.KeyH && !!drive.current() && !drive.seat(), pause: () => { playing = false; document.exitPointerLock?.(); },
   spread: () => { if (fly || heli.on() || drive.current() || Math.hypot(me.x - PLACES[0][0], me.z - PLACES[0][1]) > 1) return; for (let i = 0; i < 40; i++) { const a = Math.random() * 6.28, r = 1.2 + Math.random() * 3, x = PLACES[0][0] + Math.cos(a) * r, z = PLACES[0][1] + Math.sin(a) * r; if (free(x, z) && gap(x, z) > .6 && !crossed(PLACES[0][0], PLACES[0][1], x, z)) { me.x = x; me.z = z; me.y = level(x, z); return; } } } }); // so that not everyone starts on the same spot
+/** Everybody in the picture: oneself, the other players and the people in the streets */
+let broken = false;
+function figures(now, dt) { camera.updateMatrixWorld(); actors.begin(); try { showMe(dt, { drive, seated: team.seated, face, speed: going, look: [yaw, pitch] }); team.after(now, dt); people.step(dt); } catch (e) { if (!broken) console.error('figures', e); broken = true; } actors.end(); } // a fault in a figure must never stop the picture
 let last = performance.now(), tick = 0, turn = 0;
 sun.shadow.autoUpdate = false; const draw = () => { if (!(turn++ & 1) || pov.fresh()) sun.shadow.needsUpdate = true; renderer.render(scene, camera); }; // the sun's nearby shadows are redrawn every second frame
 function loop(now) {
-  requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; if (noteUntil && now > noteUntil) { noteUntil = 0; $('tip').textContent = fly ? FLYTIP : heli.on() ? 'Space up, Shift down, W S A D fly, land and press E to get out' : drive.current() ? drive.seat() ? 'C to change seats, E to get out' : 'E to get out' : 'F to fly, V for first person, M for the map'.replace('first', third ? 'first' : 'third'); } if (map.isOpen()) { sound.step(dt); return; } clock.value += dt; team.before(now, dt); step(dt); team.after(now, dt); people.step(dt); draw(); sound.step(dt);
+  requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; if (noteUntil && now > noteUntil) { noteUntil = 0; $('tip').textContent = fly ? FLYTIP : heli.on() ? 'Space up, Shift down, W S A D fly, land and press E to get out' : drive.current() ? drive.seat() ? 'C to change seats, E to get out' : 'E to get out' : 'F to fly, V for first person, M for the map'.replace('first', third ? 'first' : 'third'); } if (map.isOpen()) { sound.step(dt); return; } clock.value += dt; team.before(now, dt); step(dt); figures(now, dt); draw(); sound.step(dt);
   if (raw < .5) fps += (1 / Math.max(raw, .001) - fps) * .04;
   if (drive.current()) $('speed').firstChild.data = drive.speed();
   if (tick % 5 === 0) heli.signs(fly || !!drive.current() || !!drive.closest());
@@ -485,7 +489,7 @@ function loop(now) {
   if (++tick % 20 === 0) { const [la, lo] = meta.origin; $('pos').textContent = `${(la - me.z / 110740).toFixed(5)}, ${(lo + me.x / 103800).toFixed(5)}  ·  ${fly ? Math.round(me.y - H(me.x, me.z)) + ' m up  ·  ' : ''}${Math.round(fps)} fps`; if (!document.hidden && ready && fps < 38 && ratio > .85) { if (++slow > 6) { ratio = Math.max(.8, ratio - .2); renderer.setPixelRatio(ratio); slow = 0; } } else slow = 0; }
 }
 show(3, 1); show(4, .1, 'last step, a few seconds'); msg.textContent = 'Almost ready…'; await breathe(0);
-setTime(); step(.016); await renderer.compileAsync(scene, camera); show(4, .6); await breathe(0); draw(); draw(); // the first picture sends everything nearby to the graphics chip
+setTime(); step(.016); figures(performance.now(), .016); await renderer.compileAsync(scene, camera); show(4, .6); await breathe(0); draw(); draw(); // the first picture sends everything nearby to the graphics chip
 ready = true; done();
-window.game = { team, people, drive, heli, pov, swapView, sound, map, openMap, jumpTo, me, H, level, allowed, onRoad, setFly, camera, flying: () => fly, go, keys, step, push, grid, renderer, scene, sunset: b => { sunset = b; setTime(); }, view: b => third = b, aim: (y, p = -.04) => { yaw = face = y; pitch = p; }, play: b => { playing = b; $('start').hidden = b; }, stats: () => ({ fps: Math.round(fps), ratio, tris: renderer.info.render.triangles, calls: renderer.info.render.calls }), draw };
+window.game = { actors, figures, team, people, drive, heli, pov, swapView, sound, map, openMap, jumpTo, me, H, level, allowed, onRoad, setFly, camera, flying: () => fly, go, keys, step, push, grid, renderer, scene, sunset: b => { sunset = b; setTime(); }, view: b => third = b, aim: (y, p = -.04) => { yaw = face = y; pitch = p; }, play: b => { playing = b; $('start').hidden = b; }, stats: () => ({ fps: Math.round(fps), ratio, tris: renderer.info.render.triangles, calls: renderer.info.render.calls }), draw };
 requestAnimationFrame(loop);

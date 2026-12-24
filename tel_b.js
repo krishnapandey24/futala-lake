@@ -1,8 +1,8 @@
 // Futala Road, section b (stops 1212 to 1223): north side with the cattle wall, SANJAY's stalls, forecourt, name wall and gate of the Animal & Fishery Sciences University and the goat wall round the bend;
 // south side with the hen wall, "प्रिन्स चायनिज सेंटर", "FRIENDS Chinese Center", planters and street trees. From Street View of June 2025; the last 15 m of the south wall (cream and maroon) are from June 2022.
 // Joints of the wall panels were fitted to all pictures at once (3 to 8 pixels). s: metres along L (north) or KS (south), o: metres outside that line. Heights: above the road.
-import { fillRect, line } from './exact.js?c113dec9';
-import { L, KS, KN, beside } from './tel_road.js?c113dec9';
+import { fillRect, line } from './exact.js?e92ca471';
+import { L, KS, KN, beside } from './tel_road.js?e92ca471';
 
 const K = '1C1C1E', STEEL = 'A4A8A8', BAMBOO = ['9A8668', 'A89272', '8A7658'], BARK = '5A4A3E', DBARK = '3E342E', COPE = '8C867A';
 const NEEM = ['5E7E30', '6E8E3A', '4C6C28', '82A248'], TEAK = ['7E9E3A', '94B046', '6A8A32', 'A8BE54'], DARK = ['3E5A28', '4C6A30', '5A7A36', '34501F'], LIGHT = ['7A9C40', '8EAE4C', '688A36', 'A2BE58'], CREEP = ['86A44C', '96B458', '6E8E3E', 'AABE68'], DRY = ['8A7A50', '7A7046', '9A8E5C'], WEED = ['6E8C3A', '7E9A44', '5A742E'], FLAME = ['F0622E', 'FF7A3C', 'E8501E', 'FF8A4A'];
