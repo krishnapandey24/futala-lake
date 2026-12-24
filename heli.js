@@ -2,7 +2,7 @@
 // Everything is modelled here in code. Sizes come from a dimensioned drawing of the Mi-8; place, heading, windows, lettering and paint from Street View (November 2025), see docs/how-we-built-it.md.
 // Own axes: nose along +x, up +y, right-hand side +z, the origin on the ground under the rotor mast. In the drawing s is metres behind the tip of the nose, so x = MAST - s.
 import * as THREE from 'three';
-import { surface } from './look.js?5c69b9cd';
+import { surface } from './look.js?c113dec9';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t), RAD = Math.PI / 180, MAST = 5.55;
 const lin = (r, g, b) => { const c = new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace); return [c.r, c.g, c.b]; };
@@ -324,7 +324,7 @@ export function makeHeli(g) {
   { const mean = PARKED.reduce((s, b, i) => s + Math.atan2(Math.sin(b.a - i * 72 * RAD), Math.cos(b.a - i * 72 * RAD)), 0) / 5; PARKED.forEach((b, i) => { b.lag = Math.atan2(Math.sin(b.a - i * 72 * RAD - mean), Math.cos(b.a - i * 72 * RAD - mean)); }); PARKED.turn = mean; }
 
   // ---- state
-  const s = { x: PAD.x, y: home.road + PAD.lift, z: PAD.z, h: HEAD, pitch: PAD.nose, roll: 0, vx: 0, vy: 0, vz: 0, turn: 0, rpm: 0, phase: PARKED.turn, landed: true, perched: true, alt: 0, hit: 0, load: 0, water: false }; let on = false, leaving = false, shown = false, cells = null, blend = 0, back = 17, tip = 0, moved = true, scan = 0; const from = V(), a = V(), b = V(), q1 = new THREE.Quaternion(), eul = new THREE.Euler(0, 0, 0, 'YZX');
+  const s = { x: PAD.x, y: home.road + PAD.lift, z: PAD.z, h: HEAD, pitch: PAD.nose, roll: 0, vx: 0, vy: 0, vz: 0, turn: 0, rpm: 0, phase: PARKED.turn, landed: true, perched: true, alt: 0, hit: 0, load: 0, water: false }; let on = false, leaving = false, shown = false, cells = null, blend = 0, back = 17, tip = 0, moved = true, scan = 0, guest = false, used = false; const from = V(), a = V(), b = V(), q1 = new THREE.Quaternion(), eul = new THREE.Euler(0, 0, 0, 'YZX');
   const local = (u, w) => { const c = Math.cos(s.h), e = -Math.sin(s.h); return [s.x + u * c - w * e, s.z + u * e + w * c]; }, speed = () => Math.hypot(s.vx, s.vz), say = t => { const n = performance.now(); if (n > tip) { tip = n + 2500; g.say(t); } };
   const settle = () => { cells = s.perched ? null : g.block(...local(1.1, 0), s.h, 4.5, 1.2); }; g.block(PAD.x, PAD.z, -PAD.square * RAD, .6, .6);
   const inBox = (x, z, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > z) !== (r[j][1] > z) && x < (r[j][0] - r[i][0]) * (z - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
@@ -389,24 +389,31 @@ export function makeHeli(g) {
     const fov = 65 + Math.min(10, sp * .16); if (Math.abs(camera.fov - fov) > .05) { camera.fov += (fov - camera.fov) * Math.min(1, dt * 3); camera.updateProjectionMatrix(); }
   }
   const reach = () => { const c = Math.cos(s.h), e = -Math.sin(s.h), dx = me.x - s.x, dz = me.z - s.z, u = dx * c + dz * e, w = -dx * e + dz * c; return Math.hypot(Math.max(0, u - 5.5, -4.6 - u), Math.max(0, Math.abs(w) - 1.6)); }; // from the cabin
-  const near = () => !on && reach() < (s.perched ? 6 : 3.2) && Math.abs(me.y - s.y) < 4;
+  const near = () => !on && !guest && reach() < (s.perched ? 6 : 3.2) && Math.abs(me.y - s.y) < 4;
   function hud(o) { const q = $('speed'); q.hidden = !o; q.lastElementChild.textContent = ' km/h'; }
   function enter() {
-    if (on || !near()) return false; on = true; leaving = false; from.copy(camera.position); blend = 1; back = 17; g.body.visible = false; if (cells) { g.unblock(cells); cells = null; } fl = floor(); if (!g.third()) { g.yaw(s.h - Math.PI / 2); g.pitch(-.1); } hud(true); shown = false; $('use').hidden = true; g.changed(true);
+    if (on || !near()) return false; on = used = true; leaving = false; from.copy(camera.position); blend = 1; back = 17; g.body.visible = false; if (cells) { g.unblock(cells); cells = null; } fl = floor(); if (!g.third()) { g.yaw(s.h - Math.PI / 2); g.pitch(-.1); } hud(true); shown = false; $('use').hidden = true; g.changed(true);
     g.say('Space up, Shift down, W forward, S back and slow, A D turn, V cockpit, E get out after landing'); tip = performance.now() + 2500; return true; }
   function spot() { // where one can step out: open ground beside it, not inside the railing
     for (let r = 2.4; r < 16; r += .7) for (let i = 0, n = Math.ceil(r * 5); i < n; i++) { const w = i / n * 6.283 - s.h + Math.PI / 2 + Math.PI, x = s.x + Math.cos(w) * r, z = s.z + Math.sin(w) * r; if (g.free(x, z) && !inBox(x, z, home.out) && (s.perched ? x > 81.8 : Math.abs(g.level(x, z) - s.y) < 2.5)) return [x, z]; } return null; }
   function out() { const p = spot(); if (!p) { leaving = false; say(s.roof ? 'There is no way down from this roof. Land on the ground to get out' : 'You can only get out next to a street you can walk on. Try the map (M)'); return false; }
     on = leaving = false; me.x = p[0]; me.z = p[1]; me.y = g.level(p[0], p[1]); settle(); g.body.visible = true; camera.fov = 65; camera.up.set(0, 1, 0); camera.updateProjectionMatrix(); inner.visible = false; hud(false); g.yaw(Math.atan2(-(s.x - me.x), -(s.z - me.z))); g.pitch(-.04); g.changed(false); return true; }
-  function exit() { if (!on) return true; if (s.landed) return out(); if (s.alt < 4 && speed() < 4 && fl.ok) { leaving = true; return false; } say(fl.why && !fl.ok ? fl.why : 'Land first: hold Shift to go down'); return false; }
+  function exit(force) { if (!on) return true; if (force) { on = leaving = false; g.body.visible = true; camera.fov = 65; camera.up.set(0, 1, 0); camera.updateProjectionMatrix(); inner.visible = false; hud(false); g.changed(false); g.toGround(); return true; } if (s.landed) return out(); if (s.alt < 4 && speed() < 4 && fl.ok) { leaving = true; return false; } say(fl.why && !fl.ok ? fl.why : 'Land first: hold Shift to go down'); return false; }
   /** The map or a number key: the machine comes along, 30 m or more above the new place */
   function jump(x, z) { const up = Math.max(30, s.landed ? 0 : s.y - g.H(s.x, s.z)); if (cells) { g.unblock(cells); cells = null; } Object.assign(s, { x, z, vx: 0, vy: 0, vz: 0, turn: 0, pitch: 0, roll: 0, landed: false, perched: false, rpm: 1, to: null }); roofs.work(x, z, 60, 1500); let t = -99; for (let i = -10; i <= 10; i += 2) for (let j = -10; j <= 10; j += 2) t = Math.max(t, roofs.at(x + i, z + j)); s.y = Math.min(g.bounds[4], Math.max(g.H(x, z) + up, t + 8)); me.set(s.x, s.y + 1, s.z); fl = floor(); s.alt = s.y - fl.y; return 0; }
   show(0); body.traverse(o => { if (o.isMesh) o.frustumCulled = true; }); settle();
   return {
-    enter, exit, jump, near, state: s, model: body, home, roofs, on: () => on, speed: () => Math.round(speed() * 3.6),
+    enter, exit, jump, near, moved: () => used,
+    /** For the others: where it is, how fast the rotor turns, whether it stands */
+    pose: () => [s.x, s.y, s.z, s.h, s.pitch, s.roll, s.rpm, speed(), s.load, (s.landed ? 1 : 0) + (s.perched ? 2 : 0)],
+    /** Someone else flies it (b), or has got out; c: where it stands then */
+    guest(b, c) { if (b === guest) { if (!b && c && !on) this.follow(c); return; } guest = b; if (b) { used = true; if (cells) { g.unblock(cells); cells = null; } } else { if (c) this.follow(c); s.vx = s.vy = s.vz = 0; if (!on) { if (cells) g.unblock(cells); settle(); } } moved = true; },
+    follow(c) { [s.x, s.y, s.z, s.h, s.pitch, s.roll, s.rpm, , s.load] = c; const l = Math.round(c[9]); s.landed = !!(l & 1); s.perched = !!(l & 2); s.to = null; s.hit = 0; moved = true; },
+    /** Back on its stand, as at the start */
+    home0() { if (on) return; if (cells) g.unblock(cells); Object.assign(s, { x: PAD.x, y: home.road + PAD.lift, z: PAD.z, h: HEAD, pitch: PAD.nose, roll: 0, rpm: 0, vx: 0, vy: 0, vz: 0, landed: true, perched: true, to: null, phase: PARKED.turn }); used = guest = false; settle(); moved = true; }, state: s, model: body, home, roofs, on: () => on, speed: () => Math.round(speed() * 3.6),
     /** Once per picture. True while one sits in it */
     step(dt) {
-      if (!on) { if (s.rpm > 0) { s.rpm = Math.max(0, s.rpm - dt / 9 * (.25 + s.rpm)); s.load *= Math.exp(-dt * 2); if (!s.rpm) { s.phase = PARKED.turn + Math.round((s.phase - PARKED.turn) / 1.2566) * 1.2566; } } rest(dt); show(dt); moved = false; return false; }
+      if (guest) { show(dt); return false; } if (!on) { if (s.rpm > 0) { s.rpm = Math.max(0, s.rpm - dt / 9 * (.25 + s.rpm)); s.load *= Math.exp(-dt * 2); if (!s.rpm) { s.phase = PARKED.turn + Math.round((s.phase - PARKED.turn) / 1.2566) * 1.2566; } } rest(dt); show(dt); moved = false; return false; }
       if ((scan -= dt) < 0) { if (roofs.work(s.x, s.z, 260, 3)) scan = .4; } const h = s.h; fly(dt); if (s.landed) rest(dt); if (leaving && s.landed && speed() < .5 && out()) { show(dt); return false; } me.set(s.x, s.y + 1, s.z); show(dt); look(dt, s.h - h); return true; },
     /** The line of help at the bottom, and the speed; often */
     signs(car) { if (on) { const q = $('speed'); q.firstChild.data = Math.round(speed() * 3.6); q.lastElementChild.textContent = ` km/h · ${Math.max(0, Math.round(s.landed ? 0 : s.y - Math.max(g.H(s.x, s.z), -.95)))} m up`; return; } const w = !car && near(); if (w !== shown) { shown = w; if (w) $('use').textContent = 'E: fly the helicopter'; if (w || !car) $('use').hidden = !w; } },

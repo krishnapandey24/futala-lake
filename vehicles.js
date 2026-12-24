@@ -19,11 +19,12 @@ export const MODELS = [
   { file: 'shine', name: 'Honda Shine', of: 'scooter', share: 17, colours: [0x16357f, BLACK, 0x7c0f16, GREY], k: { ...BIKE, top: kmh(102), acc: 2.7, grip: 5.8, seat: [-.33, .80, 0], eye: [-.08, 1.54, 0] } },
   { file: 'pulsar', name: 'Bajaj Pulsar', of: 'scooter', share: 14, colours: [0xa80f14, 0x1746b8, 0xa80f14, 0x8d9296], k: { ...BIKE, top: kmh(115), acc: 3.4, grip: 6.2, seat: [-.30, .80, 0], eye: [-.05, 1.54, 0] } },
   { file: 'jupiter', name: 'TVS Jupiter', of: 'scooter', share: 13, colours: [WHITE], k: { ...BIKE, top: kmh(83), acc: 2.4, grip: 5.4, seat: [-.27, .78, 0], eye: [-.05, 1.52, 0] } },
+  { file: 'bullet', name: 'Royal Enfield Bullet 350', of: 'scooter', share: 0, colours: [BLACK, BLACK, 0x4a0d12, BLACK, 0x3d4347], k: { ...BIKE, size: [1.05, .34], top: kmh(110), acc: 2.9, grip: 6, seat: [-.27, .80, 0], eye: [-.12, 1.54, 0] } },
   { file: 'auto', name: 'auto rickshaw', of: 'auto', share: 1, colours: [WHITE], k: { open: true, size: [1.28, .66], top: 15, acc: 1.6, brake: 5.5, back: 2.5, lock: .7, grip: 6, seat: [.28, .70, 0], eye: [.42, 1.36, 0], cam: [5.2, 1.7], glass: .14 } },
 ];
-import { KNOWN } from './known.js?5c69b9cd'; // vehicles whose model and colour are written down from Street View
+import { KNOWN } from './known.js?c113dec9'; // vehicles whose model and colour are written down from Street View
 const LETTER = { W: WHITE, K: BLACK, S: SILVER, R: RED };
-const STEER = { splendor: [[.905, .855], [-.301, .555]], shine: [[.945, .945], [-.31, .642]], activa: [[.90, .95], [-.36, .72]], pulsar: [[1.064, .717], [-.53, 1]] }; // steering axis on the photo: a point and the direction
+const STEER = { splendor: [[.905, .855], [-.301, .555]], shine: [[.945, .945], [-.31, .642]], activa: [[.90, .95], [-.36, .72]], pulsar: [[1.064, .717], [-.53, 1]], bullet: [[1.03, .845], [-.452, .892]] }; // steering axis on the photo: a point and the direction
 
 // Every model has its own table of colours: a small picture, one column per number, colour in the first row, metalness and roughness in the second
 const look = (table, glass) => { // glass: how dark the windows are
@@ -78,6 +79,7 @@ export function choose(kind, x, z) {
   const seen = KNOWN.find(k => Math.abs(k[0] - x) < .06 && Math.abs(k[1] - z) < .06); if (seen) return { m: MODELS.find(m => m.file === seen[2]), colour: new THREE.Color(seen[3]), lean: kind === 'scooter' ? -.13 : 0 };
   const f = (a, b) => { const s = Math.sin(x * a + z * b) * 43758.5453; return s - Math.floor(s); }, of = kind.startsWith('car') ? 'car' : kind, l = MODELS.filter(m => m.of === of); let r = f(12.9898, 78.233) * l.reduce((a, m) => a + m.share, 0), m = l[0];
   for (const q of l) { m = q; if ((r -= q.share) < 0) break; }
+  if (of === 'scooter' && f(3.17, 8.41) < .03) m = MODELS.find(q => q.file === 'bullet'); // about as many as on the Street View pictures: 4 in 123 motorbikes, scooters not counted
   const own = LETTER[kind[3]], c = of === 'car' && own !== undefined ? own : m.colours[Math.floor(f(39.346, 11.135) * m.colours.length)];
   return { m, colour: new THREE.Color(c), lean: of === 'scooter' && f(7.13, 5.91) < .7 ? -.13 : 0 };
 }

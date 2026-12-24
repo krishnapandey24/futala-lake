@@ -1,10 +1,10 @@
 // MG Nagar road, north side, section D: from the lane at stop 822 (x = 235) west to the plot with the wire fence at stop 836 (x = 57).
 // Street View November 2025, stops 822 to 836. The cameras were fitted first (62 points seen from two stops each), CAM holds their exact
 // places: metres of the map, heading, height of the camera above the ground. See surendra_a.js for how to read the rest.
-import { line, fillRect } from './exact.js?5c69b9cd';
-import { makeView } from './trace.js?5c69b9cd';
-import { board, patch, dot } from './surendra_a.js?5c69b9cd';
-import { kit } from './surendra_e.js?5c69b9cd';
+import { line, fillRect } from './exact.js?c113dec9';
+import { makeView } from './trace.js?c113dec9';
+import { board, patch, dot } from './surendra_a.js?c113dec9';
+import { kit } from './surendra_e.js?c113dec9';
 
 const CAM = { 820: [259.44, 1687.65, 2.96, 2.35], 821: [248.97, 1688.54, 2.96, 2.35], 822: [233.22, 1690.1, 2.01, 2.21], 823: [225.23, 1689.41, 2.02, 2.37], 824: [215.33, 1689.98, 2.27, 2.4], 825: [195.11, 1690.61, 2.15, 2.29], 826: [184.93, 1691.22, 2.11, 2.37], 827: [173.76, 1692.22, 2.01, 2.35], 828: [163.82, 1693.03, 3.13, 2.34], 829: [153.53, 1692.54, 2.95, 2.38], 830: [143.29, 1692.78, 2.92, 2.41], 831: [122.93, 1693.97, 2.87, 2.21], 832: [112.72, 1694.56, 3.01, 2.31], 833: [102.38, 1695.42, 2.96, 2.36], 834: [92.5, 1696, 2.99, 2.38], 835: [82.44, 1696.66, 2.99, 2.37], 836: [62.22, 1697.59, 2.96, 2.35] };
 const WALL = [[235.2, 1694.1], [220.2, 1694.66], [205, 1695.42], [190, 1696.12], [179.1, 1696.54], [173, 1696.85], [160.5, 1697.5], [147.5, 1698.04], [130, 1698.92], [116.6, 1699.77], [107.2, 1700.24], [97.7, 1700.84], [87.5, 1701.26], [70, 1702.05], [57, 1702.6]]; // face of the garden walls towards the road

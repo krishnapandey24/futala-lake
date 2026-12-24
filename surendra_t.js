@@ -1,9 +1,9 @@
 // Surendragarh, lane to the south-west of its north end: south side of the short road (stops 732 to 736, November 2025), then the east side of the lane (600 to 609; from 601 on the pictures are of July 2022).
 // Corners were measured from two cameras each (east and north in metres of the map). See surendra_a.js for how to read it.
-import { line, fillRect } from './exact.js?5c69b9cd';
-import { makeView } from './trace.js?5c69b9cd';
-import { board, patch, dot, figure, goods } from './surendra_a.js?5c69b9cd';
-import { kit } from './surendra_e.js?5c69b9cd';
+import { line, fillRect } from './exact.js?c113dec9';
+import { makeView } from './trace.js?c113dec9';
+import { board, patch, dot, figure, goods } from './surendra_a.js?c113dec9';
+import { kit } from './surendra_e.js?c113dec9';
 
 const CAM = { 732: [21.1721586, 79.0473562], 733: [21.1721478, 79.0472674], 734: [21.1721356, 79.0471721], 735: [21.1721228, 79.0470778], 736: [21.1721184, 79.0469781], 600: [21.172124, 79.0468857], 601: [21.171979, 79.0469068], 602: [21.1718892, 79.0468827], 604: [21.1718018, 79.0468599], 605: [21.1717118, 79.0468359], 606: [21.171623, 79.0468095], 607: [21.1715361, 79.0467945], 608: [21.1714466, 79.0467804], 609: [21.1713554, 79.0467661] };
 const HEAD = { 732: 174, 733: 174, 734: 174, 735: 174, 736: 174, 600: 101, 601: 101, 602: 101, 604: 105, 605: 105, 606: 102, 607: 102, 608: 102, 609: 99 };

@@ -1,10 +1,10 @@
 // Surendragarh main road, north-east side, stops 500 (south-east) to 517 (north-west). See surendra_a.js for how to read it.
 // Corners were measured from two Street View cameras each and are written as places of the map (metres east and north).
 // Each house takes its heights from the stop it was drawn from, so it follows if the ground of the game is corrected there.
-import { fillRect, line } from './exact.js?5c69b9cd';
-import { makeView, POLES } from './trace.js?5c69b9cd';
-import { board, patch, dot, figure, goods } from './surendra_a.js?5c69b9cd';
-import { kit } from './surendra_e.js?5c69b9cd';
+import { fillRect, line } from './exact.js?c113dec9';
+import { makeView, POLES } from './trace.js?c113dec9';
+import { board, patch, dot, figure, goods } from './surendra_a.js?c113dec9';
+import { kit } from './surendra_e.js?c113dec9';
 
 const CAM = { 500: [21.1680739, 79.0488783], 501: [21.1681353, 79.0488044], 502: [21.1681987, 79.0487327], 503: [21.1682615, 79.0486604], 504: [21.1683214, 79.0485876], 505: [21.1683796, 79.0485126], 506: [21.1684406, 79.0484373], 508: [21.168557, 79.0482892], 509: [21.1686225, 79.0482133], 510: [21.1686891, 79.0481328], 511: [21.1687471, 79.0480561], 512: [21.1688761, 79.0479244], 513: [21.1689495, 79.0478642], 514: [21.1690136, 79.0477821], 515: [21.1690754, 79.0477098], 516: [21.1691381, 79.0476423], 517: [21.1692033, 79.0475759] };
 const HEAD = { 500: 41, 501: 41, 502: 41, 503: 41, 504: 42, 505: 40, 506: 39, 508: 39, 509: 41, 510: 44, 511: 44, 512: 44, 513: 44, 514: 44, 515: 44, 516: 44, 517: 44 };

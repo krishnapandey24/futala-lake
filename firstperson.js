@@ -1,7 +1,7 @@
 // First person: your own arms, body and legs, hands on the real handlebar or wheel, and a simple cabin for vehicles whose model has none.
 // The body's own frame: right is +x, up is +y, forward is -z, as the figure in game.js. A vehicle's frame: nose +x, up +y, right +z.
 import * as THREE from 'three';
-import { onlyShadow } from './vehicles.js?5c69b9cd';
+import { onlyShadow } from './vehicles.js?c113dec9';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
 const SKIN = 0x9a6a4a, SHIRT = 0x2f5d8a, CLOTH = 0x2b3038, SHOE = 0x22201e; // the same as the figure seen in third person (game.js)
@@ -88,6 +88,7 @@ const FP = {
   splendor: { ...BIKE, grip: [[.226, .990, .230], [.64, .12, -.76]] },
   shine: { ...BIKE, eye: [-.24, 1.49, 0], grip: [[.241, 1.012, .240], [.55, .13, -.82]] },
   pulsar: { ...BIKE, eye: [-.26, 1.49, 0], grip: [[.160, 1.032, .312], [.56, 0, -.83]] },
+  bullet: { ...BIKE, eye: [-.27, 1.50, 0], hip: [-.36, .84], grip: [[.207, 1.111, .320], [.31, .07, -.95]], foot: [-.06, .37, .205] },
   activa: { ...BIKE, eye: [-.20, 1.45, 0], hip: [-.29, .79], foot: [.16, .29, .12], grip: [[.238, .954, .232], [.52, .14, -.84]], toe: 0 },
   jupiter: { ...BIKE, eye: [-.19, 1.48, 0], hip: [-.29, .82], foot: [.16, .29, .12], grip: [[.291, 1.027, .285], [.15, 0, -.99]], toe: 0, cut: { above: .935, at: [.42, 1, 0], axis: [-.36, .93, 0] } },
   auto: { eye: [.10, 1.36, 0], hip: [.14, .69], foot: [.50, .30, .17], grip: [[.505, .985, .225], [.55, .05, -.83]], toe: 0, knee: .5, cut: { whole: [.45, .90, -.45, .70, 1.06, .45], at: [.60, 1, 0], axis: [-.3, .95, 0] } },
@@ -279,6 +280,8 @@ export function makeView(g) {
       const close = camera.position.distanceTo(eye) < .7; if (!third) { camera.lookAt(a.copy(camera.position).add(l)); camera.up.set(0, 1, 0); group.visible = close; body.visible = !close && (!o || !!o.k.open); } else { group.visible = false; if (blend > 0 && close) body.visible = false; }
       was.copy(camera.position); lastYaw = g.yaw();
     },
+    /** Riding along: no wheel or handlebar in one's hands, only the view that drive.js has set, in the same cabin as the driver's */
+    ride() { const o = drive.current(); if (cab && (g.third() || cab.o !== o)) leave(); if (!g.third() && !cab && !o.k.open) enter(o); group.visible = false; blend = 0; ride = o; first = !g.third(); was.copy(camera.position); lastYaw = g.yaw(); },
     remember() { try { localStorage.setItem(KEEP, g.third() ? 'third' : 'first'); } catch { } },
     /** A moving vehicle's own shadow must be new in every picture: one sits inside it */
     fresh: () => !!cab && Math.abs(drive.state.f) > .3,

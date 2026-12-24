@@ -105,9 +105,11 @@ const SURF = {
   ground: `vec4 m1=mac(vW.xz*.011),m2=mac(vW.xz*.067+.3),m3=mac(vW.xz*.31);vec3 so=tex(5.,2.7,1.2,gU)*mix(S(172.,140.,104.),S(140.,112.,82.),m2.r),b0=gBump;gBump=vec3(0.);vec3 gr=tex(6.,1.7,1.3,gU)*mix(S(158.,147.,102.),S(126.,130.,80.),m2.g)*1.2;float a=smoothstep(.42,.62,spread(vW.xz*.09)+.30*(m3.g-.5));c=mix(so,gr,a);gBump=mix(b0,gBump,a);gR=.96;c*=.86+.28*m1.g;`,
   dust: `vec4 m1=mac(vW.xz*.021),m2=mac(vW.xz*.13+.3);c=tex(5.,2.3,1.1,gU)*mix(S(168.,148.,121.),S(139.,120.,98.),m1.r*.5+m2.r*.5);c=mix(c,c*S(222.,190.,170.)*1.5,smoothstep(1080.,1200.,vW.x)*.7);gR=.97;`,
   asphalt: `vec4 m1=mac(vW.xz*.017),m2=mac(vW.xz*.11),m3=mac(vW.xz*.45);c=tex(4.,1.5,1.0,gU)*mix(S(126.,122.,116.),S(96.,95.,93.),m1.r);c=mix(c,S(160.,143.,118.)*(.8+.4*m3.g),smoothstep(.54,.74,m2.r*.6+m1.g*.4+.10*(m3.r-.5))*.55);float pt=smoothstep(.70,.705,m1.b);c*=mix(1.,.80,pt);gR=.92-.05*pt;`,
+  paving: `c=tex(7.,1.92,1.1,gU)*mix(S(148.,145.,138.),S(124.,119.,110.),mac(vW.xz*.05).r);c*=mix(.86,1.08,mac(vW.xz*.23).g);`,          // the same grey stones without the yellow lines: Seminary Hills Road
   paver: `c=tex(7.,1.92,1.1,gU)*mix(S(150.,146.,137.),S(128.,122.,111.),mac(vW.xz*.05).r);{vec2 g=vec2(vW.x+vW.z,vW.x-vW.z)/7.,d=abs(fract(g)-.5);float w=length(fwidth(vW.xz))/7.;c=mix(c,S(176.,142.,86.),(1.-smoothstep(.03,.03+w,min(d.x,d.y)))*.75);}`,
   footpath: `c=tex(8.,1.6,1.1,gU)*mix(S(172.,165.,152.),S(132.,122.,107.),mac(vW.xz*.06).r);`,
   plaza: `vec2 p=vW.xz/7.;p.x+=mod(floor(p.y),2.)*.5;vec2 q=vec2(fract(p.x)-.5,fract(p.y));float a=abs(fract(length(q*vec2(1.,.8))*7.)-.5);c=mix(S(186.,173.,148.),S(158.,145.,122.),mac(vW.xz*.025).r);c*=mix(.8,1.,smoothstep(.02,.08+length(fwidth(vW.xz))*1.3,a));c*=tex(1.,2.4,.6,gU)*1.05;`,
+  pavers: `c=mix(vec3(dot(c,vec3(.30,.59,.11))),c,.66);c*=tex(7.,1.92,1.1,gU);c*=mix(.82,1.02,mac(vW.xz*.23).g);`,          // interlocking pavers in the colour given: Futala Road
   clad: `c*=tex(2.,1.36,1.2,gU*vec2(1.,1.5454));${wallWear(.8)}`,
   room: `if(abs(gN.y)<.5){c=room(gU,3.1,3.4,1.);gR=.9;}`, // the inside of an open shop
   bark: `vec3 an=abs(gN);gU=vec2(an.x>an.z?vW.z:vW.x,vW.y);c*=tex(11.,1.1,1.5,gU);c*=mix(.7,1.,smoothstep(0.,.5,vColor.a*12.75));c*=mix(.85,1.15,mac(vW.xz*.05).r);`,

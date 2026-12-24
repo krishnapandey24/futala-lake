@@ -1,9 +1,9 @@
 // MG Nagar road, north side, from the junction with Surendragarh's main road (stop 800) west to the lane at stop 808. See surendra_a.js for how to read it.
 // Corners were measured from two Street View cameras each and are written as places of the map (metres east and north).
-import { fillRect, line } from './exact.js?5c69b9cd';
-import { makeView, POLES } from './trace.js?5c69b9cd';
-import { board, patch, dot, figure } from './surendra_a.js?5c69b9cd';
-import { kit } from './surendra_e.js?5c69b9cd';
+import { fillRect, line } from './exact.js?c113dec9';
+import { makeView, POLES } from './trace.js?c113dec9';
+import { board, patch, dot, figure } from './surendra_a.js?c113dec9';
+import { kit } from './surendra_e.js?c113dec9';
 
 const CAM = { 800: [21.1664687, 79.0498317], 801: [21.1665507, 79.0496929], 802: [21.1665549, 79.0495936], 803: [21.1665573, 79.0494948], 804: [21.1665558, 79.0493948], 805: [21.1665675, 79.0492942], 806: [21.166575, 79.049197], 807: [21.166581, 79.0489876], 808: [21.1665852, 79.0488822] };
 const HEAD = { 800: 4, 801: 4, 802: 4, 803: 4, 804: 4, 805: 2, 806: 2, 807: 2, 808: 3 };

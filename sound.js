@@ -8,6 +8,7 @@ const SINGLE = { start: 'start_bike', wait: 1.1, idle: 11, max: 62, shift: .68, 
 const ENGINES = {
   splendor: { ...SINGLE, gears: [7, 13, 19, 26] }, shine: { ...SINGLE, max: 64, gears: [7, 13, 19, 25, 31] },
   pulsar: { ...SINGLE, max: 76, shift: .72, gears: [8, 14, 20, 27, 35], clips: ['bike0', 'bike1', 'bike2'], loud: 1.15 },
+  bullet: { ...SINGLE, idle: 8.7, max: 51, shift: .62, gears: [10, 15.5, 20.5, 26, 31.5], clips: ['bull0', 'bull1', 'bull2'], loud: 1.2 }, // a slow, heavy single
   scooter: { ...SINGLE, start: 'start_scooter', wait: .7, idle: 13, max: 62, gears: null, clips: ['bike0', 'scoot1', 'scoot2'], loud: .9 },
   auto: { start: 'start_auto', wait: 1.5, idle: 17, max: 66, shift: .78, gears: [3.6, 7, 11, 17], clips: ['auto0', 'auto1'], loud: 1.1 },
   car: { start: 'start_car', wait: 1.2, stop: 'stop_car', idle: 25, max: 200, shift: .5, gears: [12, 22, 32, 42, 54], clips: ['car0', 'car1', 'car2'], inside: ['car0', 'in1', 'in2'], loud: .8, door: true },
@@ -31,6 +32,7 @@ export function revs(e, s, speed, gas, dt) {
 
 /** g: what the sounds need to know from the game (see game.js) */
 export function makeSound(g) {
+  const passing = new Map(); // engines of the vehicles others drive
   let ctx, out, info, clips = {}, started = false, on = true, awake = false, stepped = 0, loops = {}, ride = null, honk = null, hitBefore = 0, stride = 0, slow = 0, skid, roll, wind; const near = { road: 0, trees: 0, water: 0, high: 0 }, next = { crow: 6, koel: 14, bell: 5 };
   try { on = localStorage.getItem('sound') !== 'off'; } catch { }
   const to = (p, v, t = .08) => p.setTargetAtTime(v, ctx.currentTime, t), gain = (v, into = out) => { const n = ctx.createGain(); n.gain.value = v; n.connect(into); return n; };
@@ -45,7 +47,7 @@ export function makeSound(g) {
     try {
       ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); const limit = ctx.createDynamicsCompressor(); limit.threshold.value = -9; limit.ratio.value = 8; limit.connect(ctx.destination); out = ctx.createGain(); out.gain.value = 0; out.connect(limit);
       info = JSON.parse(new TextDecoder().decode(await g.load('sounds.json'))); prepare();
-      const names = Object.keys(info.clips); names.sort((a, b) => (/^(step|bike|com|scoot|car|auto|in\d|start|horn$)/.test(b) ? 1 : 0) - (/^(step|bike|com|scoot|car|auto|in\d|start|horn$)/.test(a) ? 1 : 0)); // what one uses first comes first
+      const names = Object.keys(info.clips); names.sort((a, b) => (/^(step|bike|bull|com|scoot|car|auto|in\d|start|horn$)/.test(b) ? 1 : 0) - (/^(step|bike|bull|com|scoot|car|auto|in\d|start|horn$)/.test(a) ? 1 : 0)); // what one uses first comes first
       const fetchOne = async n => { try { clips[n] = { buffer: await ctx.decodeAudioData(await g.load(n + '.mp3')), ...info.clips[n] }; } catch (e) { console.warn('sound', n, e.message); } };
       let i = 0; await Promise.all(Array.from({ length: 4 }, async () => { while (i < names.length) await fetchOne(names[i++]); }));
       for (const n of ['street', 'horns', 'birds', 'night', 'water']) if (clips[n]) { const v = gain(0), f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 16000; f.connect(v); loop(n, f); loops[n] = { v, f }; }
@@ -82,31 +84,46 @@ export function makeSound(g) {
   function feet() { const n = Math.floor(g.phase() / Math.PI); if (n === stride) return; stride = n; const v = g.speed(); if (v < .4) return; const soft = !g.paved(g.me.x, g.me.z); once('step' + Math.floor(Math.random() * 8), VOLUME.steps * (v > 3 ? 1 : .55) * (soft ? .6 : 1), null, between(.9, 1.1) * (soft ? .72 : 1)); }
 
   // the vehicle one drives
-  function mount(o) {
+  function hook(o) {
     const e = engineOf(o), p = spot(o.x, 0, o.z, Math.max(5, o.k.cam?.[0] || 5)), v = gain(0, p), f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2500; f.connect(v); const all = [...new Set([...e.clips, ...(e.inside || [])])].filter(n => clips[n]), parts = {};
     for (const n of all) { const w = gain(0, f); parts[n] = { w, s: loop(n, w), hz: clips[n].hz }; }
-    ride = { o, e, p, v, f, parts, state: {}, t: 0, was: [o.x, o.z] }; hitBefore = 0; if (e.door) once('door', .5); setTimeout(() => ride?.o === o && once(e.start, .5), e.door ? 450 : 0); ride.wait = e.wait + (e.door ? .45 : 0);
+    return { o, e, p, v, f, parts, state: {}, t: 0, was: [o.x, o.z] };
+  }
+  function unhook(r) { to(r.v.gain, 0, .12); setTimeout(() => { for (const q of Object.values(r.parts)) { q.s?.stop(); q.w.disconnect(); } r.v.disconnect(); r.p.disconnect(); }, 900); }
+  function mount(o) {
+    ride = hook(o); const { e } = ride; hitBefore = 0; if (e.door) once('door', .5); setTimeout(() => ride?.o === o && once(e.start, .5), e.door ? 450 : 0); ride.wait = e.wait + (e.door ? .45 : 0);
   }
   function unmount() {
-    const r = ride; ride = null; honkOff(); to(r.v.gain, 0, .12); if (r.e.stop) once(r.e.stop, .4); if (r.e.door) setTimeout(() => once('door', .5), 500);
-    setTimeout(() => { for (const q of Object.values(r.parts)) { q.s?.stop(); q.w.disconnect(); } r.v.disconnect(); r.p.disconnect(); }, 900); for (const l of [skid, roll?.v]) if (l) to(l.gain, 0, .1);
+    const r = ride; ride = null; honkOff(); unhook(r); if (r.e.stop) once(r.e.stop, .4); if (r.e.door) setTimeout(() => once('door', .5), 500);
+    for (const l of [skid, roll?.v]) if (l) to(l.gain, 0, .1);
   }
-  function honkOn() { const e = ride.e, heavy = e.pitch, notes = heavy ? [.62, .78] : e.door ? [.94, 1.18] : e === ENGINES.auto ? [.9] : [e.gears ? 1 : 1.06], v = gain(0, ride.p); to(v.gain, VOLUME.horn / Math.sqrt(notes.length), .008); honk = { v, s: notes.map(r => { const s = source('horn', v, r); s?.start(0, .05); return s; }) }; }
-  function honkOff() { if (!honk) return; const h = honk; honk = null; to(h.v.gain, 0, .02); setTimeout(() => { h.s.forEach(s => s?.stop()); h.v.disconnect(); }, 200); }
-  function engine(dt) {
-    const o = g.current(); if (ride && ride.o !== o) unmount(); if (o && !ride && clips.bike0) mount(o); if (!ride) return;
-    const r = ride, { e, state } = r, s = g.drive(), k = g.keys, gas = !!(k.KeyW || k.ArrowUp) && g.playing(), back = !!(k.KeyS || k.ArrowDown) && s.f < .3 && g.playing(), pull = gas || back, inside = !g.third(), sp = Math.hypot(s.f, s.side); r.t += dt;
-    const hz = revs(e, state, s.f, pull, dt) * (e.idle && sp < .3 && !pull ? 1 + .012 * Math.sin(r.t * 5) : 1), use = (inside && !o.k.open && e.inside || e.clips).filter(n => r.parts[n]), w = {};
+  function blow(r) { const e = r.e, heavy = e.pitch, notes = heavy ? [.62, .78] : e.door ? [.94, 1.18] : e === ENGINES.auto ? [.9] : [e.gears ? 1 : 1.06], v = gain(0, r.p); to(v.gain, VOLUME.horn / Math.sqrt(notes.length), .008); return { v, s: notes.map(r => { const s = source('horn', v, r); s?.start(0, .05); return s; }) }; }
+  const honkOn = () => { honk = blow(ride); }, hush = h => { to(h.v.gain, 0, .02); setTimeout(() => { h.s.forEach(s => s?.stop()); h.v.disconnect(); }, 200); };
+  function honkOff() { if (!honk) return; const h = honk; honk = null; hush(h); }
+  /** One engine for one picture. y: its height; returns nothing */
+  function turnOver(r, f, pull, inside, y, dt) {
+    const { e, state, o } = r; r.t += dt;
+    const hz = revs(e, state, f, pull, dt) * (e.idle && Math.abs(f) < .3 && !pull ? 1 + .012 * Math.sin(r.t * 5) : 1), use = (inside && !o.k.open && e.inside || e.clips).filter(n => r.parts[n]), w = {}; if (!use.length) return;
     // between which two loops is it? mix those two
     const l = use.map(n => [n, r.parts[n].hz * (e.pitch || 1)]); let i = l.findIndex(([, h]) => h > hz); if (i < 0) w[l.at(-1)[0]] = 1; else if (i === 0) w[l[0][0]] = 1; else { const t = Math.log(hz / l[i - 1][1]) / Math.log(l[i][1] / l[i - 1][1]), q = clamp((t - .1) / .5, 0, 1); w[l[i - 1][0]] = Math.cos(q * Math.PI / 2); w[l[i][0]] = Math.sin(q * Math.PI / 2); }
     for (const [n, q] of Object.entries(r.parts)) { to(q.w.gain, w[n] || 0, .04); if (q.s) to(q.s.playbackRate, clamp(hz / q.hz, .4, 3), .03); }
-    state.load = (state.load ?? 0) + ((pull ? 1 : 0) - (state.load ?? 0)) * Math.min(1, dt * 7); const x = clamp((hz - e.idle) / (e.max - e.idle), 0, 1), closed = inside && !o.k.open;
-    to(r.v.gain, r.t < r.wait * .75 ? 0 : (e.loud || 1) * VOLUME.engine * (.5 + .35 * x + .35 * state.load) * (closed ? .75 : 1), r.t < r.wait * 1.6 ? .18 : .05); to(r.f.frequency, (closed ? 700 : 2200) + 7000 * x + (closed ? 900 : 5000) * state.load, .06);
-    const y = g.me.y + .6; for (const [a, b] of [['positionX', o.x], ['positionY', y], ['positionZ', o.z]]) to(r.p[a], b, .02);
+    state.load = (state.load ?? 0) + ((pull ? 1 : 0) - (state.load ?? 0)) * Math.min(1, dt * 7); const x = clamp((hz - e.idle) / (e.max - e.idle), 0, 1), closed = inside && !o.k.open, wait = r.wait || 0;
+    to(r.v.gain, r.t < wait * .75 ? 0 : (e.loud || 1) * VOLUME.engine * (.5 + .35 * x + .35 * state.load) * (closed ? .75 : 1), r.t < wait * 1.6 ? .18 : .05); to(r.f.frequency, (closed ? 700 : 2200) + 7000 * x + (closed ? 900 : 5000) * state.load, .06);
+    for (const [a, b] of [['positionX', o.x], ['positionY', y], ['positionZ', o.z]]) to(r.p[a], b, .02);
+  }
+  /** The vehicles others drive, as far as one hears them */
+  function traffic(dt) {
+    const L = g.camera.position, seen = new Set(), l = g.traffic().map(o => [Math.hypot(o.x - L.x, o.z - L.z), o]).filter(([d]) => d < 160).sort((a, b) => a[0] - b[0]).slice(0, 5);
+    for (const [, o] of l) { if (!clips.bike0) break; seen.add(o); let r = passing.get(o); if (!r) passing.set(o, r = hook(o)); turnOver(r, o.f || 0, !!o.pull, false, o.mesh.position.y + .6, dt); if (o.horn && !r.honk) r.honk = blow(r); else if (!o.horn && r.honk) { hush(r.honk); r.honk = null; } }
+    for (const [o, r] of passing) if (!seen.has(o)) { if (r.honk) hush(r.honk); unhook(r); passing.delete(o); }
+  }
+  function engine(dt) {
+    const o = g.current(); if (ride && ride.o !== o) unmount(); if (o && !ride && clips.bike0) mount(o); if (!ride) return;
+    const r = ride, s = g.drive(), k = s.rider ? {} : g.keys, gas = !!(k.KeyW || k.ArrowUp) && g.playing(), back = !!(k.KeyS || k.ArrowDown) && s.f < .3 && g.playing(), sp = Math.hypot(s.f, s.side); turnOver(r, s.f, s.rider ? !!s.pull : gas || back, !g.third(), g.me.y + .6, dt);
     const slip = Math.max(0, Math.abs(s.side) - 1.1) + (k.Space && sp > 6 && !o.k.bike ? 1.2 : 0); if (skid) to(skid.gain, sp > 3 ? clamp(slip * .3, 0, 1) * VOLUME.skid : 0, .05);
     to(roll.v.gain, clamp(sp / 28, 0, 1) * VOLUME.roll * (o.k.bike ? .6 : 1), .1); to(roll.q.frequency, 180 + sp * 14, .1);
     if (s.hit > hitBefore + .8) once('bump', clamp(s.hit / 9, .15, 1) * VOLUME.bump, null, between(.8, 1) * (o.k.bike ? 1.25 : 1)); hitBefore = s.hit;
-    if (k.KeyH && g.playing()) { if (!honk) honkOn(); } else honkOff();
+    if (s.rider ? o.horn : k.KeyH && g.playing()) { if (!honk) honkOn(); } else honkOff();
   }
   // The helicopter: no recording, made here. One turn of the rotor is five beats (a soft thump and a rush of air each); two turbines whine above it
   let heli = null;
@@ -137,7 +154,7 @@ export function makeSound(g) {
       if (!ctx || !out) return; const live = on && g.playing() && !document.hidden; if (live !== awake || (live && ctx.state === 'suspended')) { if (live) { ctx.resume?.(); awake = true; to(out.gain, VOLUME.all, .12); } else sleep(); }
       stepped = performance.now(); if (!live || !api.loaded) return;
       const c = g.camera, L = ctx.listener, m = c.matrixWorld.elements; if (L.positionX) { to(L.positionX, c.position.x, .02); to(L.positionY, c.position.y, .02); to(L.positionZ, c.position.z, .02); to(L.forwardX, -m[8], .02); to(L.forwardY, -m[9], .02); to(L.forwardZ, -m[10], .02); to(L.upX, m[4], .02); to(L.upY, m[5], .02); to(L.upZ, m[6], .02); } else { L.setPosition(c.position.x, c.position.y, c.position.z); L.setOrientation(-m[8], -m[9], -m[10], m[4], m[5], m[6]); } // Firefox knows only the old way
-      engine(dt); rotor(); places(dt); air(); if (!ride && !g.flying()) feet(); else stride = Math.floor(g.phase() / Math.PI);
+      engine(dt); traffic(dt); rotor(); places(dt); air(); if (!ride && !g.flying()) feet(); else stride = Math.floor(g.phase() / Math.PI);
     },
     toggle() { on = !on; try { localStorage.setItem('sound', on ? 'on' : 'off'); } catch { } return on; },
     get: () => ({ heli, on, awake, ctx, out, near, clips, loops, ride, honk, next, skid, wind, roll }), // for tests

@@ -17,6 +17,20 @@ export function line(c, t, x, y, size, fill, { w, bold = 700, align = 'left', fo
 export { SERIF, DEVA };
 export const fillRect = (c, f, x, y, w, h) => { c.fillStyle = f; c.fillRect(x, y, w, h); };
 
+// ---- leaves of the trees and creepers: cards with a drawn twig (left half of the picture) or a feathery rain-tree frond (right half)
+function twigPicture() {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d'); x.lineCap = 'round'; let q = 7; const R = () => (q = q * 16807 % 2147483647) / 2147483647;
+  const leaf = (px, py, a, l, v, wide = .24) => { x.save(); x.translate(px, py); x.rotate(a); const w = R(); x.fillStyle = `rgb(${v * (.92 + w * .1)},${v},${v * (.8 + (1 - w) * .16)})`; x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(l * .4, -l * wide, l, 0); x.quadraticCurveTo(l * .4, l * wide, 0, 0); x.fill(); x.restore(); };
+  for (let k = 0; k < 15; k++) { const n = 8 + Math.floor(R() * 4), len = 135 + R() * 80, bend = (R() - .5) * .9; let px = 256 + (R() - .5) * 60, py = 256 + (R() - .5) * 60, d = k * 2.4 + R();
+    for (let i = 0; i < n; i++) { const nx = px + Math.cos(d) * len / n, ny = py + Math.sin(d) * len / n; x.strokeStyle = '#6b6248'; x.lineWidth = 3 - i * .2; x.beginPath(); x.moveTo(px, py); x.lineTo(nx, ny); x.stroke(); px = nx; py = ny; d += bend / n; const v = 125 + k * 6 + R() * 40; for (const e of [-1, 1]) leaf(px, py, d + e * (.65 + R() * .5), 34 + R() * 18, v * (.85 + R() * .15)); } leaf(px, py, d, 40, 230); }
+  const pinna = (px, py, d, l, v) => { x.strokeStyle = '#7c7c50'; x.lineWidth = 2.2; x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(d) * l, py + Math.sin(d) * l); x.stroke(); const n = Math.round(l / 11); for (let i = 1; i <= n; i++) { const t = i / n, a = px + Math.cos(d) * l * t, b = py + Math.sin(d) * l * t, m = 25 * Math.min(1, .55 + t) * (t > .8 ? 1.5 - t * .75 : 1); for (const e of [-1, 1]) leaf(a, b, d + e * 1.15, m, v * (.86 + R() * .2), .34); } };
+  x.strokeStyle = '#6b6248'; x.lineWidth = 5; x.beginPath(); x.moveTo(520, 256); x.lineTo(900, 256); x.stroke(); for (let i = 0; i < 6; i++) for (const e of [-1, 1]) pinna(560 + i * 62, 256, e * (1.05 - i * .1), 215 - Math.abs(i - 1.5) * 22, 150 + i * 9 + R() * 30); pinna(890, 256, 0, 125, 215);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+let twigs; const twigMat = () => { if (twigs) return twigs; twigs = new THREE.MeshLambertMaterial({ map: twigPicture(), alphaTest: .42, side: THREE.DoubleSide, vertexColors: true });
+  twigs.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', 'diffuseColor.rgb*=vColor.rgb*vColor.rgb*1.95;diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.6,.1))),diffuseColor.rgb,.74);vec2 tw=vMapUv*vec2(1024.,512.);diffuseColor.a*=1.+.28*max(0.,.5*log2(max(dot(dFdx(tw),dFdx(tw)),dot(dFdy(tw),dFdy(tw)))));') // full crowns from afar as well
+    .replace('#include <normal_fragment_begin>', 'vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;').replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n#if NUM_DIR_LIGHTS > 1\nreflectedLight.directDiffuse+=diffuseColor.rgb*vec3(1.1,1.1,.7)*directLight.color*RECIPROCAL_PI*.3*pow(saturate(dot(-geometryViewDir,directLight.direction)*.5+.5),3.);\n#endif'); }; return twigs; };
+
 export function makePlaces({ scene, H, normals, mat, detail, solids, posts, floors, ramps = [], anisotropy = 8 }) {
   const ground = (x, y) => H(x, -y);
   /** describe(front, tools) builds one place; its parts become one mesh per material */
@@ -26,18 +40,18 @@ export function makePlaces({ scene, H, normals, mat, detail, solids, posts, floo
     const bag = k => bags.get(k) || bags.set(k, { P: [], C: [], I: [] }).get(k);
     const poly = (k, c, pts) => { const b = bag(k), o = b.P.length / 3, q = tone(c); for (const p of pts) { b.P.push(p[0], p[1], p[2]); b.C.push(q[0], q[1], q[2], 0); } return [b, o]; };
 
-    /** A front: at = its left end on the ground (metres east and north), along = where its right end lies (a point), base = height of its floor */
-    function front(at, along, base) {
+    /** A front: at = its left end on the ground (metres east and north), along = where its right end lies (a point), base = height of its floor; size: everything on it drawn larger or smaller */
+    function front(at, along, base, size = 1) {
       const l = Math.hypot(along[0] - at[0], along[1] - at[1]), ex = (along[0] - at[0]) / l, ey = (along[1] - at[1]) / l; base ??= ground(...at);
-      const W = (u, z, d) => [at[0] + ex * u + ey * d, base + z, -(at[1] + ey * u - ex * d)], xy = (u, d) => [at[0] + ex * u + ey * d, at[1] + ey * u - ex * d];
+      const xy = (u, d) => [at[0] + (ex * u + ey * d) * size, at[1] + (ey * u - ex * d) * size], W = (u, z, d) => { const q = xy(u, d); return [q[0], base + z * size, -q[1]]; };
       const f = {
         W, xy, base,
         /** another front, turned: 'right' = the side wall going back from (u, d) on the right, 'left' = the one on the left, coming forward to (u, d), 'back' */
         side(way, u, d, len = 10) { const p = way === 'left' ? xy(u, d - len) : xy(u, d), q = way === 'left' ? xy(u, d) : way === 'right' ? xy(u, d - len) : xy(u - len, d); return front(p, q, base); },
         /** where a point of the map (metres east, north) lies in front of this wall: [u, d] */
         loc: ([x, y]) => [(x - at[0]) * ex + (y - at[1]) * ey, (x - at[0]) * ey - (y - at[1]) * ex],
-        moved: (u, d, z = 0) => front(xy(u, d), xy(u + 1, d), base + z),
-        turned(u, d, a, z = 0) { const c = Math.cos(a), s = Math.sin(a); return front(xy(u, d), xy(u + c, d + s), base + z); },
+        moved: (u, d, z = 0) => front(xy(u, d), xy(u + 1, d), base + z * size, size),
+        turned(u, d, a, z = 0) { const c = Math.cos(a), s = Math.sin(a); return front(xy(u, d), xy(u + c, d + s), base + z * size, size); },
         /** flat face with any number of corners [u, z, d] */
         face(k, c, pts) { const [b, o] = poly(k, c, pts.map(p => W(...p))); for (let i = 2; i < pts.length; i++) b.I.push(o, o + i - 1, o + i); return f; },
         quad(k, c, u0, u1, z0, z1, d) { return f.face(k, c, [[u0, z0, d], [u1, z0, d], [u1, z1, d], [u0, z1, d]]); },
@@ -63,7 +77,7 @@ export function makePlaces({ scene, H, normals, mat, detail, solids, posts, floo
         rod(k, c, pts, r, seg = 6, cap = true) {
           const p = pts.map(q => new THREE.Vector3(...W(...q))), b = bag(k), q = tone(c), o = b.P.length / 3, x = new THREE.Vector3(), y = new THREE.Vector3(), t = new THREE.Vector3(); let first = true;
           p.forEach((v, i) => {
-            t.subVectors(p[Math.min(i + 1, p.length - 1)], p[Math.max(i - 1, 0)]).normalize(); if (first) { x.set(Math.abs(t.y) > .9 ? 1 : 0, Math.abs(t.y) > .9 ? 0 : 1, 0); first = false; } x.addScaledVector(t, -x.dot(t)).normalize(); y.crossVectors(t, x); const w = Array.isArray(r) ? r[i] : r;
+            t.subVectors(p[Math.min(i + 1, p.length - 1)], p[Math.max(i - 1, 0)]).normalize(); if (first) { x.set(Math.abs(t.y) > .9 ? 1 : 0, Math.abs(t.y) > .9 ? 0 : 1, 0); first = false; } x.addScaledVector(t, -x.dot(t)).normalize(); y.crossVectors(t, x); const w = (Array.isArray(r) ? r[i] : r) * size;
             for (let j = 0; j < seg; j++) { const a = j / seg * 6.2832 + .3927, g = Math.cos(a) * w, h = Math.sin(a) * w; b.P.push(v.x + x.x * g + y.x * h, v.y + x.y * g + y.y * h, v.z + x.z * g + y.z * h); b.C.push(q[0], q[1], q[2], 0); }
           });
           for (let i = 0; i < p.length - 1; i++) for (let j = 0; j < seg; j++) { const a = o + i * seg + j, e = o + i * seg + (j + 1) % seg; b.I.push(a, e, e + seg, a, e + seg, a + seg); }
@@ -106,18 +120,23 @@ export function makePlaces({ scene, H, normals, mat, detail, solids, posts, floo
           if (deep && !clear) f.box('plain', back, u0, u1, z0, z1, d - deep, d - .004); signs.push({ q: [W(u0, z0, d), W(u1, z0, d), W(u1, z1, d), W(u0, z1, d)], w: (u1 - u0) * 100, h: (z1 - z0) * 100, draw, res, clear });
           if (both) signs.push({ q: [W(u1, z0, d - deep - .004), W(u0, z0, d - deep - .004), W(u0, z1, d - deep - .004), W(u1, z1, d - deep - .004)], w: (u1 - u0) * 100, h: (z1 - z0) * 100, draw, res, clear }); return f;
         },
+        /** a painted surface lying any way: its corners [u, z, d] (bottom left, bottom right, top right, top left as the picture is read); draw(c, w, h) paints it, in centimetres */
+        painted(q, draw, { res = 1, clear } = {}) { const l = (a, b) => Math.hypot(...a.map((v, i) => v - b[i])) * 100; signs.push({ q: q.map(p => W(...p)), w: l(q[0], q[1]), h: l(q[0], q[3]), draw, res, clear }); return f; },
         /** cloth: corners [u, z, d] of a sheet, hanging and waving a little */
         cloth(c, [A, B, C, D], n = 8, m = 5, sag = .15, wave = .08) {
           const at = (s, t) => { const m3 = i => (A[i] * (1 - s) + B[i] * s) * (1 - t) + (D[i] * (1 - s) + C[i] * s) * t; return [m3(0), m3(1) - sag * 4 * s * (1 - s) * (1 - t * .3) - sag * t * (1 - t), m3(2) + wave * Math.sin(s * 9 + t * 4) * (.3 + t)]; }, b = bag('plain'), q = tone(c), o = b.P.length / 3;
           for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) { b.P.push(...W(...at(i / n, j / m))); b.C.push(q[0], q[1], q[2], 0); } for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const a = o + j * (n + 1) + i; b.I.push(a, a + 1, a + n + 2, a, a + n + 2, a + n + 1); } return f;
         },
 flag(c, u, z, d, h = 1.1, w = .5, lean = .15) { const t = z + h + .9, at = k => u + lean * k; f.rod('plain', '6A5240', [[u, z, d], [u + lean, t, d]], .018, 5); return f.cloth(c, [[at(.3), z + h * .28, d + .02], [at(1), t - .03, d], [at(1) + w * .55, z + h * .75, d + .08], [at(.55) + w, z + h * .12, d + .1]], 6, 5, .03, .07); }, // a pennant hanging down
+        /** a card with a twig (what 0) or a feathery frond (what 1, its foot at m - A): middle, half of its length and of its width as [u, z, d], and the way the crown looks there */
+        twig(c, m, A, B, look, what = 0) { const b = bag('twig'), q = tone(c), o = b.P.length / 3, l = 127 / (Math.hypot(...look) || 1), N = [ex * look[0] + ey * look[2], look[1], ex * look[2] - ey * look[0]].map(v => Math.round(v * l)); b.U ??= []; b.N ??= [];
+          for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { b.P.push(...W(m[0] + A[0] * i + B[0] * j, m[1] + A[1] * i + B[1] * j, m[2] + A[2] * i + B[2] * j)); b.C.push(q[0], q[1], q[2], 0); b.U.push(what / 2 + (i + 1) / 4, (j + 1) / 2); b.N.push(N[0], N[1], N[2], 0); } b.I.push(o, o + 1, o + 2, o, o + 2, o + 3); return f; },
         /** loose leaves in an egg-shaped cloud: centre [u, z, d], half sizes [u, z, d], n leaves of size s */
         leaves(cs, [cu, cz, cd], [ru, rz, rd], n, s, fill = .55) {
           const big = n > 150 && Math.max(ru, rz) > .75, m = big ? Math.round(7 + Math.min(14, n / 130)) : 0, tone = big ? cs.slice().sort((a, b) => parseInt(a.substr(2, 2), 16) - parseInt(b.substr(2, 2), 16)) : cs; // a crown is made of clumps, light on top
           const clumps = Array.from({ length: m }, (_, i) => { const h = 1 - 2 * (i + .5) / m, a = i * 2.39996 + rnd() * .7, q = Math.sqrt(1 - h * h), k = between(.5, .82), e = between(.3, .5); return [Math.cos(a) * q * k, h * k * .95, Math.sin(a) * q * k, e]; });
           for (let i = 0; i < n; i++) { const h = big ? 1 - 2 * rnd() : 1 - 2 * (i + .5) / n, a = i * 2.39996 + rnd(), q = Math.sqrt(1 - h * h), k = 1 - fill * rnd() ** 2, C = big ? clumps[i % m] : null, X = C ? C[0] + Math.cos(a) * q * k * C[3] : Math.cos(a) * q * k, Y = C ? C[1] + h * k * C[3] * .8 : h * k, D = C ? C[2] + Math.sin(a) * q * k * C[3] : Math.sin(a) * q * k, x = cu + X * ru, z = cz + Y * rz, d = cd + D * rd, p = rnd() * 6.283, t = rnd() * 1.4 - .7, w = s * between(.7, 1.3), A = [Math.cos(p) * w, t * w, Math.sin(p) * w], B = [-Math.sin(p) * w * .55, between(-.5, .5) * w, Math.cos(p) * w * .55];
-            f.face('plain', big ? tone[Math.max(0, Math.min(cs.length - 1, Math.floor((.5 + Y * .3 + h * .25 + between(-.3, .3)) * cs.length)))] : cs[Math.floor(rnd() * cs.length)], [[x - A[0], z - A[1], d - A[2]], [x + B[0], z + B[1], d + B[2]], [x + A[0], z + A[1], d + A[2]], [x - B[0], z - B[1], d - B[2]]]); } return f;
+            const leaf = big ? tone[Math.max(0, Math.min(cs.length - 1, Math.floor((.5 + Y * .3 + h * .25 + between(-.3, .3)) * cs.length)))] : cs[Math.floor(rnd() * cs.length)]; if (s >= .13) { const j = 1.15, o = 1.15 / Math.hypot(...B) * w; f.twig(leaf, [x, z, d], A.map(v => v * j), B.map(v => v * o), [X, Y + .45, D]); } else f.face('plain', leaf, [[x - A[0], z - A[1], d - A[2]], [x + B[0], z + B[1], d + B[2]], [x + A[0], z + A[1], d + A[2]], [x - B[0], z - B[1], d - B[2]]]); } return f;
         },
         /** a small goods carrier (Tata Ace size), its rear at u, its middle at d, driving along u */
         ace(u, d, { body = 'E6DDBE', cab = body, tarp, open, long = 0 } = {}) { // long: metres added to the bed
@@ -165,8 +184,8 @@ flag(c, u, z, d, h = 1.1, w = .5, lean = .15) { const t = z + h + .9, at = k => 
       for (let v = 0; v < n; v++) { const y = (P[v * 3 + 1] - H(P[v * 3], P[v * 3 + 2])) * 20; C[v * 4 + 3] = y < 0 ? 0 : y > 255 ? 255 : y; }
       for (let i = 0; i < T; i++) { const p = [0, 1, 2].map(j => b.I[i * 3 + j] * 3), e = [[0, 1], [1, 2], [2, 0]].map(([a, c]) => [0, 1, 2].map(x => P[p[c] + x] - P[p[a] + x])), cr = [e[0][1] * e[1][2] - e[0][2] * e[1][1], e[0][2] * e[1][0] - e[0][0] * e[1][2], e[0][0] * e[1][1] - e[0][1] * e[1][0]]; size[i] = Math.hypot(...cr) / Math.max(1e-6, ...e.map(q => Math.hypot(...q))); }
       const lv = i => size[i] >= .3 ? 3 : size[i] >= .13 ? 2 : size[i] >= .06 ? 1 : 0; order.sort((a, c) => lv(c) - lv(a)); const I = new Uint32Array(T * 3), counts = [0, 0, 0, 0]; order.forEach((t, i) => { I.set(b.I.slice(t * 3, t * 3 + 3), i * 3); for (let q = 0; q <= lv(t); q++) counts[q] += 3; });
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('color', new THREE.BufferAttribute(C, 4, true)); g.setAttribute('normal', new THREE.BufferAttribute(normals(P, I), 4, true)); g.setIndex(new THREE.BufferAttribute(n < 65536 ? new Uint16Array(I) : I, 1)); g.computeBoundingBox(); g.computeBoundingSphere();
-      const m = new THREE.Mesh(g, mat(k)); m.name = `${name} ${k}`; m.receiveShadow = m.castShadow = true; m.matrixAutoUpdate = false; scene.add(m); parts.push(m); detail.push({ m, g, b: g.boundingBox, n: [T * 3, counts[1], counts[2], counts[3]], now: 0 });
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('color', new THREE.BufferAttribute(C, 4, true)); g.setAttribute('normal', new THREE.BufferAttribute(b.N ? new Int8Array(b.N) : normals(P, I), 4, true)); if (b.U) g.setAttribute('uv', new THREE.Float32BufferAttribute(b.U, 2)); g.setIndex(new THREE.BufferAttribute(n < 65536 ? new Uint16Array(I) : I, 1)); g.computeBoundingBox(); g.computeBoundingSphere();
+      const m = new THREE.Mesh(g, k === 'twig' ? twigMat() : mat(k)); m.name = `${name} ${k}`; m.receiveShadow = m.castShadow = true; m.matrixAutoUpdate = false; scene.add(m); parts.push(m); detail.push({ m, g, b: g.boundingBox, n: [T * 3, counts[1], counts[2], counts[3]], now: 0 });
     }
 
     // ---- all signs of the place share one picture, drawn here

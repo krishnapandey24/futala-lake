@@ -1,4 +1,5 @@
 // The loading screen: what is happening now, how far it is, and what to do when it fails. The steps are listed in index.html.
+import { ready } from './login.js?c113dec9';
 const $ = id => document.getElementById(id), steps = [...document.querySelectorAll('#steps li')], mb = b => (b / 1e6).toFixed(1);
 const SHARE = [.60, .12, .13, .10, .05]; // how much of the bar each step gets: download, unpack, streets and houses, trees and shops, light
 const part = SHARE.map(() => 0); let shown = 0, over = false;
@@ -31,5 +32,5 @@ export async function breathe(busy = 50) {
   await new Promise(r => { if (document.hidden) { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); } else { setTimeout(r, 120); requestAnimationFrame(() => setTimeout(r)); } });
   since = performance.now();
 }
-export function done() { if (over) return; over = true; clearInterval(watch); $('start').classList.add('ready'); $('msg').textContent = 'Click to start walking'; }
+export function done() { if (over) return; over = true; clearInterval(watch); $('start').classList.add('ready'); $('msg').textContent = ready(); }
 export function fail(text) { if (over) return; over = true; clearInterval(watch); $('start').classList.add('failed'); $('msg').textContent = text; }

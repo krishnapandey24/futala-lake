@@ -1,10 +1,10 @@
 # Futala Lake walk
 
-A walkable 3D model of Futala Lake, Seminary Hills Road, Surendragarh, MG Nagar road, Bal Udyan, Friends Colony Square and Katol Road (Gittikhadan Chowk to the Katol Naka toll) in Nagpur. It runs in the browser.
+A walkable 3D model of Futala Lake, Seminary Hills Road, Futala Road with the Telankhedi Hanuman Temple, Surendragarh, MG Nagar road, Bal Udyan, Friends Colony Square and Katol Road (Gittikhadan Chowk to the Katol Naka toll) in Nagpur. It runs in the browser.
 
-**Play: https://krishnapandey24.github.io/futala-lake/** (computer with keyboard and mouse)
+**Play: https://krishnapandey24.github.io/futala-lake/** (computer with keyboard and mouse; a username and password are needed)
 
-W A S D to walk, Shift to run, F to fly, M for the map, T for sunset, V for first person. Walk up to a vehicle and press E to drive it, H for the horn, N for sound on or off. The Mi-8 helicopter by the lake can be flown too: E to get in, Space up, Shift down.
+W A S D to walk, Shift to run, F to fly, M for the map, T for sunset, V for first person. Walk up to a vehicle and press E to drive it or to ride along, C to change seats, H for the horn, N for sound on or off. The Mi-8 helicopter by the lake can be flown too: E to get in, Space up, Shift down. Up to 10 people play in the same world.
 
 A personal, non-commercial project. House fronts, colours and signs are approximate. Map data © OpenStreetMap contributors and Overture Maps Foundation. Drawn with [three.js](https://threejs.org).
 
