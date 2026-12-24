@@ -1,12 +1,12 @@
 // Playing together: joins the server's world to the game. Who is here, where they are, and who sits in which vehicle. Without a server none of this does anything, and the game is played alone.
 import * as THREE from 'three';
-import { SERVER } from './config.js?e92ca471';
-import { player, again } from './login.js?e92ca471';
-import { MOVING } from './protocol.js?e92ca471';
-import { connect } from './client.js?e92ca471';
-import { makeTrack } from './track.js?e92ca471';
-import { makeAvatars } from './avatar.js?e92ca471';
-import { modelOf, seatAt, seatsOf } from './seats.js?e92ca471';
+import { SERVER } from './config.js?b189b400';
+import { player, again } from './login.js?b189b400';
+import { MOVING } from './protocol.js?b189b400';
+import { connect } from './client.js?b189b400';
+import { makeTrack } from './track.js?b189b400';
+import { makeAvatars } from './avatar.js?b189b400';
+import { modelOf, seatAt, seatsOf } from './seats.js?b189b400';
 const r2 = v => Math.round(v * 100) / 100, r3 = v => Math.round(v * 1000) / 1000, FAST = 80; // m/s: quicker than anything here moves, so it was a jump
 
 /** g: scene, camera, me, drive, heli, say, wear, spread, mode() → 'w' or 'f', face(), yaw(), pitch(), away(), horn(), third() */

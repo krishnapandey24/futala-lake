@@ -1,7 +1,7 @@
 // First person: your own arms, body and legs, hands on the real handlebar or wheel, and a simple cabin for vehicles whose model has none.
 // The body's own frame: right is +x, up is +y, forward is -z, as the figure in game.js. A vehicle's frame: nose +x, up +y, right +z.
 import * as THREE from 'three';
-import { onlyShadow } from './vehicles.js?e92ca471';
+import { onlyShadow } from './vehicles.js?b189b400';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
 const SKIN = 0x9a6a4a, SHIRT = 0x2f5d8a, CLOTH = 0x2b3038, SHOE = 0x22201e; // the same as the figure seen in third person (game.js)

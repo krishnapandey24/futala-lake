@@ -1,54 +1,58 @@
-import { makePeople } from './people.js?e92ca471';
+import { makePeople } from './people.js?b189b400';
 import * as THREE from 'three';
-import { player, ready as readyText } from './login.js?e92ca471';
-import { makeBody } from './avatar.js?e92ca471';
-import { loadCast, makeActors } from './characters.js?e92ca471';
-import { makeTogether } from './together.js?e92ca471';
+import { player, ready as readyText } from './login.js?b189b400';
+import { makeBody } from './avatar.js?b189b400';
+import { loadCast, makeActors } from './characters.js?b189b400';
+import { makeTogether } from './together.js?b189b400';
 import { Sky } from './vendor/Sky.js';
-import { makeMap } from './map.js?e92ca471';
-import { loadScene, loadFile } from './unpack.js?e92ca471';
-import { bake, surface } from './look.js?e92ca471';
-import { makeDrive, kindOf } from './drive.js?e92ca471';
-import { loadVehicles, choose, drivable, underneath, onlyShadow } from './vehicles.js?e92ca471';
-import { makeSound } from './sound.js?e92ca471';
-import { makeHeli, landmark } from './heli.js?e92ca471';
-import { makeGnat } from './gnat.js?e92ca471';
-import { makeView, remembered } from './firstperson.js?e92ca471';
-import { step as show, bytes, breathe, done, fail } from './loading.js?e92ca471';
-import { makePlaces } from './exact.js?e92ca471';
-import { friendsColony } from './friendscolony.js?e92ca471';
-import { surendraA } from './surendra_a.js?e92ca471';
-import { surendraB } from './surendra_b.js?e92ca471';
-import { surendraC, surendraD, surendraWires } from './surendra_c.js?e92ca471';
-import { surendraE, surendraF } from './surendra_e.js?e92ca471';
-import { surendraG } from './surendra_g.js?e92ca471';
-import { surendraH } from './surendra_h.js?e92ca471';
-import { surendraP } from './surendra_p.js?e92ca471';
-import { surendraQ } from './surendra_q.js?e92ca471';
-import { surendraR } from './surendra_r.js?e92ca471';
-import { surendraS } from './surendra_s.js?e92ca471';
-import { surendraT } from './surendra_t.js?e92ca471';
-import { surendraU } from './surendra_u.js?e92ca471';
-import { mgA } from './mg_a.js?e92ca471';
-import { mgB } from './mg_b.js?e92ca471';
-import { mgC } from './mg_c.js?e92ca471';
-import { mgD } from './mg_d.js?e92ca471';
-import { mgE } from './mg_e.js?e92ca471';
-import { mgF } from './mg_f.js?e92ca471';
-import { semAL, semAR } from './sem_a.js?e92ca471';
-import { semBL, semBR } from './sem_b.js?e92ca471';
-import { semCL, semCR } from './sem_c.js?e92ca471';
-import { semDL, semDR } from './sem_d.js?e92ca471';
-import { semEL, semER } from './sem_e.js?e92ca471';
-import { semFL, semFR } from './sem_f.js?e92ca471';
-import { telGate, telSteps, telHall, telRear } from './tel_temple.js?e92ca471';
-import { telMid } from './tel_m.js?e92ca471';
-import { telAL, telAR } from './tel_a.js?e92ca471';
-import { telBL, telBR } from './tel_b.js?e92ca471';
-import { telCL, telCR } from './tel_c.js?e92ca471';
-import { telDL } from './tel_d.js?e92ca471';
-import { telER } from './tel_e.js?e92ca471';
-import { surendraN, surendraO } from './surendra_n.js?e92ca471';
+import { makeMap } from './map.js?b189b400';
+import { loadScene, loadFile } from './unpack.js?b189b400';
+import { bake, surface } from './look.js?b189b400';
+import { makeDrive, kindOf } from './drive.js?b189b400';
+import { loadVehicles, choose, drivable, underneath, onlyShadow } from './vehicles.js?b189b400';
+import { makeSound } from './sound.js?b189b400';
+import { makeHeli, landmark } from './heli.js?b189b400';
+import { makeGnat } from './gnat.js?b189b400';
+import { makeView, remembered } from './firstperson.js?b189b400';
+import { step as show, bytes, breathe, done, fail } from './loading.js?b189b400';
+import { makePlaces } from './exact.js?b189b400';
+import { friendsColony } from './friendscolony.js?b189b400';
+import { surendraA } from './surendra_a.js?b189b400';
+import { surendraB } from './surendra_b.js?b189b400';
+import { surendraC, surendraD, surendraWires } from './surendra_c.js?b189b400';
+import { surendraE, surendraF } from './surendra_e.js?b189b400';
+import { surendraG } from './surendra_g.js?b189b400';
+import { surendraH } from './surendra_h.js?b189b400';
+import { surendraP } from './surendra_p.js?b189b400';
+import { surendraQ } from './surendra_q.js?b189b400';
+import { surendraR } from './surendra_r.js?b189b400';
+import { surendraS } from './surendra_s.js?b189b400';
+import { surendraT } from './surendra_t.js?b189b400';
+import { surendraU } from './surendra_u.js?b189b400';
+import { mgA } from './mg_a.js?b189b400';
+import { mgB } from './mg_b.js?b189b400';
+import { mgC } from './mg_c.js?b189b400';
+import { mgD } from './mg_d.js?b189b400';
+import { mgE } from './mg_e.js?b189b400';
+import { mgF } from './mg_f.js?b189b400';
+import { semAL, semAR } from './sem_a.js?b189b400';
+import { semBL, semBR } from './sem_b.js?b189b400';
+import { semCL, semCR } from './sem_c.js?b189b400';
+import { semDL, semDR } from './sem_d.js?b189b400';
+import { semEL, semER } from './sem_e.js?b189b400';
+import { semFL, semFR } from './sem_f.js?b189b400';
+import { telGate, telSteps, telHall, telRear } from './tel_temple.js?b189b400';
+import { telMid } from './tel_m.js?b189b400';
+import { telAL, telAR } from './tel_a.js?b189b400';
+import { telBL, telBR } from './tel_b.js?b189b400';
+import { telCL, telCR } from './tel_c.js?b189b400';
+import { telDL } from './tel_d.js?b189b400';
+import { telER } from './tel_e.js?b189b400';
+import { wclMid } from './wcl_m.js?b189b400';
+import { wclAL, wclAR } from './wcl_a.js?b189b400';
+import { wclBL, wclBR } from './wcl_b.js?b189b400';
+import { wclCL, wclCR } from './wcl_c.js?b189b400';
+import { surendraN, surendraO } from './surendra_n.js?b189b400';
 
 const $ = id => document.getElementById(id), msg = $('msg');
 const R = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
@@ -138,6 +142,7 @@ for (const s of meta.static) {
     for (const [n, f, o] of [['north side, market', mgA, sun], ['north side, second part', mgB, { ...sun, gain: [1, 1, .98] }], ['north side, garden houses', mgD, sun], ['north side, west end', mgF, sun], ['south side, east', mgC, shade], ['south side, west', mgE, shade]]) { place('MG Nagar road, ' + n, f, o); await breathe(0); } }
   for (const [n, f, o] of [['Veterinary Square to the garage, left', semAL, { gain: [1.24, 1.13, 1], shutter: 'shutter' }], ['Veterinary Square to the garage, right', semAR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['college gates, left', semBL, { gain: [1.24, 1.13, 1], shutter: 'shutter' }], ['college gates, right', semBR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['L.A.D. Square, left', semCL, { gain: [.84, .84, .82], shutter: 'shutter' }], ['L.A.D. Square, right', semCR, { gain: [1.24, 1.13, 1], shutter: 'shutter' }], ['riding ground and sharp bend, left', semDL, { gain: [1.1, 1.06, 1], shutter: 'shutter' }], ['riding ground and sharp bend, right', semDR, { gain: [1.1, 1.06, 1], shutter: 'shutter' }], ['botanical garden to the lawn, left', semEL, { gain: [.84, .84, .82], shutter: 'shutter' }], ['botanical garden to the lawn, right', semER, { gain: [1.24, 1.13, 1], shutter: 'shutter' }], ['lakeside, left', semFL, { gain: [.84, .84, .82], shutter: 'shutter' }], ['lakeside, right', semFR, { gain: [1.24, 1.13, 1], shutter: 'shutter' }]]) { place('Seminary Hills Road, ' + n, f, o); await breathe(0); }
   for (const [n, f, o] of [['median and kerbs', telMid, { gain: [1, 1, 1] }], ['lake to the poultry centre, north', telAL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['lake to the poultry centre, south', telAR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['university gate, north', telBL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['university gate, south', telBR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['old temple and farm, north', telCL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['old temple and farm, south', telCR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['below Telankhedi temple, north', telDL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['below Telankhedi temple, south', telER, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['Telankhedi temple, gate', telGate, { gain: [.95, .95, .95] }], ['Telankhedi temple, stairs', telSteps, { gain: [.86, .86, .85] }], ['Telankhedi temple, hall', telHall, { gain: [.92, .92, .92] }], ['Telankhedi temple, roofs and halls', telRear, { gain: [.94, .93, .92] }]]) { place('Futala Road, ' + n, f, o); await breathe(0); }
+  for (const [n, f, o] of [['road and median', wclMid, { gain: [1, 1, 1] }], ['mural wall to the stone wall, north', wclAL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['mural wall to the stone wall, south', wclAR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['Gajanan Maharaj temple to the dairy, north', wclBL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['Gajanan Maharaj temple to the dairy, south', wclBR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['Western Coalfields headquarters, north', wclCL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['Western Coalfields headquarters, south', wclCR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }]]) { place('Road to Western Coalfields, ' + n, f, o); await breathe(0); }
 }
 { // land beyond the mapped area, and the lake
   const P = meta.outer.flat().flatMap(([x, z]) => [x, 0, z]), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(P.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(P.length / 3 * 4).fill(1), 4));
@@ -361,7 +366,7 @@ const gap = (x, z) => Math.min(9, ...(grid.get(key(x, z)) || []).map(o => { cons
 
 // ------------------------------------------------------------- the person you control
 const actors = makeActors({ scene, camera, cast: await loadCast(loadFile, breathe) }), { body, wear, show: showMe } = makeBody({ scene, camera, actors }); let shirt = '#2f5d8a', going = 0;
-const PLACES = [[29, -36, -.12], [-1.5, 117, -.24], [69, 133, 2.92], [19.5, -8, 1.2], [-60, 92, -.45], [73, -544, 1.48], [-352, -1147, 1.8], [103, -1477, -.2], [1993, -1797, -.75], [499, -1688, .19], [208.3, -2291.8, 0], [1276.5, -2524.9, 1.32], [-1284.5, -3601.5, 1.16], [80, -2993, 2.65], [88.5, -425.5, .87], [360, -2058, .42], [372, -1873, .86], [245, -2298.4, 1.45], [470, -1677.6, 1.52], [478, -1518.5, 1.68], [-127, -1413, 2.6], [-57, -587, -2.6], [444.3, -749, 0], [232, -729, 1.45]]; // x, z, yaw
+const PLACES = [[29, -36, -.12], [-1.5, 117, -.24], [69, 133, 2.92], [19.5, -8, 1.2], [-60, 92, -.45], [73, -544, 1.48], [-352, -1147, 1.8], [103, -1477, -.2], [1993, -1797, -.75], [499, -1688, .19], [208.3, -2291.8, 0], [1276.5, -2524.9, 1.32], [-1284.5, -3601.5, 1.16], [80, -2993, 2.65], [88.5, -425.5, .87], [360, -2058, .42], [372, -1873, .86], [245, -2298.4, 1.45], [470, -1677.6, 1.52], [478, -1518.5, 1.68], [-127, -1413, 2.6], [-57, -587, -2.6], [444.3, -749, 0], [232, -729, 1.45], [1101.9, -1032, -1], [1473.8, -1201.3, 0]]; // x, z, yaw
 const keys = {}, me = V3(29, .17, -36); let yaw = -.12, pitch = -.04, third = remembered(), speed = 0, phase = 0, face = yaw, playing = false, camD = 3.4;
 const go = n => { if (heli.on()) { heli.jump(PLACES[n][0], PLACES[n][1]); shownX = 1e9; dirty = true; return; } drive.exit(true); me.set(PLACES[n][0], 0, PLACES[n][1]); push(me); me.y = level(me.x, me.z); yaw = face = PLACES[n][2]; pitch = -.04; dirty = true; if (fly) { me.y += 30; pitch = -.32; lift = 0; vel.set(0, 0, 0); } };
 

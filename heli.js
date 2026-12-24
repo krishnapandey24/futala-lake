@@ -2,7 +2,7 @@
 // Everything is modelled here in code. Sizes come from a dimensioned drawing of the Mi-8; place, heading, windows, lettering and paint from Street View (November 2025), see docs/how-we-built-it.md.
 // Own axes: nose along +x, up +y, right-hand side +z, the origin on the ground under the rotor mast. In the drawing s is metres behind the tip of the nose, so x = MAST - s.
 import * as THREE from 'three';
-import { surface } from './look.js?e92ca471';
+import { surface } from './look.js?b189b400';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t), RAD = Math.PI / 180, MAST = 5.55;
 const lin = (r, g, b) => { const c = new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace); return [c.r, c.g, c.b]; };

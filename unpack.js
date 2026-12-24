@@ -12,7 +12,7 @@ export async function loadFile(name) {
 export async function loadScene(bytes = () => { }, unpacked = () => { }, breathe = async () => { }) {
   const get = async (f, cache) => { const r = await fetch(f, cache && { cache }); if (!r.ok) throw Error(f + ' ' + r.status); return r; };
   const again = async f => { for (let n = 0; ; n++) try { return await f(n); } catch (e) { if (n >= 4) throw e; await wait(1000 * 2 ** n); } }; // a short break in the connection should not end it
-  let meta = await again(() => get('scene.json?e92ca471').then(r => r.json()));
+  let meta = await again(() => get('scene.json?b189b400').then(r => r.json()));
   if (!meta.pack) { // one plain file
     const r = await get('scene.bin'), size = +r.headers.get('content-length'); if (!size) return [meta, await r.arrayBuffer()];
     const out = new Uint8Array(size), rd = r.body.getReader(); let at = 0; for (let c; !(c = await rd.read()).done;) { out.set(c.value, at); at += c.value.length; bytes(at, size); await breathe(); }

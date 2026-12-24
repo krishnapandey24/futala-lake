@@ -1,9 +1,9 @@
 // Surendragarh main street, east side of the south end, stops 19.5 to 27. See surendra_a.js for how to read it.
 // Corners were measured from two cameras each (east and north in metres of the map). The shops stand .3 to 1 m above the road: ramps.
-import { fillRect } from './exact.js?e92ca471';
-import { makeView } from './trace.js?e92ca471';
-import { board, patch, dot, figure, goods } from './surendra_a.js?e92ca471';
-import { kit } from './surendra_e.js?e92ca471';
+import { fillRect } from './exact.js?b189b400';
+import { makeView } from './trace.js?b189b400';
+import { board, patch, dot, figure, goods } from './surendra_a.js?b189b400';
+import { kit } from './surendra_e.js?b189b400';
 
 const CAM = { 27: [21.1696473, 79.0485701], 265: [21.1695567, 79.0485709], 26: [21.1694642, 79.048586], 25: [21.1693747, 79.0485748], 24: [21.1692851, 79.0485656], 235: [21.1691963, 79.0485597], 23: [21.1691024, 79.0485511], 225: [21.1690135, 79.0485349], 22: [21.1689239, 79.0485108], 215: [21.1688355, 79.0484897], 21: [21.1687466, 79.0484611], 205: [21.168662, 79.0484344], 20: [21.1685796, 79.0484035], 195: [21.1684406, 79.0484373] };
 const HEAD = { 27: 85, 265: 87, 26: 88, 25: 92, 24: 95, 235: 100, 23: 100, 225: 102, 22: 102, 215: 105, 21: 105, 205: 105, 20: 100, 195: 85 };
