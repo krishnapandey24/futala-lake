@@ -21,7 +21,7 @@ export const MODELS = [
   { file: 'jupiter', name: 'TVS Jupiter', of: 'scooter', share: 13, colours: [WHITE], k: { ...BIKE, top: kmh(83), acc: 2.4, grip: 5.4, seat: [-.27, .78, 0], eye: [-.05, 1.52, 0] } },
   { file: 'auto', name: 'auto rickshaw', of: 'auto', share: 1, colours: [WHITE], k: { open: true, size: [1.28, .66], top: 15, acc: 1.6, brake: 5.5, back: 2.5, lock: .7, grip: 6, seat: [.28, .70, 0], eye: [.42, 1.36, 0], cam: [5.2, 1.7], glass: .14 } },
 ];
-import { KNOWN } from './known.js?c4bfaf46'; // vehicles whose model and colour are written down from Street View
+import { KNOWN } from './known.js?5c69b9cd'; // vehicles whose model and colour are written down from Street View
 const LETTER = { W: WHITE, K: BLACK, S: SILVER, R: RED };
 const STEER = { splendor: [[.905, .855], [-.301, .555]], shine: [[.945, .945], [-.31, .642]], activa: [[.90, .95], [-.36, .72]], pulsar: [[1.064, .717], [-.53, 1]] }; // steering axis on the photo: a point and the direction
 
@@ -92,6 +92,7 @@ export function drivable(m, colour) {
     const [[ax, ay], d] = STEER[m.file], x0 = ax + m.wheels[0][0], axis = new THREE.Vector3(d[0], d[1], 0).normalize(), pivot = new THREE.Group(), inner = new THREE.Group(); pivot.position.set(x0, ay, 0); inner.position.set(-x0, -ay, 0); pivot.add(inner); g.add(pivot); inner.add(mk(m.geo.steer)); place(m.wheels[1], m.geo.wheelF, inner, radius(m.geo.wheelF)); lock.push({ axis, pivot });
   }
   { const u = underneath(m), p = new THREE.Mesh(u.g, u.mat); p.scale.set(...u.s); p.position.set(u.x, .012, 0); p.renderOrder = 1; g.add(p); }
+  g.bar = lock.find(l => l.axis)?.pivot; // the handlebar, for the rider's hands
   const windows = []; g.traverse(o => { if (Array.isArray(o.material)) { o.material = [...o.material]; windows.push(o); } }); // from the seat the windows are clear
   g.within = b => { for (const o of windows) o.material[1] = b ? m.clear : m.pane; };
   g.turn = (steer, metres) => { for (const [o, r] of spin) o.rotation.z -= metres / Math.max(.2, r); for (const l of lock) if (l.axis) l.pivot.quaternion.setFromAxisAngle(l.axis, -steer); else l.rotation.y = -steer; };

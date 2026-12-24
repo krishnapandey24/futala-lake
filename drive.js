@@ -37,7 +37,7 @@ export function makeDrive(g) {
   function enter(o = closest()) {
     if (v || !o) return false; v = o; leaving = false; o.from = [me.x, me.z, o.x, o.z]; g.unblock(o.cells); o.cells = null; roll = wayOut(o);
     if (!o.mesh) { o.mesh = g.take(o); o.mesh.rotation.order = 'YZX'; scene.add(o.mesh); }
-    Object.assign(s, { f: 0, side: 0, steer: 0, y: o.mesh.position.y, pitch: o.mesh.rotation.z, roll: o.mesh.rotation.x, spin: 0, hit: 0 }); from.copy(camera.position); blend = 1; since = 0; back = 3.5; if (!g.third()) { g.yaw(o.h - Math.PI / 2); g.pitch(-.08); } pose(true); g.changed(o); return true;
+    Object.assign(s, { f: 0, side: 0, steer: 0, y: o.mesh.position.y, pitch: o.mesh.rotation.z, roll: o.mesh.rotation.x, spin: 0, hit: 0 }); from.copy(camera.position); blend = 1; since = 0; back = 3.5; if (!g.third()) { g.yaw(o.h - Math.PI / 2); g.pitch(o.k.bike ? -.17 : -.08); } pose(true); g.changed(o); return true;
   }
   function exit(force) { // step off beside the vehicle: from a car on the driver's side, from a bike on the left
     if (!v) return true; if (!force && Math.abs(s.f) > 1) { leaving = true; return false; }
@@ -106,7 +106,7 @@ export function makeDrive(g) {
     if (blend > 0) { blend = Math.max(0, blend - dt * 2.2); b.lerp(from, blend * blend * (3 - 2 * blend)); }
     camera.position.copy(b); camera.up.set(0, 1, 0); if (!third && k.bike) camera.up.set(0, 1, 0).applyAxisAngle(a.set(lx, ly, lz).normalize(), s.roll * .5);
     camera.lookAt(b.x + lx, b.y + ly, b.z + lz); camera.up.set(0, 1, 0);
-    const fov = 65 + Math.min(12, sp * .4); if (Math.abs(camera.fov - fov) > .05) { camera.fov += (fov - camera.fov) * Math.min(1, dt * 4); camera.updateProjectionMatrix(); }
+    const fov = 65 + Math.min(12, sp * .4); if (g.third() && Math.abs(camera.fov - fov) > .05) { camera.fov += (fov - camera.fov) * Math.min(1, dt * 4); camera.updateProjectionMatrix(); }
   }
   return {
     all, enter, exit, closest, state: s, current: () => v, speed: () => Math.round(Math.hypot(s.f, s.side) * 3.6),

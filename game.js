@@ -1,28 +1,35 @@
 import * as THREE from 'three';
 import { Sky } from './vendor/Sky.js';
-import { makeMap } from './map.js?c4bfaf46';
-import { loadScene, loadFile } from './unpack.js?c4bfaf46';
-import { bake, surface } from './look.js?c4bfaf46';
-import { makeDrive, kindOf } from './drive.js?c4bfaf46';
-import { loadVehicles, choose, drivable, underneath, onlyShadow } from './vehicles.js?c4bfaf46';
-import { makeSound } from './sound.js?c4bfaf46';
-import { makeHeli, landmark } from './heli.js?c4bfaf46';
-import { step as show, bytes, breathe, done, fail } from './loading.js?c4bfaf46';
-import { makePlaces } from './exact.js?c4bfaf46';
-import { friendsColony } from './friendscolony.js?c4bfaf46';
-import { surendraA } from './surendra_a.js?c4bfaf46';
-import { surendraB } from './surendra_b.js?c4bfaf46';
-import { surendraC, surendraD, surendraWires } from './surendra_c.js?c4bfaf46';
-import { surendraE, surendraF } from './surendra_e.js?c4bfaf46';
-import { surendraG } from './surendra_g.js?c4bfaf46';
-import { surendraH } from './surendra_h.js?c4bfaf46';
-import { surendraP } from './surendra_p.js?c4bfaf46';
-import { surendraQ } from './surendra_q.js?c4bfaf46';
-import { surendraR } from './surendra_r.js?c4bfaf46';
-import { surendraS } from './surendra_s.js?c4bfaf46';
-import { surendraT } from './surendra_t.js?c4bfaf46';
-import { surendraU } from './surendra_u.js?c4bfaf46';
-import { surendraN, surendraO } from './surendra_n.js?c4bfaf46';
+import { makeMap } from './map.js?5c69b9cd';
+import { loadScene, loadFile } from './unpack.js?5c69b9cd';
+import { bake, surface } from './look.js?5c69b9cd';
+import { makeDrive, kindOf } from './drive.js?5c69b9cd';
+import { loadVehicles, choose, drivable, underneath, onlyShadow } from './vehicles.js?5c69b9cd';
+import { makeSound } from './sound.js?5c69b9cd';
+import { makeHeli, landmark } from './heli.js?5c69b9cd';
+import { makeView, remembered } from './firstperson.js?5c69b9cd';
+import { step as show, bytes, breathe, done, fail } from './loading.js?5c69b9cd';
+import { makePlaces } from './exact.js?5c69b9cd';
+import { friendsColony } from './friendscolony.js?5c69b9cd';
+import { surendraA } from './surendra_a.js?5c69b9cd';
+import { surendraB } from './surendra_b.js?5c69b9cd';
+import { surendraC, surendraD, surendraWires } from './surendra_c.js?5c69b9cd';
+import { surendraE, surendraF } from './surendra_e.js?5c69b9cd';
+import { surendraG } from './surendra_g.js?5c69b9cd';
+import { surendraH } from './surendra_h.js?5c69b9cd';
+import { surendraP } from './surendra_p.js?5c69b9cd';
+import { surendraQ } from './surendra_q.js?5c69b9cd';
+import { surendraR } from './surendra_r.js?5c69b9cd';
+import { surendraS } from './surendra_s.js?5c69b9cd';
+import { surendraT } from './surendra_t.js?5c69b9cd';
+import { surendraU } from './surendra_u.js?5c69b9cd';
+import { mgA } from './mg_a.js?5c69b9cd';
+import { mgB } from './mg_b.js?5c69b9cd';
+import { mgC } from './mg_c.js?5c69b9cd';
+import { mgD } from './mg_d.js?5c69b9cd';
+import { mgE } from './mg_e.js?5c69b9cd';
+import { mgF } from './mg_f.js?5c69b9cd';
+import { surendraN, surendraO } from './surendra_n.js?5c69b9cd';
 
 const $ = id => document.getElementById(id), msg = $('msg');
 const R = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
@@ -107,7 +114,9 @@ for (const s of meta.static) {
   { const shade = { gain: [1.24, 1.13, 1], shutter: 'shutter' }, lit = { gain: [.84, .84, .82], shutter: 'shutter' }; // the west side lies in its own shade in the afternoon, the east side in the sun
     for (const [n, f, o] of [['west side', surendraA, shade], ['east side', surendraB, lit], ['west side, ends', surendraC, shade], ['east side, ends', surendraD, lit], ['west side, north', surendraE, shade], ['east side, north', surendraF, lit], ['west side, south end', surendraG, shade], ['east side, south end', surendraH, lit], ['west side, north end', surendraN, shade], ['east side, north end', surendraO, lit], ['wires', surendraWires]]) { place('Surendragarh main street, ' + n, f, o); await breathe(0); }
     for (const [n, f, o] of [['south side, east', surendraP, shade], ['north side, east', surendraQ, lit], ['south side, west', surendraR, shade], ['north side, west', surendraS, lit]]) { place('Surendragarh main road, ' + n, f, o); await breathe(0); }
-    for (const [n, f, o] of [['inner side', surendraT, shade], ['outer side', surendraU, { ...shade, gain: [1.12, 1.06, .98] }]]) { place('Surendragarh north-west lane, ' + n, f, o); await breathe(0); } }
+    for (const [n, f, o] of [['inner side', surendraT, shade], ['outer side', surendraU, { ...shade, gain: [1.12, 1.06, .98] }]]) { place('Surendragarh north-west lane, ' + n, f, o); await breathe(0); }
+    const sun = { gain: [1.2, 1.12, 1], shutter: 'shutter' };
+    for (const [n, f, o] of [['north side, market', mgA, sun], ['north side, second part', mgB, { ...sun, gain: [1, 1, .98] }], ['north side, garden houses', mgD, sun], ['north side, west end', mgF, sun], ['south side, east', mgC, shade], ['south side, west', mgE, shade]]) { place('MG Nagar road, ' + n, f, o); await breathe(0); } }
 }
 { // land beyond the mapped area, and the lake
   const P = meta.outer.flat().flatMap(([x, z]) => [x, 0, z]), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(P.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(P.length / 3 * 4).fill(1), 4));
@@ -335,8 +344,8 @@ const body = new THREE.Group(), parts = {};
   const limb = (x, y, r, a, b, c1, c2, foot) => { const j = new THREE.Group(); j.position.set(x, y, 0); body.add(j); mk(cap(r, a - r), c1, 0, -a / 2, 0, j); const k = new THREE.Group(); k.position.y = -a; j.add(k); mk(cap(r * .82, b - r), c2, 0, -b / 2, 0, k); if (foot) { const f = mk(cap(.048, .15), 0x22201e, 0, -b - .02, -.06, k); f.rotation.x = Math.PI / 2; } else mk(new THREE.SphereGeometry(.045, 12, 10), 0x9a6a4a, 0, -b - .02, 0, k); return [j, k]; };
   parts.l = limb(-.095, .9, .078, .42, .4, 0x2b3038, 0x2b3038, 1); parts.r = limb(.095, .9, .078, .42, .4, 0x2b3038, 0x2b3038, 1); parts.la = limb(-.235, 1.39, .05, .29, .25, 0x2f5d8a, 0x9a6a4a); parts.ra = limb(.235, 1.39, .05, .29, .25, 0x2f5d8a, 0x9a6a4a);
   scene.add(body); }
-const PLACES = [[29, -36, -.12], [-1.5, 117, -.24], [69, 133, 2.92], [19.5, -8, 1.2], [-60, 92, -.45], [73, -544, 1.48], [-352, -1147, 1.8], [103, -1477, -.2], [1993, -1797, -.75], [499, -1688, .19], [208.3, -2291.8, 0], [1276.5, -2524.9, 1.32], [-1284.5, -3601.5, 1.16], [80, -2993, 2.65], [88.5, -425.5, .87], [360, -2058, .42], [372, -1873, .86], [245, -2298.4, 1.45]]; // x, z, yaw
-const keys = {}, me = V3(29, .17, -36); let yaw = -.12, pitch = -.04, third = true, speed = 0, phase = 0, face = yaw, playing = false, camD = 3.4;
+const PLACES = [[29, -36, -.12], [-1.5, 117, -.24], [69, 133, 2.92], [19.5, -8, 1.2], [-60, 92, -.45], [73, -544, 1.48], [-352, -1147, 1.8], [103, -1477, -.2], [1993, -1797, -.75], [499, -1688, .19], [208.3, -2291.8, 0], [1276.5, -2524.9, 1.32], [-1284.5, -3601.5, 1.16], [80, -2993, 2.65], [88.5, -425.5, .87], [360, -2058, .42], [372, -1873, .86], [245, -2298.4, 1.45], [470, -1677.6, 1.52]]; // x, z, yaw
+const keys = {}, me = V3(29, .17, -36); let yaw = -.12, pitch = -.04, third = remembered(), speed = 0, phase = 0, face = yaw, playing = false, camD = 3.4;
 const go = n => { if (heli.on()) { heli.jump(PLACES[n][0], PLACES[n][1]); shownX = 1e9; dirty = true; return; } drive.exit(true); me.set(PLACES[n][0], 0, PLACES[n][1]); push(me); me.y = level(me.x, me.z); yaw = face = PLACES[n][2]; pitch = -.04; dirty = true; if (fly) { me.y += 30; pitch = -.32; lift = 0; vel.set(0, 0, 0); } };
 
 // ------------------------------------------------------------- flying
@@ -375,6 +384,9 @@ let quickX = 1e9, quickZ = 1e9;
 heli = makeHeli({ scene, camera, me, body, keys, H, level, free, inside, seg, ring, disc, detail, trees: meta.trees, shore: meta.shore, bounds: [-WEST, EAST, -NORTH, SIDE, TOP], playing: () => playing, third: () => third, idle: () => (performance.now() - lookedAt) / 1000, say: t => say(t),
   yaw: a => a === undefined ? yaw : yaw = a, pitch: a => a === undefined ? pitch : pitch = a, block: (x, z, h, l, w) => { log = []; slab(x, z, h, l, w); const c = log; log = null; return c; }, unblock: l => l.forEach(([k, o]) => { const c = grid.get(k); c.splice(c.indexOf(o), 1); }),
   changed: () => { speed = 0; vel.set(0, 0, 0); shownX = 1e9; face = yaw; } });
+const pov = makeView({ scene, camera, me, body, drive, keys, crossed, third: () => third, yaw: () => yaw, pitch: () => pitch });
+const viewWord = () => { $('view').textContent = third ? 'View: third person' : 'View: first person'; }; viewWord();
+function swapView() { third = !third; pov.remember(); viewWord(); say((third ? 'Third person' : 'First person') + (fly ? ', once you have landed' : '') + ', V to change'); }
 let reach = 65;
 function follow() { // things that move with the viewer: detail nearby, shadows, sky
   const fly = aloft();
@@ -406,20 +418,20 @@ const map = makeMap({ meta, edge: EDGE, places: PLACES, here: () => ({ x: me.x, 
 function openMap() { if (!ready) return; for (const k in keys) keys[k] = false; playing = false; map.show(); $('start').hidden = true; if (document.pointerLockElement) document.exitPointerLock(); }
 const sound = makeSound({ me, H, camera, keys, trees: meta.trees, shore: meta.shore, paved, load: f => loadFile('sounds/' + f), playing: () => playing, third: () => third, flying: aloft, airspeed: () => heli.on() ? heli.speed() / 3.6 : vel.length(), heli: () => heli, sunset: () => sunset, phase: () => phase, speed: () => speed, current: () => drive.current(), drive: () => drive.state });
 const WALK = 1.6, RUN = 5.2;
-addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey) return; if (map.isOpen()) { if (e.code === 'KeyM' || e.code === 'Escape') { map.hide(); begin(); } return; } if (e.code === 'KeyM' && !e.repeat) { openMap(); return; } keys[e.code] = true; if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault(); if (e.repeat || !playing) return; if (e.code === 'KeyF') setFly(!fly); if (e.code === 'KeyE' && !fly) { if (heli.on()) heli.exit(); else if (drive.current()) drive.exit(); else if (!drive.enter()) heli.enter(); } if (e.code === 'KeyV') third = !third; if (e.code === 'KeyT') { sunset = !sunset; setTime(); } if (/^Digit[0-9]$/.test(e.code)) go((+e.code.slice(5) + 9) % 10); if (e.code === 'KeyG') go(10); if (e.code === 'KeyN') say(sound.toggle() ? 'Sound on' : 'Sound off, N to switch it on'); });
+addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey) return; if (map.isOpen()) { if (e.code === 'KeyM' || e.code === 'Escape') { map.hide(); begin(); } return; } if (e.code === 'KeyM' && !e.repeat) { openMap(); return; } keys[e.code] = true; if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault(); if (e.repeat || !playing) return; if (e.code === 'KeyF') setFly(!fly); if (e.code === 'KeyE' && !fly) { if (heli.on()) heli.exit(); else if (drive.current()) drive.exit(); else if (!drive.enter()) heli.enter(); } if (e.code === 'KeyV') swapView(); if (e.code === 'KeyT') { sunset = !sunset; setTime(); } if (/^Digit[0-9]$/.test(e.code)) go((+e.code.slice(5) + 9) % 10); if (e.code === 'KeyG') go(10); if (e.code === 'KeyN') say(sound.toggle() ? 'Sound on' : 'Sound off, N to switch it on'); });
 addEventListener('keyup', e => { keys[e.code] = false; }); addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 const el = renderer.domElement; let drag = false;
 const look = e => { lookedAt = performance.now(); yaw -= Math.max(-150, Math.min(150, e.movementX)) * .0023; pitch = Math.max(-1.2, Math.min(1.2, pitch - Math.max(-150, Math.min(150, e.movementY)) * .0021)); };
 const begin = () => { if (!ready) return; playing = true; sound.start(); $('start').hidden = true; try { el.requestPointerLock()?.catch?.(() => {}); } catch { } };
-$('start').addEventListener('click', begin); $('openmap').addEventListener('click', e => { e.stopPropagation(); openMap(); }); el.addEventListener('pointerdown', () => { drag = true; if (document.pointerLockElement !== el) begin(); }); addEventListener('pointerup', () => drag = false);
+$('start').addEventListener('click', begin); $('openmap').addEventListener('click', e => { e.stopPropagation(); openMap(); }); $('view').addEventListener('click', e => { e.stopPropagation(); swapView(); }); el.addEventListener('pointerdown', () => { drag = true; if (document.pointerLockElement !== el) begin(); }); addEventListener('pointerup', () => drag = false);
 addEventListener('pointermove', e => { if (document.pointerLockElement === el || (drag && playing)) look(e); });
 document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && !map.isOpen()) { playing = false; msg.textContent = 'Click to keep walking'; $('start').hidden = false; } });
 
 let shownX = 1e9, shownZ = 1e9, shownY = 0, ready = false, fps = 60, slow = 0; const v = V3(), eye = V3(), tgt = V3();
 function step(dt) {
-  if (fly) { flyStep(dt); heli.step(dt); follow(); return; }
-  if (heli.step(dt)) { follow(); return; }
-  if (drive.current()) { if (drive.step(dt)) { follow(); return; } }
+  if (fly) { flyStep(dt); heli.step(dt); pov.step(dt); follow(); return; }
+  if (heli.step(dt)) { pov.step(dt); follow(); return; }
+  if (drive.current()) { if (drive.step(dt)) { pov.step(dt, {}); follow(); return; } }
   const f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0), s = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0), moving = playing && (f || s);
   const goal = moving ? (keys.ShiftLeft || keys.ShiftRight ? RUN : WALK) : 0; speed += (goal - speed) * Math.min(1, dt * 9);
   if (moving) { v.set(s * Math.cos(yaw) - f * Math.sin(yaw), 0, -s * Math.sin(yaw) - f * Math.cos(yaw)).normalize(); const w = Math.atan2(-v.x, -v.z); let d = w - face; d = Math.atan2(Math.sin(d), Math.cos(d)); face += d * Math.min(1, dt * 11); }
@@ -438,12 +450,12 @@ function step(dt) {
     camD += (far - camD) * Math.min(1, dt * (far < camD ? 22 : 4)); eye.set(tgt.x + sx - lx * camD, Math.max(me.y + .3, tgt.y + .16 - ly * camD), tgt.z + sz - lz * camD); if (camD < .8) body.visible = false;
   } else eye.copy(tgt);
   camera.position.copy(eye); camera.lookAt(eye.x + lx, eye.y + ly, eye.z + lz);
-  follow();
+  pov.step(dt, { phase, amount: g, run, x: (me.x - ox) / Math.max(dt, 1e-4), z: (me.z - oz) / Math.max(dt, 1e-4), time: clock.value }); follow();
 }
 let last = performance.now(), tick = 0, turn = 0;
-sun.shadow.autoUpdate = false; const draw = () => { if (!(turn++ & 1)) sun.shadow.needsUpdate = true; renderer.render(scene, camera); }; // the sun's nearby shadows are redrawn every second frame
+sun.shadow.autoUpdate = false; const draw = () => { if (!(turn++ & 1) || pov.fresh()) sun.shadow.needsUpdate = true; renderer.render(scene, camera); }; // the sun's nearby shadows are redrawn every second frame
 function loop(now) {
-  requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; if (noteUntil && now > noteUntil) { noteUntil = 0; $('tip').textContent = fly ? FLYTIP : heli.on() ? 'Space up, Shift down, W S A D fly, land and press E to get out' : drive.current() ? 'E to get out' : 'F to fly, M for the map'; } if (map.isOpen()) { sound.step(dt); return; } clock.value += dt; step(dt); draw(); sound.step(dt);
+  requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; if (noteUntil && now > noteUntil) { noteUntil = 0; $('tip').textContent = fly ? FLYTIP : heli.on() ? 'Space up, Shift down, W S A D fly, land and press E to get out' : drive.current() ? 'E to get out' : 'F to fly, V for first person, M for the map'.replace('first', third ? 'first' : 'third'); } if (map.isOpen()) { sound.step(dt); return; } clock.value += dt; step(dt); draw(); sound.step(dt);
   if (raw < .5) fps += (1 / Math.max(raw, .001) - fps) * .04;
   if (drive.current()) $('speed').firstChild.data = drive.speed();
   if (tick % 5 === 0) heli.signs(fly || !!drive.current() || !!drive.closest());
@@ -453,5 +465,5 @@ function loop(now) {
 show(3, 1); show(4, .1, 'last step, a few seconds'); msg.textContent = 'Almost ready…'; await breathe(0);
 setTime(); step(.016); await renderer.compileAsync(scene, camera); show(4, .6); await breathe(0); draw(); draw(); // the first picture sends everything nearby to the graphics chip
 ready = true; done();
-window.game = { drive, heli, sound, map, openMap, jumpTo, me, H, level, allowed, onRoad, setFly, camera, flying: () => fly, go, keys, step, push, grid, renderer, scene, sunset: b => { sunset = b; setTime(); }, view: b => third = b, aim: (y, p = -.04) => { yaw = face = y; pitch = p; }, play: b => { playing = b; $('start').hidden = b; }, stats: () => ({ fps: Math.round(fps), ratio, tris: renderer.info.render.triangles, calls: renderer.info.render.calls }), draw };
+window.game = { drive, heli, pov, swapView, sound, map, openMap, jumpTo, me, H, level, allowed, onRoad, setFly, camera, flying: () => fly, go, keys, step, push, grid, renderer, scene, sunset: b => { sunset = b; setTime(); }, view: b => third = b, aim: (y, p = -.04) => { yaw = face = y; pitch = p; }, play: b => { playing = b; $('start').hidden = b; }, stats: () => ({ fps: Math.round(fps), ratio, tris: renderer.info.render.triangles, calls: renderer.info.render.calls }), draw };
 requestAnimationFrame(loop);
