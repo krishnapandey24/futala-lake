@@ -1,12 +1,28 @@
 import * as THREE from 'three';
 import { Sky } from './vendor/Sky.js';
-import { makeMap } from './map.js?c810b574';
-import { loadScene, loadFile } from './unpack.js?c810b574';
-import { bake, surface } from './look.js?c810b574';
-import { makeDrive, kindOf } from './drive.js?c810b574';
-import { loadVehicles, choose, drivable, underneath, onlyShadow } from './vehicles.js?c810b574';
-import { makeSound } from './sound.js?c810b574';
-import { step as show, bytes, breathe, done, fail } from './loading.js?c810b574';
+import { makeMap } from './map.js?c4bfaf46';
+import { loadScene, loadFile } from './unpack.js?c4bfaf46';
+import { bake, surface } from './look.js?c4bfaf46';
+import { makeDrive, kindOf } from './drive.js?c4bfaf46';
+import { loadVehicles, choose, drivable, underneath, onlyShadow } from './vehicles.js?c4bfaf46';
+import { makeSound } from './sound.js?c4bfaf46';
+import { makeHeli, landmark } from './heli.js?c4bfaf46';
+import { step as show, bytes, breathe, done, fail } from './loading.js?c4bfaf46';
+import { makePlaces } from './exact.js?c4bfaf46';
+import { friendsColony } from './friendscolony.js?c4bfaf46';
+import { surendraA } from './surendra_a.js?c4bfaf46';
+import { surendraB } from './surendra_b.js?c4bfaf46';
+import { surendraC, surendraD, surendraWires } from './surendra_c.js?c4bfaf46';
+import { surendraE, surendraF } from './surendra_e.js?c4bfaf46';
+import { surendraG } from './surendra_g.js?c4bfaf46';
+import { surendraH } from './surendra_h.js?c4bfaf46';
+import { surendraP } from './surendra_p.js?c4bfaf46';
+import { surendraQ } from './surendra_q.js?c4bfaf46';
+import { surendraR } from './surendra_r.js?c4bfaf46';
+import { surendraS } from './surendra_s.js?c4bfaf46';
+import { surendraT } from './surendra_t.js?c4bfaf46';
+import { surendraU } from './surendra_u.js?c4bfaf46';
+import { surendraN, surendraO } from './surendra_n.js?c4bfaf46';
 
 const $ = id => document.getElementById(id), msg = $('msg');
 const R = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
@@ -58,7 +74,7 @@ function setTime() {
 if (matchMedia('(hover: none) and (pointer: coarse)').matches) { msg.textContent = 'Made for a computer with a keyboard and mouse. Tap to load it anyway (about 50 MB).'; $('load').hidden = true; await new Promise(r => $('start').addEventListener('click', r, { once: true })); $('load').hidden = false; }
 msg.textContent = 'Loading the neighbourhood…'; show(0, 0);
 const [meta, bin] = await loadScene(bytes, p => show(1, p, p < 1 ? Math.floor(p * 100) + '%' : ''), breathe).catch(e => { console.error(e); fail(navigator.onLine === false ? 'You are offline. Connect to the internet and try again.' : 'The download stopped. Check your internet connection and try again.'); throw e; });
-msg.textContent = 'Building the neighbourhood…'; let built = 0; const num = n => n.toLocaleString('en-IN');
+landmark(meta); msg.textContent = 'Building the neighbourhood…'; let built = 0; const num = n => n.toLocaleString('en-IN');
 const f32 = ([o, n]) => new Float32Array(bin, o, n), u8 = ([o, n]) => new Uint8Array(bin, o, n), u32 = ([o, n]) => new Uint32Array(bin, o, n);
 // height of the ground above the lake road: the same triangles the ground is built from
 const TR = meta.terrain;
@@ -66,6 +82,7 @@ function H(x, z) {
   const a = (x - TR.x) / TR.s, b = (-z - TR.y) / TR.s, i = Math.floor(a), j = Math.floor(b), n = TR.nx; if (i < 0 || j < 0 || i >= n - 1 || j >= TR.ny - 1) return -2;
   const u = a - i, v = b - j, k = j * n + i, h = TR.h; return u >= v ? h[k] + (h[k + 1] - h[k]) * u + (h[k + n + 1] - h[k + 1]) * v : h[k] + (h[k + n + 1] - h[k + n]) * u + (h[k + n] - h[k]) * v;
 }
+const RAMPS = []; // slopes, raised floors and steps of the hand-measured houses (exact.js, ramp)
 function normals(p, ix) { // the direction each face looks, in one byte per axis
   const f = new Float32Array(p.length), out = new Int8Array(p.length / 3 * 4);
   for (let i = 0; i < ix.length; i += 3) { const a = ix[i] * 3, b = ix[i + 1] * 3, c = ix[i + 2] * 3, ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2], vx = p[c] - p[a], vy = p[c + 1] - p[a + 1], vz = p[c + 2] - p[a + 2], x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx;
@@ -80,9 +97,17 @@ for (const s of meta.static) {
   const g = new THREE.BufferGeometry();
   const pos = f32(s.p), col = u8(s.c), idx = u32(s.i), n = pos.length / 3; for (let k = 0; k < n; k++) { const y = (pos[k * 3 + 1] - H(pos[k * 3], pos[k * 3 + 2])) * 20; col[k * 4 + 3] = y < 0 ? 0 : y > 255 ? 255 : y; } // height above the ground in 5 cm steps
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 4, true)); g.setIndex(new THREE.BufferAttribute(n < 65536 ? new Uint16Array(idx) : idx, 1)); g.setAttribute('normal', new THREE.BufferAttribute(normals(pos, idx), 4, true));
-  const m = new THREE.Mesh(g, mat(s.kind)); m.receiveShadow = true; m.castShadow = !s.far && !['Ground', 'Roads', 'Footpaths', 'Promenade', 'Plaza', 'LaneMarks', 'Verges', 'Buildings far'].includes(s.name); m.matrixAutoUpdate = false; scene.add(m);
+  const m = new THREE.Mesh(g, mat(s.kind)); m.name = `base ${s.name}`; m.receiveShadow = true; m.castShadow = !s.far && !['Ground', 'Roads', 'Footpaths', 'Promenade', 'Plaza', 'LaneMarks', 'Verges', 'Buildings far'].includes(s.name); m.matrixAutoUpdate = false; scene.add(m);
   if (s.l) { g.computeBoundingBox(); detail.push({ m, g, b: g.boundingBox, n: [s.i[1], ...s.l], now: 0, sq: s.s }); }
   if (s.s) { const q = squares.get(s.s) || squares.set(s.s, { b: new THREE.Box3(), far: [], near: true }).get(s.s); if (s.far) { q.far.push(m); m.visible = false; } else q.b.union(g.boundingBox); }
+}
+{ // houses modelled one by one (exact.js); what they block or let you step on joins the rest of the map
+  const place = makePlaces({ scene, H, normals, mat, detail, solids: { push: p => { meta.solids.push(p); meta.seen.push(1); } }, posts: meta.posts, floors: meta.paths, ramps: RAMPS, anisotropy: renderer.capabilities.getMaxAnisotropy() });
+  place('Friends Colony Square', friendsColony); await breathe(0);
+  { const shade = { gain: [1.24, 1.13, 1], shutter: 'shutter' }, lit = { gain: [.84, .84, .82], shutter: 'shutter' }; // the west side lies in its own shade in the afternoon, the east side in the sun
+    for (const [n, f, o] of [['west side', surendraA, shade], ['east side', surendraB, lit], ['west side, ends', surendraC, shade], ['east side, ends', surendraD, lit], ['west side, north', surendraE, shade], ['east side, north', surendraF, lit], ['west side, south end', surendraG, shade], ['east side, south end', surendraH, lit], ['west side, north end', surendraN, shade], ['east side, north end', surendraO, lit], ['wires', surendraWires]]) { place('Surendragarh main street, ' + n, f, o); await breathe(0); }
+    for (const [n, f, o] of [['south side, east', surendraP, shade], ['north side, east', surendraQ, lit], ['south side, west', surendraR, shade], ['north side, west', surendraS, lit]]) { place('Surendragarh main road, ' + n, f, o); await breathe(0); }
+    for (const [n, f, o] of [['inner side', surendraT, shade], ['outer side', surendraU, { ...shade, gain: [1.12, 1.06, .98] }]]) { place('Surendragarh north-west lane, ' + n, f, o); await breathe(0); } }
 }
 { // land beyond the mapped area, and the lake
   const P = meta.outer.flat().flatMap(([x, z]) => [x, 0, z]), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(P.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(P.length / 3 * 4).fill(1), 4));
@@ -197,7 +222,7 @@ const offRoad = new Map(), treeOff = t => { let d = offRoad.get(t); if (d === un
 const palmMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }); palmMat.onBeforeCompile = leafMat.onBeforeCompile; palmMat.defines = { LEAF: 1 };
 
 // ------------------------------------------------------------- instances shown by distance
-let fly = false; const sets = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = V3(0, 1, 0);
+let fly = false, heli = null; const aloft = () => fly || !!heli?.on(), sets = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = V3(0, 1, 0);
 function instances(list, parts) { // parts: {geo, mat, from, to, shadow}
   const m = list.map(([x, y, z, r, s, lean, , nose = 0]) => M.compose(V3(x, y, z), lean || nose ? Q.setFromEuler(new THREE.Euler(lean, r, nose, 'YZX')) : Q.setFromAxisAngle(UP, r), V3(s, s, s)).clone());
   for (const p of parts) {
@@ -213,7 +238,7 @@ function trim() { // less detail far away; called when the viewer has moved a fe
     const r = away(d.b), k = r > FAR[2] ? 3 : r > FAR[1] ? 2 : r > FAR[0] ? 1 : 0; if (k !== d.now) { d.now = k; d.g.setDrawRange(0, d.n[k]); } }
 }
 function refresh(x, z, quick = false) { // quick: only the vehicles, whose finest detail reaches a few metres
-  const up = fly ? (me.y - H(x, z)) ** 2 : 0; // height counts as distance too
+  const fly = aloft(), up = fly ? (me.y - H(x, z)) ** 2 : 0; // height counts as distance too
   for (const s of sets) { if (quick && !s.quick) continue; let n = 0; const air = d => fly && d === 130 ? 230 : d, a = air(s.a) ** 2, b = (air(s.b) * (fly && s.wide ? 2.5 : 1)) ** 2; // detailed trees reach farther from the air
     s.list.forEach((l, k) => { const d = (l[0] - x) ** 2 + (l[2] - z) ** 2 + up; if (d >= a && d < b) { if (l[6]) s.i.setColorAt(n, l[6]); s.i.setMatrixAt(n++, s.m[k]); } }); if (s.i.instanceColor) s.i.instanceColor.needsUpdate = true; s.i.count = n; s.i.visible = n > 0; s.i.instanceMatrix.needsUpdate = true; }
 }
@@ -245,7 +270,7 @@ function inside(r, x, z) {
   let c = false; if (r.length < 40) { for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > z) !== (r[j][1] > z) && x < (r[j][0] - r[i][0]) * (z - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; }
   const e = (strips.get(r) || sorted(r)).get(Math.floor(z / 4)); if (e) for (let i = 0; i < e.length; i += 2) { const a = e[i], b = e[i + 1]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c;
 }
-const level = (x, z) => H(x, z) + step0(x, z), step0 = (x, z) => meta.prom.some(p => inside(p, x, z)) ? .17 : meta.plaza.some(p => inside(p, x, z)) ? .12 : meta.paths.some(p => inside(p[0], x, z) && !p.slice(1).some(h => inside(h, x, z))) ? .15 : .03;
+const level = (x, z) => { let y = H(x, z) + step0(x, z); for (const r of RAMPS) if (Math.abs(x - r.o[0]) < 30 && Math.abs(z - r.o[1]) < 30 && inside(r.p, x, z)) y = Math.max(y, r.y0 + (r.y1 - r.y0) * ((x - r.o[0]) * r.v[0] + (z - r.o[1]) * r.v[1])); return y; }, step0 = (x, z) => meta.prom.some(p => inside(p, x, z)) ? .17 : meta.plaza.some(p => inside(p, x, z)) ? .12 : meta.paths.some(p => inside(p[0], x, z) && !p.slice(1).some(h => inside(h, x, z))) ? .15 : .03;
 /** How a vehicle stands on sloping ground: height, nose up or down, and for wide ones the tilt to the side. The same as while driving (drive.js) */
 const standing = (k, x, z, h) => { const c = Math.cos(h), e = -Math.sin(h), r = k.base / 2, W = k.size[1], a = level(x + c * r, z + e * r), b = level(x - c * r, z - e * r); return [(a + b) / 2, Math.atan2(a - b, k.base), k.bike ? 0 : Math.atan2(H(x + e * W, z - c * W) - H(x - e * W, z + c * W), 2 * W)]; };
 const models = await loadVehicles(f => loadFile(`vehicles/${f}`), breathe), real = new Map(models.map(m => [m, []]));
@@ -310,9 +335,9 @@ const body = new THREE.Group(), parts = {};
   const limb = (x, y, r, a, b, c1, c2, foot) => { const j = new THREE.Group(); j.position.set(x, y, 0); body.add(j); mk(cap(r, a - r), c1, 0, -a / 2, 0, j); const k = new THREE.Group(); k.position.y = -a; j.add(k); mk(cap(r * .82, b - r), c2, 0, -b / 2, 0, k); if (foot) { const f = mk(cap(.048, .15), 0x22201e, 0, -b - .02, -.06, k); f.rotation.x = Math.PI / 2; } else mk(new THREE.SphereGeometry(.045, 12, 10), 0x9a6a4a, 0, -b - .02, 0, k); return [j, k]; };
   parts.l = limb(-.095, .9, .078, .42, .4, 0x2b3038, 0x2b3038, 1); parts.r = limb(.095, .9, .078, .42, .4, 0x2b3038, 0x2b3038, 1); parts.la = limb(-.235, 1.39, .05, .29, .25, 0x2f5d8a, 0x9a6a4a); parts.ra = limb(.235, 1.39, .05, .29, .25, 0x2f5d8a, 0x9a6a4a);
   scene.add(body); }
-const PLACES = [[29, -36, -.12], [-1.5, 117, -.24], [69, 133, 2.92], [19.5, -8, 1.2], [-60, 92, -.45], [73, -544, 1.48], [-352, -1147, 1.8], [103, -1477, -.2], [1993, -1797, -.75], [499, -1688, .19], [208.3, -2291.8, 0], [1276.5, -2524.9, 1.32], [-1284.5, -3601.5, 1.16]]; // x, z, yaw
+const PLACES = [[29, -36, -.12], [-1.5, 117, -.24], [69, 133, 2.92], [19.5, -8, 1.2], [-60, 92, -.45], [73, -544, 1.48], [-352, -1147, 1.8], [103, -1477, -.2], [1993, -1797, -.75], [499, -1688, .19], [208.3, -2291.8, 0], [1276.5, -2524.9, 1.32], [-1284.5, -3601.5, 1.16], [80, -2993, 2.65], [88.5, -425.5, .87], [360, -2058, .42], [372, -1873, .86], [245, -2298.4, 1.45]]; // x, z, yaw
 const keys = {}, me = V3(29, .17, -36); let yaw = -.12, pitch = -.04, third = true, speed = 0, phase = 0, face = yaw, playing = false, camD = 3.4;
-const go = n => { drive.exit(true); me.set(PLACES[n][0], 0, PLACES[n][1]); push(me); me.y = level(me.x, me.z); yaw = face = PLACES[n][2]; pitch = -.04; dirty = true; if (fly) { me.y += 30; pitch = -.32; lift = 0; vel.set(0, 0, 0); } };
+const go = n => { if (heli.on()) { heli.jump(PLACES[n][0], PLACES[n][1]); shownX = 1e9; dirty = true; return; } drive.exit(true); me.set(PLACES[n][0], 0, PLACES[n][1]); push(me); me.y = level(me.x, me.z); yaw = face = PLACES[n][2]; pitch = -.04; dirty = true; if (fly) { me.y += 30; pitch = -.32; lift = 0; vel.set(0, 0, 0); } };
 
 // ------------------------------------------------------------- flying
 const vel = V3(), want = V3(), AIR = 16, AIR_FAST = 55, TOP = 350, SIDE = 700, WEST = 1560, NORTH = 3880, EAST = 2380; let lift = 0;
@@ -323,6 +348,7 @@ function land() { // nearest open ground below: never on a roof, in a wall or in
   return false;
 }
 function setFly(b) {
+  if (heli.on()) { say('Get out of the helicopter first: land, then E'); return; }
   if (b) drive.exit(true); if (b === fly || (!b && !land())) return; fly = b; speed = 0; vel.set(0, 0, 0); shownX = 1e9;
   if (fly) { lift = me.y + 28; pitch = Math.min(pitch, -.3); } else { lift = 0; pitch = -.04; face = yaw; me.y = Math.min(me.y, H(me.x, me.z) + 3); }
   noteUntil = 1;
@@ -346,12 +372,16 @@ const drive = makeDrive({ scene, camera, me, body, parts, keys, vehicles, H, lev
   changed: o => { $('speed').hidden = !o; speed = 0; vel.set(0, 0, 0); if (o) say(o.k.bike ? 'W go, S brake, A D steer, Space back brake, H horn, E get off' : 'W go, S brake and reverse, A D steer, Space handbrake, H horn, E get out'); else { yaw = face = Math.atan2(Math.sin(yaw), Math.cos(yaw)); noteUntil = 1; } } });
 { const m = new THREE.Mesh(vehicles.find(o => o.set).set.i.geometry, paint); m.visible = false; m.castShadow = m.receiveShadow = true; scene.add(m); } // so that the first ride starts without a pause
 let quickX = 1e9, quickZ = 1e9;
+heli = makeHeli({ scene, camera, me, body, keys, H, level, free, inside, seg, ring, disc, detail, trees: meta.trees, shore: meta.shore, bounds: [-WEST, EAST, -NORTH, SIDE, TOP], playing: () => playing, third: () => third, idle: () => (performance.now() - lookedAt) / 1000, say: t => say(t),
+  yaw: a => a === undefined ? yaw : yaw = a, pitch: a => a === undefined ? pitch : pitch = a, block: (x, z, h, l, w) => { log = []; slab(x, z, h, l, w); const c = log; log = null; return c; }, unblock: l => l.forEach(([k, o]) => { const c = grid.get(k); c.splice(c.indexOf(o), 1); }),
+  changed: () => { speed = 0; vel.set(0, 0, 0); shownX = 1e9; face = yaw; } });
 let reach = 65;
 function follow() { // things that move with the viewer: detail nearby, shadows, sky
+  const fly = aloft();
   if (Math.hypot(me.x - shownX, me.z - shownZ, fly ? me.y - shownY : 0) > 7) { shownX = me.x; shownZ = me.z; shownY = me.y; refresh(me.x, me.z); trim(); quickX = me.x; quickZ = me.z; } else if (Math.hypot(me.x - quickX, me.z - quickZ) > 2) { quickX = me.x; quickZ = me.z; refresh(me.x, me.z, true); }
   const g0 = H(me.x, me.z), h = fly ? me.y - g0 : 0, r = h < 12 ? 65 : h < 45 ? 130 : 260, sc = sun.shadow.camera; // wider, softer shadows higher up
   if (r !== reach) { reach = r; sc.left = sc.bottom = -r; sc.right = sc.top = r; sc.far = 420 + (r - 65) * 2.5; sc.updateProjectionMatrix(); sun.shadow.normalBias = .05 * r / 65; }
-  const near = h < 12 ? .08 : h < 45 ? .4 : 1.2; if (camera.near !== near) { camera.near = near; camera.updateProjectionMatrix(); }
+  const near = h < 12 ? .08 : heli.on() && !third ? .2 : h < 45 ? .4 : 1.2; if (camera.near !== near) { camera.near = near; camera.updateProjectionMatrix(); }
   const q = r / 1024, ahead = r / 2, cx = Math.round((me.x - Math.sin(yaw) * ahead) / q / 16) * q * 16, cz = Math.round((me.z - Math.cos(yaw) * ahead) / q / 16) * q * 16; sun.target.position.set(cx, Math.round(g0), cz); sun.position.copy(sunDir).multiplyScalar(135 + r).add(sun.target.position); sky.position.copy(camera.position);
   if (Math.hypot(me.x - farX, me.z - farZ) > 45 || Math.abs(me.y - farY) > 60) { farX = me.x; farZ = me.z; farY = me.y; sunFar.target.position.set(farX, Math.round(g0), farZ); sunFar.position.copy(sunDir).multiplyScalar(700).add(sunFar.target.position); sunFar.shadow.needsUpdate = true; }
   else if (Math.hypot(me.x - skyX, me.z - skyZ) > 14) { skyX = me.x; skyZ = me.z; above.target.position.set(skyX, g0, skyZ); above.position.set(skyX, g0 + 200, skyZ + .02); above.shadow.needsUpdate = true; }
@@ -368,15 +398,15 @@ function openView() { // look the way that is open farthest
   return best[1];
 }
 function jumpTo(x, z) { // walking: the nearest open ground; flying: the same height above the new place. Returns how far off the click it had to go
-  if (x < -WEST || x > EAST || z < -NORTH || z > SIDE) return false; drive.exit(true); const from = [me.x, me.y, me.z], up = me.y - H(me.x, me.z); me.x = x; me.z = z; vel.set(0, 0, 0); lift = 0; speed = 0;
+  if (x < -WEST || x > EAST || z < -NORTH || z > SIDE) return false; if (heli.on()) { shownX = 1e9; dirty = true; return heli.jump(x, z); } drive.exit(true); const from = [me.x, me.y, me.z], up = me.y - H(me.x, me.z); me.x = x; me.z = z; vel.set(0, 0, 0); lift = 0; speed = 0;
   if (fly) me.y = H(x, z) + Math.max(30, up); else { if (!roomy(x, z) && !land()) { me.set(...from); return false; } me.y = level(me.x, me.z); yaw = face = openView(); pitch = -.04; }
   shownX = 1e9; dirty = true; return Math.hypot(me.x - x, me.z - z);
 }
 const map = makeMap({ meta, edge: EDGE, places: PLACES, here: () => ({ x: me.x, z: me.z, yaw }), jump: (x, z) => x === null ? go(z) : jumpTo(x, z), closed: far => { begin(); if (far > 12) say(`You can't walk there, so this is the nearest street (${Math.round(far)} m away). Press F to fly.`); } });
 function openMap() { if (!ready) return; for (const k in keys) keys[k] = false; playing = false; map.show(); $('start').hidden = true; if (document.pointerLockElement) document.exitPointerLock(); }
-const sound = makeSound({ me, H, camera, keys, trees: meta.trees, shore: meta.shore, paved, load: f => loadFile('sounds/' + f), playing: () => playing, third: () => third, flying: () => fly, airspeed: () => vel.length(), sunset: () => sunset, phase: () => phase, speed: () => speed, current: () => drive.current(), drive: () => drive.state });
+const sound = makeSound({ me, H, camera, keys, trees: meta.trees, shore: meta.shore, paved, load: f => loadFile('sounds/' + f), playing: () => playing, third: () => third, flying: aloft, airspeed: () => heli.on() ? heli.speed() / 3.6 : vel.length(), heli: () => heli, sunset: () => sunset, phase: () => phase, speed: () => speed, current: () => drive.current(), drive: () => drive.state });
 const WALK = 1.6, RUN = 5.2;
-addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey) return; if (map.isOpen()) { if (e.code === 'KeyM' || e.code === 'Escape') { map.hide(); begin(); } return; } if (e.code === 'KeyM' && !e.repeat) { openMap(); return; } keys[e.code] = true; if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault(); if (e.repeat || !playing) return; if (e.code === 'KeyF') setFly(!fly); if (e.code === 'KeyE' && !fly) { if (drive.current()) drive.exit(); else drive.enter(); } if (e.code === 'KeyV') third = !third; if (e.code === 'KeyT') { sunset = !sunset; setTime(); } if (/^Digit[0-9]$/.test(e.code)) go((+e.code.slice(5) + 9) % 10); if (e.code === 'KeyG') go(10); if (e.code === 'KeyN') say(sound.toggle() ? 'Sound on' : 'Sound off, N to switch it on'); });
+addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey) return; if (map.isOpen()) { if (e.code === 'KeyM' || e.code === 'Escape') { map.hide(); begin(); } return; } if (e.code === 'KeyM' && !e.repeat) { openMap(); return; } keys[e.code] = true; if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault(); if (e.repeat || !playing) return; if (e.code === 'KeyF') setFly(!fly); if (e.code === 'KeyE' && !fly) { if (heli.on()) heli.exit(); else if (drive.current()) drive.exit(); else if (!drive.enter()) heli.enter(); } if (e.code === 'KeyV') third = !third; if (e.code === 'KeyT') { sunset = !sunset; setTime(); } if (/^Digit[0-9]$/.test(e.code)) go((+e.code.slice(5) + 9) % 10); if (e.code === 'KeyG') go(10); if (e.code === 'KeyN') say(sound.toggle() ? 'Sound on' : 'Sound off, N to switch it on'); });
 addEventListener('keyup', e => { keys[e.code] = false; }); addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 const el = renderer.domElement; let drag = false;
 const look = e => { lookedAt = performance.now(); yaw -= Math.max(-150, Math.min(150, e.movementX)) * .0023; pitch = Math.max(-1.2, Math.min(1.2, pitch - Math.max(-150, Math.min(150, e.movementY)) * .0021)); };
@@ -387,7 +417,8 @@ document.addEventListener('pointerlockchange', () => { if (!document.pointerLock
 
 let shownX = 1e9, shownZ = 1e9, shownY = 0, ready = false, fps = 60, slow = 0; const v = V3(), eye = V3(), tgt = V3();
 function step(dt) {
-  if (fly) { flyStep(dt); follow(); return; }
+  if (fly) { flyStep(dt); heli.step(dt); follow(); return; }
+  if (heli.step(dt)) { follow(); return; }
   if (drive.current()) { if (drive.step(dt)) { follow(); return; } }
   const f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0), s = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0), moving = playing && (f || s);
   const goal = moving ? (keys.ShiftLeft || keys.ShiftRight ? RUN : WALK) : 0; speed += (goal - speed) * Math.min(1, dt * 9);
@@ -412,14 +443,15 @@ function step(dt) {
 let last = performance.now(), tick = 0, turn = 0;
 sun.shadow.autoUpdate = false; const draw = () => { if (!(turn++ & 1)) sun.shadow.needsUpdate = true; renderer.render(scene, camera); }; // the sun's nearby shadows are redrawn every second frame
 function loop(now) {
-  requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; if (noteUntil && now > noteUntil) { noteUntil = 0; $('tip').textContent = fly ? FLYTIP : drive.current() ? 'E to get out' : 'F to fly, M for the map'; } if (map.isOpen()) { sound.step(dt); return; } clock.value += dt; step(dt); draw(); sound.step(dt);
+  requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; if (noteUntil && now > noteUntil) { noteUntil = 0; $('tip').textContent = fly ? FLYTIP : heli.on() ? 'Space up, Shift down, W S A D fly, land and press E to get out' : drive.current() ? 'E to get out' : 'F to fly, M for the map'; } if (map.isOpen()) { sound.step(dt); return; } clock.value += dt; step(dt); draw(); sound.step(dt);
   if (raw < .5) fps += (1 / Math.max(raw, .001) - fps) * .04;
   if (drive.current()) $('speed').firstChild.data = drive.speed();
-  if (tick % 10 === 0 && !fly) { const o = drive.offer(); if (o !== undefined) { $('use').hidden = !o; if (o) $('use').textContent = o.k.bike ? `E: ride the ${o.k.name}` : `E: drive the ${o.k.name}`; } } else if (fly) $('use').hidden = true;
+  if (tick % 5 === 0) heli.signs(fly || !!drive.current() || !!drive.closest());
+  if (tick % 10 === 0 && !fly && !heli.on()) { const o = drive.offer(); if (o !== undefined) { $('use').hidden = !o; if (o) $('use').textContent = o.k.bike ? `E: ride the ${o.k.name}` : `E: drive the ${o.k.name}`; } } else if (fly) $('use').hidden = true;
   if (++tick % 20 === 0) { const [la, lo] = meta.origin; $('pos').textContent = `${(la - me.z / 110740).toFixed(5)}, ${(lo + me.x / 103800).toFixed(5)}  ·  ${fly ? Math.round(me.y - H(me.x, me.z)) + ' m up  ·  ' : ''}${Math.round(fps)} fps`; if (!document.hidden && ready && fps < 38 && ratio > .85) { if (++slow > 6) { ratio = Math.max(.8, ratio - .2); renderer.setPixelRatio(ratio); slow = 0; } } else slow = 0; }
 }
 show(3, 1); show(4, .1, 'last step, a few seconds'); msg.textContent = 'Almost ready…'; await breathe(0);
 setTime(); step(.016); await renderer.compileAsync(scene, camera); show(4, .6); await breathe(0); draw(); draw(); // the first picture sends everything nearby to the graphics chip
 ready = true; done();
-window.game = { drive, sound, map, openMap, jumpTo, me, H, level, allowed, onRoad, setFly, camera, flying: () => fly, go, keys, step, push, grid, renderer, scene, sunset: b => { sunset = b; setTime(); }, view: b => third = b, aim: (y, p = -.04) => { yaw = face = y; pitch = p; }, play: b => { playing = b; $('start').hidden = b; }, stats: () => ({ fps: Math.round(fps), ratio, tris: renderer.info.render.triangles, calls: renderer.info.render.calls }), draw };
+window.game = { drive, heli, sound, map, openMap, jumpTo, me, H, level, allowed, onRoad, setFly, camera, flying: () => fly, go, keys, step, push, grid, renderer, scene, sunset: b => { sunset = b; setTime(); }, view: b => third = b, aim: (y, p = -.04) => { yaw = face = y; pitch = p; }, play: b => { playing = b; $('start').hidden = b; }, stats: () => ({ fps: Math.round(fps), ratio, tris: renderer.info.render.triangles, calls: renderer.info.render.calls }), draw };
 requestAnimationFrame(loop);

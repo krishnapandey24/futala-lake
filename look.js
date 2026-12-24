@@ -92,13 +92,18 @@ const wallWear = (k = 1) => `float hg=vColor.a*12.75;vec4 m1=mac(gU*vec2(.31,.02
  c*=mix(.88,1.05,m2.g);float sp=(1.-smoothstep(.05,.75+.7*m3.r,hg));c=mix(c,S(134.,112.,86.)*.8,sp*${(.55 * k).toFixed(2)}*smoothstep(.25,.6,m3.g+.25*sp));c*=mix(.62,1.,smoothstep(-.05,.42,hg));`;
 const SURF = {
   wall: `c*=.90;c*=tex(0.,3.1,1.3,gU+.06*mac(gU*.07).rg);${wallWear()}`,
+  paint: `c*=mix(1.,dot(tex(0.,3.1,1.3,gU+.06*mac(gU*.07).rg),vec3(.30,.59,.11)),.85);${wallWear(.5)}`, // a painted wall whose colour stays the colour seen (hand-measured houses)
+  // old plaster that has gone black in long runs from the top and in patches
+  damp: `c*=mix(1.,dot(tex(0.,3.1,1.3,gU+.06*mac(gU*.07).rg),vec3(.30,.59,.11)),.85);{vec4 q1=mac(gU*vec2(.37,.03)+hs(floor(gN.xz*7.))),q2=mac(gU*.11+.4),q3=mac(gU*.6);float k=smoothstep(.42,.66,q1.b*.45+q2.r*.4+q3.g*.15);c=mix(c,c*vec3(.30,.29,.27),k*.85);}${wallWear(.8)}`,
+  // rolling shutter: level ribs, clean apart from dust at its foot
+  shutter: `{float s1=vW.y*11.*6.2832,k=1.-smoothstep(.15,.6,fwidth(s1)/6.28);gBump.y+=cos(s1)*.55*k;c*=.86+.14*sin(s1)*k;float v=mac(gU*.13).g;c*=mix(.88,1.08,v);c=mix(c,S(134.,112.,86.)*.8,.35*(1.-smoothstep(.0,.5+.5*v,vColor.a*12.75)));gR=.6;}`,
   concrete: `c*=1.18*tex(1.,2.4,1.2,gU);${wallWear(.8)}`,
   plain: `{c*=mix(vec3(1.),tex(0.,1.1,.45,gU),.6);gR=.62;c*=mix(.75,1.,smoothstep(-.05,.35,vColor.a*12.75));}`,
   // rolling shutters have level ribs; on sheet roofs the waves run down the slope
   rib: `bool ro=abs(gN.y)>.25;vec2 sl=length(gN.xz)>.02?normalize(vec2(gN.z,-gN.x)):vec2(1.,0.);float s1=(ro?dot(vW.xz,sl)*9.:vW.y*11.)*6.2832,k=1.-smoothstep(.15,.6,fwidth(s1)/6.28),w1=cos(s1)*.55*k;c*=mix(vec3(1.),tex(9.,1.7,.5,gU),.85);if(ro)gBump.xy+=vec2(dot(sl,gT.xz),dot(sl,gB.xz))*w1;else gBump.y+=w1;c*=.84+.16*sin(s1)*k;c*=mix(.7,1.,smoothstep(0.,.4,vColor.a*12.75));`,
   glass: `vec2 w=gU/vec2(.62,3.05);float r=hs(floor(w)+gN.xz);c=room(gU,1.55,2.2,0.)*.8;float cur=step(.55,r);vec3 cl=mix(vec3(.40,.33,.24),.33+.22*cos(6.28*(r*3.+vec3(0.,.33,.67))),.22);c=mix(c,cl*(.20+.06*sin(gU.x*55.)+.04*sin(gU.x*23.)),cur*.85);gR=.07;`,
   ground: `vec4 m1=mac(vW.xz*.011),m2=mac(vW.xz*.067+.3),m3=mac(vW.xz*.31);vec3 so=tex(5.,2.7,1.2,gU)*mix(S(172.,140.,104.),S(140.,112.,82.),m2.r),b0=gBump;gBump=vec3(0.);vec3 gr=tex(6.,1.7,1.3,gU)*mix(S(158.,147.,102.),S(126.,130.,80.),m2.g)*1.2;float a=smoothstep(.42,.62,spread(vW.xz*.09)+.30*(m3.g-.5));c=mix(so,gr,a);gBump=mix(b0,gBump,a);gR=.96;c*=.86+.28*m1.g;`,
-  dust: `vec4 m1=mac(vW.xz*.021),m2=mac(vW.xz*.13+.3);c=tex(5.,2.3,1.1,gU)*mix(S(178.,152.,118.),S(148.,124.,95.),m1.r*.5+m2.r*.5);c=mix(c,c*S(222.,190.,170.)*1.5,smoothstep(1080.,1200.,vW.x)*.7);gR=.97;`,
+  dust: `vec4 m1=mac(vW.xz*.021),m2=mac(vW.xz*.13+.3);c=tex(5.,2.3,1.1,gU)*mix(S(168.,148.,121.),S(139.,120.,98.),m1.r*.5+m2.r*.5);c=mix(c,c*S(222.,190.,170.)*1.5,smoothstep(1080.,1200.,vW.x)*.7);gR=.97;`,
   asphalt: `vec4 m1=mac(vW.xz*.017),m2=mac(vW.xz*.11),m3=mac(vW.xz*.45);c=tex(4.,1.5,1.0,gU)*mix(S(126.,122.,116.),S(96.,95.,93.),m1.r);c=mix(c,S(160.,143.,118.)*(.8+.4*m3.g),smoothstep(.54,.74,m2.r*.6+m1.g*.4+.10*(m3.r-.5))*.55);float pt=smoothstep(.70,.705,m1.b);c*=mix(1.,.80,pt);gR=.92-.05*pt;`,
   paver: `c=tex(7.,1.92,1.1,gU)*mix(S(150.,146.,137.),S(128.,122.,111.),mac(vW.xz*.05).r);{vec2 g=vec2(vW.x+vW.z,vW.x-vW.z)/7.,d=abs(fract(g)-.5);float w=length(fwidth(vW.xz))/7.;c=mix(c,S(176.,142.,86.),(1.-smoothstep(.03,.03+w,min(d.x,d.y)))*.75);}`,
   footpath: `c=tex(8.,1.6,1.1,gU)*mix(S(172.,165.,152.),S(132.,122.,107.),mac(vW.xz*.06).r);`,

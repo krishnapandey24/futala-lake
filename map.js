@@ -1,7 +1,7 @@
 // The map: every road, house and tree of the game drawn from above. Click a place to go there.
 const NAMES = [ // the numbered places, in the order of PLACES in game.js: name, key
   ['Futala Lake promenade', '1'], ['Lakeside road', '2'], ['Houses behind the lake', '3'], ['Lake wall', '4'], ['Lake plaza', '5'],
-  ['Seminary Hills Road, lake end', '6'], ['Seminary Hills Road, sharp bend', '7'], ['Veterinary College gate', '8'], ['Bal Udyan', '9'], ['Surendragarh', '0'], ['Gittikhadan Road', 'G'], ['Katol Road, Gittikhadan Chowk', ''], ['Katol Naka toll', '']];
+  ['Seminary Hills Road, lake end', '6'], ['Seminary Hills Road, sharp bend', '7'], ['Veterinary College gate', '8'], ['Bal Udyan', '9'], ['Surendragarh, south entrance', '0'], ['Gittikhadan Road', 'G'], ['Katol Road, Gittikhadan Chowk', ''], ['Katol Naka toll', ''], ['Friends Colony Square', ''], ['Air Force helicopter (Mi-8)', ''], ['Surendragarh main street', ''], ['Surendragarh main road', ''], ['Surendragarh north-west lane', '']];
 export function makeMap({ meta, edge, places, here, jump, closed }) {
   const box = document.createElement('div'); box.id = 'map'; box.hidden = true;
   box.innerHTML = `<canvas tabindex="0" aria-label="Map. Click a place to go there."></canvas><div id="mapside"><h2>Map</h2><p>Click anywhere to go there. Drag to move, scroll to zoom.</p><div id="maplist"></div><p id="mapkey"><i style="background:#c9825a"></i>House fronts from Street View<br><i style="background:#cfc9bd"></i>Other mapped buildings<br><i style="background:#fff"></i>Streets you can walk<br><i style="background:#dcd7cb"></i>Other roads (fly there)</p></div>

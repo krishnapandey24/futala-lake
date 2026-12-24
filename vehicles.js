@@ -21,6 +21,7 @@ export const MODELS = [
   { file: 'jupiter', name: 'TVS Jupiter', of: 'scooter', share: 13, colours: [WHITE], k: { ...BIKE, top: kmh(83), acc: 2.4, grip: 5.4, seat: [-.27, .78, 0], eye: [-.05, 1.52, 0] } },
   { file: 'auto', name: 'auto rickshaw', of: 'auto', share: 1, colours: [WHITE], k: { open: true, size: [1.28, .66], top: 15, acc: 1.6, brake: 5.5, back: 2.5, lock: .7, grip: 6, seat: [.28, .70, 0], eye: [.42, 1.36, 0], cam: [5.2, 1.7], glass: .14 } },
 ];
+import { KNOWN } from './known.js?c4bfaf46'; // vehicles whose model and colour are written down from Street View
 const LETTER = { W: WHITE, K: BLACK, S: SILVER, R: RED };
 const STEER = { splendor: [[.905, .855], [-.301, .555]], shine: [[.945, .945], [-.31, .642]], activa: [[.90, .95], [-.36, .72]], pulsar: [[1.064, .717], [-.53, 1]] }; // steering axis on the photo: a point and the direction
 
@@ -74,6 +75,7 @@ export async function loadVehicles(fetchFile, breathe = async () => { }) {
 }
 /** Which model stands at this place: always the same for the same place, in the given shares */
 export function choose(kind, x, z) {
+  const seen = KNOWN.find(k => Math.abs(k[0] - x) < .06 && Math.abs(k[1] - z) < .06); if (seen) return { m: MODELS.find(m => m.file === seen[2]), colour: new THREE.Color(seen[3]), lean: kind === 'scooter' ? -.13 : 0 };
   const f = (a, b) => { const s = Math.sin(x * a + z * b) * 43758.5453; return s - Math.floor(s); }, of = kind.startsWith('car') ? 'car' : kind, l = MODELS.filter(m => m.of === of); let r = f(12.9898, 78.233) * l.reduce((a, m) => a + m.share, 0), m = l[0];
   for (const q of l) { m = q; if ((r -= q.share) < 0) break; }
   const own = LETTER[kind[3]], c = of === 'car' && own !== undefined ? own : m.colours[Math.floor(f(39.346, 11.135) * m.colours.length)];

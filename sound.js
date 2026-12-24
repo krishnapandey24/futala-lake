@@ -1,7 +1,7 @@
 // Everything you hear. The recordings are cut by scripts/sounds.py (sources in docs/sounds.md) and load after the game has started, so they never delay it.
 // If sound is not possible (old browser, missing files) the game simply stays silent.
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), pick = l => l[Math.floor(Math.random() * l.length)], between = (a, b) => a + Math.random() * (b - a);
-const VOLUME = { all: .9, engine: .85, street: .6, horns: .5, birds: .5, night: .55, water: .5, wind: .3, roll: .24, steps: .3, horn: 1, skid: .6, bump: .9 };
+const VOLUME = { all: .9, engine: .85, street: .6, horns: .5, birds: .5, night: .55, water: .5, wind: .3, roll: .24, steps: .3, horn: 1, skid: .6, bump: .9, rotor: .8 };
 
 // Engines. clips: loops of the same engine at different speeds; idle, max: how often it fires per second; gears: speed in m/s at the end of each gear (none: automatic scooter); shift: part of max at which one changes up; pitch: heavier engines sound lower
 const SINGLE = { start: 'start_bike', wait: 1.1, idle: 11, max: 62, shift: .68, clips: ['bike0', 'com1', 'com2'] };
@@ -108,6 +108,23 @@ export function makeSound(g) {
     if (s.hit > hitBefore + .8) once('bump', clamp(s.hit / 9, .15, 1) * VOLUME.bump, null, between(.8, 1) * (o.k.bike ? 1.25 : 1)); hitBefore = s.hit;
     if (k.KeyH && g.playing()) { if (!honk) honkOn(); } else honkOff();
   }
+  // The helicopter: no recording, made here. One turn of the rotor is five beats (a soft thump and a rush of air each); two turbines whine above it
+  let heli = null;
+  function hoverSound() {
+    const R = ctx.sampleRate, T = 60 / 192, n = Math.round(T * R), b = ctx.createBuffer(1, n, R), d = b.getChannelData(0); let a = 0, c = 0; // 192 turns a minute
+    for (let i = 0; i < n * 2; i++) { const t = (i % n) / R, beat = t * 5 / T, u = beat - Math.floor(beat), hit = Math.exp(-u * 7) * Math.min(1, u * 40), w = Math.random() * 2 - 1; a = a * .86 + w * .14; c = c * .985 + w * .05; const s = Math.sin(6.2832 * (92 * u * .0625 - 14 * u * u * .0625)) * hit * .85 + a * (.16 + 1.1 * hit) + c * .5; d[i % n] = s * .55; }
+    const v = gain(0), p = spot(0, 0, 0, 16, v), f = ctx.createBiquadFilter(), beat = ctx.createBufferSource(), whine = gain(0, p); f.type = 'lowpass'; f.connect(p); beat.buffer = b; beat.loop = true; beat.connect(f); beat.start();
+    const tones = [[1, .5, 'sawtooth'], [1.013, .45, 'sawtooth'], [2.31, .22, 'sine'], [.262, .7, 'triangle']].map(([k, g0, type]) => { const o = ctx.createOscillator(), g1 = gain(g0, whine); o.type = type; o.connect(g1); o.start(); return { o, k }; });
+    return { v, p, f, beat, whine, tones, stop() { beat.stop(); tones.forEach(q => q.o.stop()); setTimeout(() => v.disconnect(), 50); } };
+  }
+  function rotor() {
+    const h = g.heli?.(), s = h?.state; if (!s) return; const far = Math.hypot(s.x - g.camera.position.x, s.y - g.camera.position.y, s.z - g.camera.position.z);
+    if (s.rpm <= .01 || far > 1200) { if (heli) { const q = heli; heli = null; to(q.v.gain, 0, .1); setTimeout(() => q.stop(), 600); } return; } heli ??= hoverSound();
+    const q = heli, r = s.rpm, inside = h.on() && !g.third(), l = s.load; for (const [a, b] of [['positionX', s.x], ['positionY', s.y + 4], ['positionZ', s.z]]) to(q.p[a], b, .03);
+    to(q.beat.playbackRate, Math.max(.06, r) * (.98 + .04 * l), .05); to(q.v.gain, VOLUME.rotor * r ** 1.3 * (.62 + .5 * l) * (inside ? .75 : 1), .1); to(q.f.frequency, inside ? 520 : 400 + 5200 * Math.exp(-far / 160) * (.4 + .6 * r), .1); // far away only the thump is left
+    to(q.whine.gain, .05 * Math.min(1, r * 1.6) * Math.exp(-far / 220) * (inside ? .8 : 1), .1); const hz = 260 + 980 * r ** .7 + 60 * l; for (const t of q.tones) to(t.o.frequency, hz * t.k, .08);
+    if (s.hit > (q.hit || 0) + .8) once('bump', clamp(s.hit / 9, .2, 1) * VOLUME.bump, null, .7); q.hit = s.hit;
+  }
   function air() { const v = g.flying() ? g.airspeed() : ride ? Math.abs(g.drive().f) : 0, open = !ride || ride.o.k.open; to(wind.v.gain, clamp(v / (g.flying() ? 55 : 30), 0, 1) ** 1.6 * VOLUME.wind * (g.flying() ? .5 : 1) * (open ? 1 : .3), .15); to(wind.q.frequency, 260 + v * (open ? 26 : 10), .15); }
 
   // Paused, another tab, or the browser has stopped drawing: fade out, then switch the sound off by the clock, because no more pictures may come
@@ -120,10 +137,10 @@ export function makeSound(g) {
       if (!ctx || !out) return; const live = on && g.playing() && !document.hidden; if (live !== awake || (live && ctx.state === 'suspended')) { if (live) { ctx.resume?.(); awake = true; to(out.gain, VOLUME.all, .12); } else sleep(); }
       stepped = performance.now(); if (!live || !api.loaded) return;
       const c = g.camera, L = ctx.listener, m = c.matrixWorld.elements; if (L.positionX) { to(L.positionX, c.position.x, .02); to(L.positionY, c.position.y, .02); to(L.positionZ, c.position.z, .02); to(L.forwardX, -m[8], .02); to(L.forwardY, -m[9], .02); to(L.forwardZ, -m[10], .02); to(L.upX, m[4], .02); to(L.upY, m[5], .02); to(L.upZ, m[6], .02); } else { L.setPosition(c.position.x, c.position.y, c.position.z); L.setOrientation(-m[8], -m[9], -m[10], m[4], m[5], m[6]); } // Firefox knows only the old way
-      engine(dt); places(dt); air(); if (!ride && !g.flying()) feet(); else stride = Math.floor(g.phase() / Math.PI);
+      engine(dt); rotor(); places(dt); air(); if (!ride && !g.flying()) feet(); else stride = Math.floor(g.phase() / Math.PI);
     },
     toggle() { on = !on; try { localStorage.setItem('sound', on ? 'on' : 'off'); } catch { } return on; },
-    get: () => ({ on, awake, ctx, out, near, clips, loops, ride, honk, next, skid, wind, roll }), // for tests
+    get: () => ({ heli, on, awake, ctx, out, near, clips, loops, ride, honk, next, skid, wind, roll }), // for tests
   };
   return api;
 }
