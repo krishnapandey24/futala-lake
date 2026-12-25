@@ -1,13 +1,13 @@
 // Playing together: joins the server's world to the game. Who is here, where they are, and who sits in which vehicle. Without a server none of this does anything, and the game is played alone.
 import * as THREE from 'three';
-import { SERVER } from './config.js?596f5c8f';
-import { player, again } from './login.js?596f5c8f';
-import { grant, may, REFUSED, words } from './rights.js?596f5c8f';
-import { MOVING } from './protocol.js?596f5c8f';
-import { connect } from './client.js?596f5c8f';
-import { makeTrack } from './track.js?596f5c8f';
-import { makeAvatars } from './avatar.js?596f5c8f';
-import { modelOf, seatAt, seatsOf } from './seats.js?596f5c8f';
+import { SERVER } from './config.js?10730b49';
+import { player, again } from './login.js?10730b49';
+import { grant, may, REFUSED, words } from './rights.js?10730b49';
+import { MOVING, PUSHED } from './protocol.js?10730b49';
+import { connect } from './client.js?10730b49';
+import { makeTrack } from './track.js?10730b49';
+import { makeAvatars } from './avatar.js?10730b49';
+import { modelOf, seatAt, seatsOf } from './seats.js?10730b49';
 const r2 = v => Math.round(v * 100) / 100, r3 = v => Math.round(v * 1000) / 1000, FAST = 80; // m/s: quicker than anything here moves, so it was a jump
 
 /** g: scene, camera, me, drive, heli, say, wear, spread, mode() → 'w' or 'f', face(), yaw(), pitch(), away(), horn(), third() */
@@ -20,6 +20,7 @@ export function makeTogether(g) {
   function read() { // where I am, for the others
     const o = mine(), at = o ? 's' : g.mode(), p = [r2(me.x), r2(me.y - (at === 'f' ? 1.62 : 0)), r2(me.z)], t = performance.now(); if (sent && Math.hypot(p[0] - sent.p[0], p[1] - sent.p[1], p[2] - sent.p[2]) > 4 + FAST * (stamp - sent.k) / 1000) jump++; sent = { p, k: stamp };
     const s = { k: Math.round(stamp * 10) / 10, j: jump, m: at, p, f: r2(at === 'f' ? g.yaw() : g.face()), l: [r2(g.yaw()), r2(g.pitch())] }; if (g.away() || t - stamp > 700) { s.a = 1; s.k = Math.round(t); } // no pictures: the window is hidden or the map is open
+    if (g.fall?.() >= 0) { s.d = r2(g.fall()); s.f = r2(g.falling()); } const b = drive.told().filter(q => !q.who?.[0] || q.who[0] === id).slice(0, PUSHED); if (b.length) s.b = b.map(q => [q.id, modelOf(q), ...drive.where(q).slice(0, 6).map(r3)]);
     if (o && (o === H || drive.seat() === 0)) { s.c = poseNow(o); if (s.a) s.c[7] = 0; if (g.horn() && o !== H) s.h = 1; } return s;
   }
   // ---- what the server says
@@ -38,12 +39,14 @@ export function makeTogether(g) {
   }; let was0 = false;
   const leaveNow = o => { if (o === H) heli.exit(true); else drive.exit(true); };
   function join(p) { folk.set(p.id, { id: p.id, col: p.col, gone: p.gone, track: makeTrack([3]), x: 0, y: 0, z: 0, face: 0 }); if (p.s) hear(folk.get(p.id), p.s, performance.now()); }
-  function hear(p, s, now) { p.s = s; if (!s.k) return; p.track.push(s.k, [...s.p, s.f], s.j, now); if (s.c) for (const o of [...drive.held(), H]) if (o.who?.[0] === p.id) { (o.track ||= makeTrack([3])).push(s.k, s.c, s.j, now); o.horn = !!s.h; } }
+  function hear(p, s, now) { p.s = s; if (!s.k) return; p.track.push(s.k, [...s.p, s.f], s.j, now); if (s.c) for (const o of [...drive.held(), H]) if (o.who?.[0] === p.id) { (o.track ||= makeTrack([3])).push(s.k, s.c, s.j, now); o.horn = !!s.h; } if (s.b) shoved(p, s, now); }
+  /** Somebody else pushes a parked vehicle: shown like a driven one until it has come to rest */
+  function shoved(p, s, now) { for (const [v, , ...c] of s.b) { const o = find(v); if (!o || o === H || o.who?.[0] || o === mine() && drive.seat() === 0 || drive.adrift().has(o)) continue; if (!drive.held().has(o)) { (o.track ||= makeTrack([3])).clear(); drive.hold(o); } o.track.push(s.k, [...c, 0, 0], s.j, now); o.last = [...c, 0, 0]; o.closing = now + 700; } }
   function seats(m) { // who sits where in one vehicle
     const o = find(m.v); if (!o) return; const before = o.who?.[0], cur = mine(), i = m.who.indexOf(id), driver = m.who[0]; o.who = m.who; o.turns = m.n; if (driver !== before) { (o.track ||= makeTrack([3])).clear(); o.horn = false; } o.last = m.c;
     if (i >= 0) { if (cur === o) { if (o !== H && drive.seat() !== i) drive.sit(i); } else if (asked === o) { asked = null; if (o === H) { if (!heli.enter()) net.say({ t: 'leave' }); } else if (cur || !drive.enter(o, i)) net.say({ t: 'leave' }); } else net.say({ t: 'leave' }); } else if (cur === o) { was = null; leaveNow(o); }
     if (o === H) { heli.guest(driver && driver !== id ? true : false, driver ? null : m.c); return; }
-    if (m.who.some(Boolean)) { o.closing = 0; if (!(mine() === o && drive.seat() === 0)) drive.hold(o); } else if (drive.held().has(o)) o.closing = performance.now() + 220; else if (mine() !== o) drive.rest(o, m.c); // shown a moment in the past: let it arrive first
+    if (m.who.some(Boolean)) { o.closing = 0; if (!(mine() === o && drive.seat() === 0)) drive.hold(o); } else if (drive.held().has(o)) o.closing = performance.now() + 220; else if (mine() !== o && !drive.told().includes(o)) drive.rest(o, m.c); // shown a moment in the past: let it arrive first. What I have just pushed over myself I know better
     drive.reseat(); listed = '';
   }
   // ---- what the player does
@@ -77,7 +80,7 @@ export function makeTogether(g) {
       const out = [], sits = new Map(); for (const o of new Set([...drive.held(), ...(drive.current() ? [drive.current()] : []), H])) (o.who || []).forEach((w, i) => { if (w && w !== id) sits.set(w, [o, i]); });
       for (const p of folk.values()) { if (!p.s) continue; const q = sits.get(p.id), v = { id: p.id, col: p.col, dim: p.gone || p.s.a, look: p.s.l };
         if (q) { const [o, i] = q; if (o === H) { const s = heli.state; Object.assign(v, { x: s.x, y: s.y, z: s.z, tag: 6 }); } else { const [x, y, z] = seatAt(o, i, seated(o)); T.makeTranslation(x, y - .93, z).multiply(turn).premultiply(o.mesh.matrixWorld); const m = M.get(p.id) || M.set(p.id, new THREE.Matrix4()).get(p.id); m.copy(T); if (o.k.open) v.sit = [o, i, seated(o)]; const e = m.elements; Object.assign(v, { x: e[12] + e[4] * .9, y: e[13], z: e[14] + e[6] * .9, tag: (o.k.bike ? 1.95 : 1.85) + .26 * i }); if (o === cur && !g.third()) v.tag = false; } p.x = v.x; p.y = v.y; p.z = v.z; p.speed = 0; }
-        else { const d = p.track.at(now); if (!d) continue; const real = Math.min(9, Math.hypot(d[0] - p.x, d[2] - p.z) / Math.max(dt, .004)); [p.x, p.y, p.z, p.face] = d; const fly = p.s.m === 'f', go = fly || real < .05 ? 0 : real; p.speed = (p.speed || 0) + (go - (p.speed || 0)) * Math.min(1, dt * 10); Object.assign(v, { x: p.x, y: p.y, z: p.z, face: p.face, speed: p.speed, ...(fly ? { lean: .35 } : {}) }); }
+        else { const d = p.track.at(now); if (!d) continue; const real = Math.min(9, Math.hypot(d[0] - p.x, d[2] - p.z) / Math.max(dt, .004)); [p.x, p.y, p.z, p.face] = d; const fly = p.s.m === 'f', go = fly || real < .05 ? 0 : real; p.speed = (p.speed || 0) + (go - (p.speed || 0)) * Math.min(1, dt * 10); Object.assign(v, { x: p.x, y: p.y, z: p.z, face: p.face, speed: p.speed, fall: p.s.d === undefined ? -1 : p.sd = Math.abs(p.s.d - (p.sd ?? 0)) > .8 ? p.s.d : p.sd + (p.s.d - p.sd) * Math.min(1, dt * 9), ...(fly ? { lean: .35 } : {}) }); }
         out.push(v); }
       avatars.show(out, dt); if (now > due) { due = now + 400; list(); }
     },

@@ -1,8 +1,8 @@
 // Futala Road, section e (stops 1234 to 1243, south side): the veterinary farm behind its low wall, the corner of Shiv Temple Road, the island with the phone mast, the university gate and the stalls between the two branches.
 // West of x = 447 as in June 2022, the crossing as in November 2025, the wedge with the milk kiosk again June 2022 with the ringed tree of 2025.
 // Places are metres of the map (east, north), crossed from two or more pictures where possible; heights are metres above the ground at that place unless a name says otherwise.
-import { fillRect, line } from './exact.js?596f5c8f';
-import { MID, KS } from './tel_road.js?596f5c8f';
+import { fillRect, line } from './exact.js?10730b49';
+import { MID, KS } from './tel_road.js?10730b49';
 
 const K = '1C1C1E', IRON = '3A302C', STEEL = '8A8F91', YEL = ['D9A928', 'CF9F26', 'DDB23A', 'C99A2C'], BLK = ['2B2B2B', '343332', '262626', '3A3836'], RED = ['9C5046', '94493F', 'A2584C', '8C463E'], PAVE = ['757065', '7C776B', '6D695F', '827D71'], EARTH = ['9A7C5C', 'A4866A', '92745A', 'AA8E70'], WHITE = 'E6E4DE';
 const NEEM = ['5A8036', '6E9642', '486A2C', '82A84E'], DARK = ['3E5628', '4C6630', '5A7638', '34481F'], LIGHT = ['7A9A44', '8EAE50', '688838', 'A2BC5C'], THORN = ['5E7E3E', '6E9048', '4E6A34', '80A056'], GREY = ['7E9058', '94A66C', '6A7E48', 'A8B884'], DRY = ['8A7A54', '7A6A48', '9A8A60'], WEED = ['6E8A3C', '7E9A46', '5A7430'], DRYLEAF = ['A8743C', '94683A', 'B8884C', '7E8A44'];

@@ -1,6 +1,7 @@
 // The players: which body each one has, how it moves on foot and sits in a vehicle, and the names over the heads. The bodies themselves are in characters.js.
 import * as THREE from 'three';
-import { ride, seatFrame } from './riding.js?596f5c8f';
+import { mount, ride, seatFrame } from './riding.js?10730b49';
+import { posture } from './tumble.js?10730b49';
 const PLAYERS = ['kurta', 'henley', 'shirt', 'formal', 'sweater', 'dark', 'hoodie', 'office'], wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 /** The same name always has the same body, on every computer */
 export const bodyOf = id => { let h = 5; for (const c of id || '') h = (h * 33 + c.charCodeAt(0)) >>> 0; return id ? PLAYERS[h % PLAYERS.length] : 'hoodie'; };
@@ -14,11 +15,13 @@ function makePlayer(actors, id, col) {
     wear, drop: () => actors.drop(a),
     /** at: x, y, z; speed in m/s; to: where the head looks [yaw, pitch] in the world; lean: tipped forward (flying) */
     walk(dt, x, y, z, f, speed, to, d, lean = 0) {
-      if (face === null) face = f; const w = wrap(f - face) / Math.max(dt, .004), k = Math.min(1, dt * 8), acc = (speed - v) / Math.max(dt, .004); face = f; v = speed; turn += (w - turn) * k; tilt += (lean - THREE.MathUtils.clamp(acc * .012, -.1, .12) - tilt) * k; roll += (THREE.MathUtils.clamp(turn * speed * .018, -.16, .16) - roll) * k;
+      if (face === null) face = f; const w = wrap(f - face) / Math.max(dt, .004), k = Math.min(1, dt * 8), acc = (speed - v) / Math.max(dt, .004); face = f; v = speed; keep.on = null; turn += (w - turn) * k; tilt += (lean - THREE.MathUtils.clamp(acc * .012, -.1, .12) - tilt) * k; roll += (THREE.MathUtils.clamp(turn * speed * .018, -.16, .16) - roll) * k;
       let look = null; if (to) { const u = wrap(to[0] - f); if (Math.abs(u) < 2) look = [u, to[1]]; } M.compose(P.set(x, y, z), Q.setFromEuler(E.set(-tilt, f, roll)), ONE); keep.lean = undefined; actors.show(a, M, d, dt, { speed, turn, look });
     },
     /** In seat i of vehicle o, whose first n seats are taken */
-    sit(dt, o, i, n, how, to, d) { face = null; v = 0; let look = null; if (to) { const u = wrap(to[0] - (o.h - Math.PI / 2)); if (Math.abs(u) < 2) look = [u, to[1]]; } actors.show(a, seatFrame(o, M), d, dt, { seat: ride(o, i, n, { ...how, dt, keep }), look }); },
+    sit(dt, o, i, n, how, to, d) { face = null; v = 0; let look = null; if (to) { const u = wrap(to[0] - (o.h - Math.PI / 2)); if (Math.abs(u) < 2) look = [u, to[1]]; } actors.show(a, seatFrame(o, M), d, dt, { seat: mount(o, i, ride(o, i, n, { ...how, dt, keep }), dt, keep), look }); },
+    /** Thrown off, see tumble.js */
+    down(dt, x, y, z, f, k, d) { face = null; v = 0; keep.on = null; const [m, seat] = posture(k, x, y, z, f); actors.show(a, m, d, dt, { seat, look: null }); },
   };
 }
 /** The own figure. body is an empty place holder that game.js, drive.js, heli.js and firstperson.js move, show and hide; show() puts the person there */
@@ -26,7 +29,7 @@ export function makeBody({ scene, camera, actors }) {
   const body = new THREE.Group(), p = makePlayer(actors, null, '#2f5d8a'); let who = null, col = '#2f5d8a', wide = null; scene.add(body);
   return {
     body, wear: (c, id = who) => { if (id !== who || c !== col) p.wear(id, c); who = id; col = c; },
-    show(dt, { drive, seated, face, speed, look }) { if (!body.visible) { wide = null; return; } const o = drive.current(), d = camera.position.distanceTo(body.position) * .4; if (o) { if (o.k.open) p.sit(dt, o, drive.seat(), Math.max(seated(o), drive.seat() + 1), { steer: drive.state.steer, speed: drive.state.f }, look, d); } else p.walk(dt, body.position.x, body.position.y, body.position.z, face, speed, look, d); },
+    show(dt, { drive, seated, face, speed, look, fall }) { if (!body.visible) { wide = null; return; } const o = drive.current(), d = camera.position.distanceTo(body.position) * .4; if (fall && !o) p.down(dt, body.position.x, body.position.y, body.position.z, fall[1], fall[0], d); else if (o) { if (o.k.open) p.sit(dt, o, drive.seat(), Math.max(seated(o), drive.seat() + 1), { steer: drive.state.steer, speed: drive.state.f, acc: drive.state.acc }, look, d); } else p.walk(dt, body.position.x, body.position.y, body.position.z, face, speed, look, d); },
   };
 }
 
@@ -44,7 +47,7 @@ export function makeAvatars({ scene, camera, actors }) {
       for (const p of list) {
         let f = folk.get(p.id); if (!f || f.col !== p.col) { f?.p.drop(); f = { p: makePlayer(actors, p.id, p.col), col: p.col }; folk.set(p.id, f); }
         const d = Math.hypot(p.x - camera.position.x, p.y - camera.position.y, p.z - camera.position.z), near = d * camera.fov / 65;
-        if (p.sit) { const [o, i, n] = p.sit; f.p.sit(dt, o, i, n, { steer: o.steer || 0, speed: o.f || 0 }, p.look, near); } else if (p.speed !== undefined) f.p.walk(dt, p.x, p.y, p.z, p.face, p.speed, p.look, near, p.lean);
+        if (p.sit) { const [o, i, n] = p.sit; f.p.sit(dt, o, i, n, { steer: o.steer || 0, speed: o.f || 0 }, p.look, near); } else if (p.fall >= 0) f.p.down(dt, p.x, p.y, p.z, p.face, p.fall, near); else if (p.speed !== undefined) f.p.walk(dt, p.x, p.y, p.z, p.face, p.speed, p.look, near, p.lean);
         let t = tags.get(p.id); if (!t || t.col !== p.col) { if (t) { scene.remove(t); t.material.map.dispose(); t.material.dispose(); } t = label(p.id, p.col); t.col = p.col; tags.set(p.id, t); scene.add(t); }
         const h = Math.max(.09, d * .028); t.visible = p.tag !== false && d < 900; t.position.set(p.x, p.y + (p.tag || 1.95), p.z); t.scale.set(h * t.wide, h, 1); t.material.opacity = (p.dim ? .5 : 1) * Math.min(1, 1.25 - d / 900);
       }

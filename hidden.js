@@ -6,7 +6,7 @@ import * as THREE from 'three';
 export function makeHidden({ renderer, scene, camera, size = 240 }) {
   const gl = renderer.getContext(), groups = [], byKey = new Map(), boxes = new THREE.Scene(), cube = new THREE.BoxGeometry(1, 1, 1), F = new THREE.Frustum(), P = new THREE.Matrix4(), pos = new THREE.Vector3(), quat = new THREE.Quaternion(), last = new THREE.Vector3(1e9, 0, 0), B = new THREE.Box3(), S = new THREE.Sphere();
   const ask = new THREE.ShaderMaterial({ vertexShader: 'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'void main(){gl_FragColor=vec4(1.);}', colorWrite: false, depthWrite: false, side: THREE.DoubleSide });
-  let off = [], pace = 0, rise = 0, frame = 0, on = true, lag = 0; boxes.matrixWorldAutoUpdate = false;
+  let off = [], quick = 0, rush = false, then = performance.now(), pace = 0, rise = 0, frame = 0, on = true, lag = 0; boxes.matrixWorldAutoUpdate = false;
   const shadows = renderer.shadowMap, plain = shadows.render; if (typeof plain !== 'function') throw new Error('three.js changed: hidden.js needs a look');
   shadows.render = function (...a) { back(); return plain.apply(this, a); }; // by now it is settled what the picture shows; shadows need everything again
   function back() { for (const m of off) m.visible = true; off = []; }
@@ -20,7 +20,8 @@ export function makeHidden({ renderer, scene, camera, size = 240 }) {
     },
     /** before the picture: reads the answers that have come and leaves out what is hidden */
     before() {
-      frame++; camera.updateMatrixWorld(); camera.getWorldPosition(pos); camera.getWorldQuaternion(quat); const d = Math.min(3, pos.distanceTo(last)); pace = Math.max(d, pace * .9); rise = Math.max(Math.min(3, Math.abs(pos.y - last.y)), rise * .9); last.copy(pos); if (!on) return;
+      frame++; camera.updateMatrixWorld(); camera.getWorldPosition(pos); camera.getWorldQuaternion(quat); const d = Math.min(3, pos.distanceTo(last)), now = performance.now(), gap = Math.max(1, now - then); then = now; if (d < 3) quick += (d / gap * 1000 - quick) * Math.min(1, gap / 250); if (quick > 11) rush = true; else if (quick < 8) rush = false; // m/s: riding fast, the boxes must be so large that asking costs more time than it saves (measured), so everything is drawn
+      pace = Math.max(d, pace * .9); rise = Math.max(Math.min(3, Math.abs(pos.y - last.y)), rise * .9); last.copy(pos); if (!on || rush) return;
       for (const q of groups) {
         if (q.asked && frame - q.frame2 > lag && gl.getQueryParameter(q.q, gl.QUERY_RESULT_AVAILABLE)) { q.asked = false; q.gone = !gl.getQueryParameter(q.q, gl.QUERY_RESULT); q.at.copy(q.at2); q.way.copy(q.way2); q.frame = q.frame2; q.whole = q.whole2; q.slack = q.slack2; }
         if (!q.gone || frame - q.frame > 6 || pos.distanceTo(q.at) > q.slack || (!q.whole && quat.angleTo(q.way) > .004)) continue;
@@ -29,7 +30,7 @@ export function makeHidden({ renderer, scene, camera, size = 240 }) {
     },
     /** after the picture, while its depth is still there: asks again */
     after() {
-      back(); if (!on) return; F.setFromProjectionMatrix(P.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)); boxes.clear(); const turn = .03 + Math.min(.4, pace * .5);
+      back(); if (!on || rush) return; F.setFromProjectionMatrix(P.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)); boxes.clear(); const turn = .03 + Math.min(.4, pace * .5);
       for (const q of groups) {
         if (q.asked || !q.l.some(m => m.visible)) { if (!q.asked) q.gone = false; continue; } if (!F.intersectsBox(q.b)) { q.gone = false; continue; }
         const r = q.b.distanceToPoint(pos), g = 3 + pace * 3 + r * turn, h = 1 + pace + rise * 6 + r * (turn * .25 + Math.min(.6, rise * 1.5)); B.copy(q.b); B.min.x -= g; B.max.x += g; B.min.z -= g; B.max.z += g; B.min.y -= h; B.max.y += h; if (B.distanceToPoint(pos) < 1) { q.gone = false; continue; }
@@ -39,6 +40,7 @@ export function makeHidden({ renderer, scene, camera, size = 240 }) {
       if (!boxes.children.length) return; const a = renderer.autoClear, i = renderer.info.autoReset; renderer.autoClear = false; renderer.info.autoReset = false; const u = shadows.autoUpdate; renderer.render(boxes, camera); renderer.autoClear = a; renderer.info.autoReset = i; boxes.children.length = 0;
     },
     get on() { return on; }, set on(v) { on = v; for (const q of groups) q.gone = false; },
+    get rush() { return rush; },
     set lag(v) { lag = v; }, // for tests: answers that come this many pictures later
     stats: () => ({ groups: groups.length, gone: groups.filter(q => q.gone).length, asked: groups.filter(q => q.asked).length, meshes: groups.reduce((s, q) => s + (q.gone ? q.l.filter(m => m.visible).length : 0), 0) }),
   };

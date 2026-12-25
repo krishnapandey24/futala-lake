@@ -1,7 +1,7 @@
 // Friends Colony Square on Katol Road, south side: from the corner building across the side street to Hotel Park Gardenia.
 // Measured in Street View (March 2026) from five camera positions and set on the satellite plan; see docs/how-we-built-it.md.
 // All sizes in metres; u to the right along the front, d towards the road, z up from the road.
-import { line as T, fillRect as R, SERIF } from './exact.js?596f5c8f';
+import { line as T, fillRect as R, SERIF } from './exact.js?10730b49';
 
 export const AREA = [80, -2985]; // middle, game x and z
 

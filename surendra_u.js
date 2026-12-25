@@ -1,10 +1,10 @@
 // Surendragarh, lane to the south-west of its north end: outer side. North side of the short road (stops 732 to 736), the mouths of the
 // road to the west and the lane to the north, then the west side of the lane (stops 600 to 609). Road: November 2025, lane: July 2022.
 // Positions were measured from two Street View cameras each where two see the same corner. See surendra_a.js for how to read it.
-import { line, fillRect } from './exact.js?596f5c8f';
-import { makeView, span } from './trace.js?596f5c8f';
-import { board, patch, dot, figure } from './surendra_a.js?596f5c8f';
-import { kit } from './surendra_e.js?596f5c8f';
+import { line, fillRect } from './exact.js?10730b49';
+import { makeView, span } from './trace.js?10730b49';
+import { board, patch, dot, figure } from './surendra_a.js?10730b49';
+import { kit } from './surendra_e.js?10730b49';
 
 const CAM = { 47: [21.1721633, 79.0474653], 732: [21.1721586, 79.0473562], 733: [21.1721478, 79.0472674], 734: [21.1721356, 79.0471721], 735: [21.1721228, 79.0470778], 736: [21.1721184, 79.0469781], 600: [21.172124, 79.0468857], 601: [21.171979, 79.0469068], 602: [21.1718892, 79.0468827], 604: [21.1718018, 79.0468599], 605: [21.1717118, 79.0468359], 606: [21.171623, 79.0468095], 607: [21.1715361, 79.0467945], 608: [21.1714466, 79.0467804], 609: [21.1713554, 79.0467661] };
 const K = '1F1F21', LEAF = ['6F8A3C', '5E7A34', '86A04A', '4F6A2E'], DARK = ['4F6E30', '5E7E38', '3F5A28', '6E8E44'], OLEANDER = ['6A962E', '86B23E', '9CC650', '547E28', '76A236'], BIG = ['4E7A2C', '5E8C36', '76A244', '3E6424', '8AB452'], GREEN = '1F6E50';

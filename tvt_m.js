@@ -1,8 +1,8 @@
 // From the headquarters of Western Coalfields to TV Tower Square: what runs along the whole road. Tarmac, side mouths and the square, brick strips on the right, earth beside the tarmac, all painted lines and zebra crossings. No median, no kerb: there is none.
 // Distances from Street View (stops 1500 to 1596), places from the satellite picture. s: metres along BASE (tvt_road.js), o: metres to the right of a line.
-import { NL, SL, MIDDLE, L, R, BASE, JOIN } from './tvt_road.js?596f5c8f';
-import { along } from './wcl_tools.js?596f5c8f';
-import { EDGES } from './tvt_edges.js?596f5c8f';
+import { NL, SL, MIDDLE, L, R, BASE, JOIN } from './tvt_road.js?10730b49';
+import { along } from './wcl_tools.js?10730b49';
+import { EDGES } from './tvt_edges.js?10730b49';
 
 const EARTH = ['877967', '8C7E6B', '827462', '91836F'], WET = ['5B6069', '5F646D', '575C65'], DRY = ['6C7077', '70747B', '686C73'], FADE = ['C2C0B7', 'B6B5AE', 'AAAAA6', 'A09FA0', 'BCBAB1'], BRICK = ['5F5850', '67605A', '564F49', '6D655E'];
 /** a line with its corners rounded off (Chaikin) */

@@ -1,7 +1,7 @@
 // Surendragarh main street around 21.17028, 79.04834: the houses at both ends of surendra_a.js and surendra_b.js. See surendra_a.js for how to read it.
-import { line, fillRect } from './exact.js?596f5c8f';
-import { makeView, span, POLES } from './trace.js?596f5c8f';
-import { board, patch, dot, figure, pushp, goods } from './surendra_a.js?596f5c8f';
+import { line, fillRect } from './exact.js?10730b49';
+import { makeView, span, POLES } from './trace.js?10730b49';
+import { board, patch, dot, figure, pushp, goods } from './surendra_a.js?10730b49';
 
 const CAM = { 28: [21.1697371, 79.0485675], 285: [21.1698222, 79.0485516], 29: [21.1699211, 79.0485347], '29b': [21.1699824, 79.0484793], 345: [21.1708002, 79.0480183], 35: [21.1708651, 79.0479555] };
 

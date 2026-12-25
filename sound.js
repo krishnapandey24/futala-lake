@@ -1,34 +1,8 @@
 // Everything you hear. The recordings are cut by scripts/sounds.py (sources in docs/sounds.md) and load after the game has started, so they never delay it.
 // If sound is not possible (old browser, missing files) the game simply stays silent.
+import { engineOf, revs } from './engines.js?10730b49';
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), pick = l => l[Math.floor(Math.random() * l.length)], between = (a, b) => a + Math.random() * (b - a);
 const VOLUME = { all: .9, engine: .85, street: .6, horns: .5, birds: .5, night: .55, water: .5, wind: .3, roll: .24, steps: .3, horn: 1, skid: .6, bump: .9, rotor: .8 };
-
-// Engines. clips: loops of the same engine at different speeds; idle, max: how often it fires per second; gears: speed in m/s at the end of each gear (none: automatic scooter); shift: part of max at which one changes up; pitch: heavier engines sound lower
-const SINGLE = { start: 'start_bike', wait: 1.1, idle: 11, max: 62, shift: .68, clips: ['bike0', 'com1', 'com2'] };
-const ENGINES = {
-  splendor: { ...SINGLE, gears: [7, 13, 19, 26] }, shine: { ...SINGLE, max: 64, gears: [7, 13, 19, 25, 31] },
-  pulsar: { ...SINGLE, max: 76, shift: .72, gears: [8, 14, 20, 27, 35], clips: ['bike0', 'bike1', 'bike2'], loud: 1.15 },
-  bullet: { ...SINGLE, idle: 8.7, max: 51, shift: .62, gears: [10, 15.5, 20.5, 26, 31.5], clips: ['bull0', 'bull1', 'bull2'], loud: 1.2 }, // a slow, heavy single
-  scooter: { ...SINGLE, start: 'start_scooter', wait: .7, idle: 13, max: 62, gears: null, clips: ['bike0', 'scoot1', 'scoot2'], loud: .9 },
-  auto: { start: 'start_auto', wait: 1.5, idle: 17, max: 66, shift: .78, gears: [3.6, 7, 11, 17], clips: ['auto0', 'auto1'], loud: 1.1 },
-  car: { start: 'start_car', wait: 1.2, stop: 'stop_car', idle: 25, max: 200, shift: .5, gears: [12, 22, 32, 42, 54], clips: ['car0', 'car1', 'car2'], inside: ['car0', 'in1', 'in2'], loud: .8, door: true },
-};
-const HEAVY = { ...ENGINES.car, idle: 20, max: 95, shift: .75, gears: [5, 10, 16, 23, 34], pitch: .72, loud: 1.2 }; // van, pickup, truck, bus
-export function engineOf(o) { // o: a vehicle of the game
-  const f = o.real?.m.file; if (ENGINES[f]) return ENGINES[f]; if (f === 'activa' || f === 'jupiter' || o.k.bike) return ENGINES.scooter; if (/auto/.test(o.k.name)) return ENGINES.auto; return /van|pickup|truck|bus/.test(o.k.name) ? HEAVY : ENGINES.car;
-}
-/** How fast the engine turns (fires per second) for this speed, gear and foot on the pedal. gear is remembered in s */
-export function revs(e, s, speed, gas, dt) {
-  speed = Math.abs(speed); let want;
-  if (!e.gears) want = speed < .3 && !gas ? e.idle : Math.max(e.idle * 1.15, gas ? 30 + (e.max - 30) * clamp(speed / 23, 0, 1) ** .7 : 18 + (e.max - 24) * clamp(speed / 24, 0, 1)); // the belt lets the engine run up first
-  else {
-    const top = e.gears, n = top.length, at = g => e.max * speed / top[g], up = e.shift * (gas ? 1.12 : .85); s.gear ??= 0; s.since = (s.since ?? 9) + dt;
-    if (s.since > .5) { if (s.gear < n - 1 && at(s.gear) > e.max * up) { s.gear++; s.since = 0; } else if (s.gear > 0 && at(s.gear - 1) < e.max * up * .72) { s.gear--; s.since = 0; } }
-    want = Math.max(e.idle, at(s.gear)); if (gas && s.gear === 0) want = Math.max(want, e.idle + (e.max * .32 - e.idle) * clamp(1 - speed / top[0], 0, 1)); // clutch slips when pulling away
-    if (s.since < .22 && gas) want *= .86;
-  }
-  s.hz = (s.hz ?? e.idle) + (Math.min(want, e.max) - (s.hz ?? e.idle)) * Math.min(1, dt * (want > (s.hz ?? 0) ? 7 : 5)); return s.hz;
-}
 
 /** g: what the sounds need to know from the game (see game.js) */
 export function makeSound(g) {
@@ -91,7 +65,7 @@ export function makeSound(g) {
   }
   function unhook(r) { to(r.v.gain, 0, .12); setTimeout(() => { for (const q of Object.values(r.parts)) { q.s?.stop(); q.w.disconnect(); } r.v.disconnect(); r.p.disconnect(); }, 900); }
   function mount(o) {
-    ride = hook(o); const { e } = ride; hitBefore = 0; if (e.door) once('door', .5); setTimeout(() => ride?.o === o && once(e.start, .5), e.door ? 450 : 0); ride.wait = e.wait + (e.door ? .45 : 0);
+    ride = hook(o); const { e } = ride; if (e.door) once('door', .5); setTimeout(() => ride?.o === o && once(e.start, .5), e.door ? 450 : 0); ride.wait = e.wait + (e.door ? .45 : 0);
   }
   function unmount() {
     const r = ride; ride = null; honkOff(); unhook(r); if (r.e.stop) once(r.e.stop, .4); if (r.e.door) setTimeout(() => once('door', .5), 500);
@@ -101,9 +75,9 @@ export function makeSound(g) {
   const honkOn = () => { honk = blow(ride); }, hush = h => { to(h.v.gain, 0, .02); setTimeout(() => { h.s.forEach(s => s?.stop()); h.v.disconnect(); }, 200); };
   function honkOff() { if (!honk) return; const h = honk; honk = null; hush(h); }
   /** One engine for one picture. y: its height; returns nothing */
-  function turnOver(r, f, pull, inside, y, dt) {
+  function turnOver(r, f, pull, inside, y, dt, own) { // own: the state of the vehicle one drives (drive.js), which knows its engine speed
     const { e, state, o } = r; r.t += dt;
-    const hz = revs(e, state, f, pull, dt) * (e.idle && Math.abs(f) < .3 && !pull ? 1 + .012 * Math.sin(r.t * 5) : 1), use = (inside && !o.k.open && e.inside || e.clips).filter(n => r.parts[n]), w = {}; if (!use.length) return;
+    const hz = (own ? own.hz || e.idle : revs(e, state, f, pull, dt)) * (e.idle && Math.abs(f) < .3 && !pull ? 1 + .012 * Math.sin(r.t * 5) : 1), use = (inside && !o.k.open && e.inside || e.clips).filter(n => r.parts[n]), w = {}; if (!use.length) return;
     // between which two loops is it? mix those two
     const l = use.map(n => [n, r.parts[n].hz * (e.pitch || 1)]); let i = l.findIndex(([, h]) => h > hz); if (i < 0) w[l.at(-1)[0]] = 1; else if (i === 0) w[l[0][0]] = 1; else { const t = Math.log(hz / l[i - 1][1]) / Math.log(l[i][1] / l[i - 1][1]), q = clamp((t - .1) / .5, 0, 1); w[l[i - 1][0]] = Math.cos(q * Math.PI / 2); w[l[i][0]] = Math.sin(q * Math.PI / 2); }
     for (const [n, q] of Object.entries(r.parts)) { to(q.w.gain, w[n] || 0, .04); if (q.s) to(q.s.playbackRate, clamp(hz / q.hz, .4, 3), .03); }
@@ -118,11 +92,11 @@ export function makeSound(g) {
     for (const [o, r] of passing) if (!seen.has(o)) { if (r.honk) hush(r.honk); unhook(r); passing.delete(o); }
   }
   function engine(dt) {
-    const o = g.current(); if (ride && ride.o !== o) unmount(); if (o && !ride && clips.bike0) mount(o); if (!ride) return;
-    const r = ride, s = g.drive(), k = s.rider ? {} : g.keys, gas = !!(k.KeyW || k.ArrowUp) && g.playing(), back = !!(k.KeyS || k.ArrowDown) && s.f < .3 && g.playing(), sp = Math.hypot(s.f, s.side); turnOver(r, s.f, s.rider ? !!s.pull : gas || back, !g.third(), g.me.y + .6, dt);
-    const slip = Math.max(0, Math.abs(s.side) - 1.1) + (k.Space && sp > 6 && !o.k.bike ? 1.2 : 0); if (skid) to(skid.gain, sp > 3 ? clamp(slip * .3, 0, 1) * VOLUME.skid : 0, .05);
-    to(roll.v.gain, clamp(sp / 28, 0, 1) * VOLUME.roll * (o.k.bike ? .6 : 1), .1); to(roll.q.frequency, 180 + sp * 14, .1);
-    if (s.hit > hitBefore + .8) once('bump', clamp(s.hit / 9, .15, 1) * VOLUME.bump, null, between(.8, 1) * (o.k.bike ? 1.25 : 1)); hitBefore = s.hit;
+    const o = g.current(), blown = g.drive(); if (blown.hit > hitBefore + .8) { const l = clamp(blown.hit / 9, .15, 1); once('bump', l * VOLUME.bump, null, between(.8, 1) * (ride?.o.k.bike ? 1.25 : 1)); if (l > .7) setTimeout(() => once('bump', l * .5 * VOLUME.bump, null, between(1.3, 1.7)), 90); } hitBefore = blown.hit; // also when the blow throws one off, or something falls over nearby
+    if (ride && ride.o !== o) unmount(); if (o && !ride && clips.bike0) mount(o); if (!ride) return;
+    const r = ride, s = g.drive(), k = s.rider ? {} : g.keys, gas = !!(k.KeyW || k.ArrowUp) && g.playing(), back = !!(k.KeyS || k.ArrowDown) && s.f < .3 && g.playing(), sp = Math.hypot(s.f, s.side); turnOver(r, s.f, s.rider ? !!s.pull : gas || back, !g.third(), g.me.y + .6, dt, s.rider ? null : s);
+    if (skid) to(skid.gain, sp > 2 && s.road !== false ? clamp((s.slip - .22) * 1.3, 0, 1) * clamp(sp / 9, .25, 1) * VOLUME.skid : 0, .05); // sliding on bare ground only hisses
+    to(roll.v.gain, clamp(sp / 28 + (s.road === false ? Math.min(.35, sp * .03) + s.slip * .3 : 0), 0, 1) * VOLUME.roll * (o.k.bike ? .6 : 1), .1); to(roll.q.frequency, 180 + sp * 14, .1);
     if (s.rider ? o.horn : k.KeyH && g.playing()) { if (!honk) honkOn(); } else honkOff();
   }
   // The helicopter: no recording, made here. One turn of the rotor is five beats (a soft thump and a rush of air each); two turbines whine above it
