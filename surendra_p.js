@@ -1,9 +1,9 @@
 // Surendragarh main road, south-west side, stops 500 to 511, from the white garage at the bend to the old brick yard wall before the Pandey Xerox lane (stops 511 to 517 are not built yet).
 // Read it like surendra_h.js: map points (east and north in metres) were measured from two cameras each, all else is in picture coordinates.
-import { fillRect, line } from './exact.js?423d292d';
-import { makeView, POLES, span, wire } from './trace.js?423d292d';
-import { board, patch, dot, figure, goods, pushp } from './surendra_a.js?423d292d';
-import { kit } from './surendra_e.js?423d292d';
+import { fillRect, line } from './exact.js?596f5c8f';
+import { makeView, POLES, span, wire } from './trace.js?596f5c8f';
+import { board, patch, dot, figure, goods, pushp } from './surendra_a.js?596f5c8f';
+import { kit } from './surendra_e.js?596f5c8f';
 
 const CAM = { 500: [21.1680739, 79.0488783], 501: [21.1681353, 79.0488044], 502: [21.1681987, 79.0487327], 503: [21.1682615, 79.0486604], 504: [21.1683214, 79.0485876], 505: [21.1683796, 79.0485126], 506: [21.1684406, 79.0484373], 507: [21.168522, 79.0483782], 508: [21.168557, 79.0482892], 509: [21.1686225, 79.0482133], 510: [21.1686891, 79.0481328], 511: [21.1687471, 79.0480561], 512: [21.1688761, 79.0479244], 513: [21.1689495, 79.0478642], 514: [21.1690136, 79.0477821], 515: [21.1690754, 79.0477098], 516: [21.1691381, 79.0476423], 517: [21.1692033, 79.0475759] };
 const HEAD = k => k < 504 ? 221 : { 504: 222, 505: 220, 506: 219, 507: 219, 508: 219, 509: 221 }[k] ?? 224;

@@ -1,8 +1,8 @@
 // From Telankhedi temple to the headquarters of Western Coalfields: what runs along the whole road. Concrete slabs, median with kerbs, plants and lamps, outer kerbs and red footpaths up to the junction beside Shetkari Bhavan, its grey pavers, and all painted lines, patches, rumble strips and zebra crossings beyond it.
 // Distances from Street View (stops 1300 to 1401), places from the satellite picture. s: metres along BASE (wcl_road.js), o: metres to the right (south) of a line.
-import { fillRect } from './exact.js?423d292d';
-import { NL, SL, MIDDLE, MEDIAN, KN, KS, L, R, BASE, SIDE } from './wcl_road.js?423d292d';
-import { along, tools } from './wcl_tools.js?423d292d';
+import { fillRect } from './exact.js?596f5c8f';
+import { NL, SL, MIDDLE, MEDIAN, KN, KS, L, R, BASE, SIDE } from './wcl_road.js?596f5c8f';
+import { along, tools } from './wcl_tools.js?596f5c8f';
 
 const RED = ['9C5046', '94493F', 'A2584C', '8C463E'], PAVE = ['757065', '7C776B', '6D695F', '827D71'], SLAB = ['ACA799', 'B2AD9F', 'A6A193', 'AFA99B'], DULL = ['86827C', '8C8882', '7F7B76', '898580'], OCHRE = ['B08A3C', 'A88238', 'BC9648', '9E7C3A', 'B4A078'], SOOT = ['3A3834', '44413C', '34322E', '5A564E'];
 const GREEN = ['5E7E34', '6E8E3C', '4E6C2C', '7E9A46', '88A44E'], DRY = ['8A6E4E', '9A7E5A', '7A6246'], PINK = ['C8488A', 'B8347A', 'D86AA0'], GRASS = ['7E8A46', '6E7E3A', '94965A'], BABUL = ['86A444', '96B450', '7A963C', 'A4C05C'];
@@ -64,7 +64,7 @@ export function wclMid(front, { rnd, between, ground }) {
   { // ---- asphalt beyond the junction, greyer and less dusty than the roads of the map; paler and darker patches, the overlay strip on the right
     const TAR = ['848990', '868B92', '82878E'], sheet = (a, b, n, m = 14) => { const A = way(round(a)), Z = way(round(b)); band('concrete', TAR, t => A.at(t * A.len), t => Z.at(t * Z.len), 0, 1, .04, 1 / n, m); }; band('concrete', TAR, on(EN, .05), on(ES, -.05), 189.3, 1262, .045, 4, 3);
     sheet([[1200, 1086.2], [1206, 1087.6], [1214, 1084], [1222.5, 1077.6], [1234, 1063.5], [1243.5, 1050.5]].reverse(), [[1222, 1112], [1231.5, 1112.5], [1229.6, 1108], [1229.1, 1103], [1229.3, 1098], [1230.8, 1092], [1234.5, 1086], [1241.8, 1078], [1248.4, 1069], [1253.5, 1055.5]].reverse(), 18);
-    sheet([[1628, 1189.6], [1634.5, 1194.5], [1638.5, 1201], [1640.8, 1214], [1640, 1236]], [[1674, 1186], [1667, 1190.6], [1658.5, 1200.5], [1650, 1216.5], [1644.4, 1236]], 18);
+    // the mouth of the road north behind the headquarters is laid in web/tvt_m.js
     const patch = (cs, s0, s1, o0, o1, step = 2.5, w = way(MIDDLE)) => { const a = of(w, s0), b = of(w, s1), g = t => between(-.12, .12); band('concrete', cs, t => w.at(t, o0 + g()), t => w.at(t, o1 + g()), a, b, .053, step, 1); };
     const PALE = ['92939A', '8F9096', '95969B'], DARK = ['75777D', '787A80', '727479'];
     for (const [s0, s1, o0, o1] of [[204, 214, -1, 2.4], [246, 258, .4, 3], [291, 297, -3, -.6], [318, 332, 1.2, 3.1], [372, 402, 1.6, 3.6], [404, 440, 1.6, 3.4], [452, 494, 1.5, 3.4], [512, 522, -3, .2], [590, 604, .4, 3], [668, 676, -2.6, 0], [735, 744, -1, 2.6], [842, 852, .2, 3.4], [935, 946, -2.8, .4], [1050, 1066, .4, 3.2], [1140, 1150, -3, -.4], [1206, 1216, 0, 3]]) patch(PALE, s0, s1, o0, o1);
@@ -73,7 +73,7 @@ export function wclMid(front, { rnd, between, ground }) {
   { // ---- brown-grey earth under everything beside the tarmac, where the map has its orange dust
     const S = ['877967', '8C7E6B', '827462', '91836F'], under = (w, k, s0, s1, d, z = .034) => band('concrete', S, t => w.at(t, k > 0 ? -.3 : -d), t => w.at(t, k > 0 ? d : .3), of(w, s0), of(w, s1), z, 3, 4);
     under(EN, -1, 489, 895, 7.4); under(EN, -1, 895, 1250, 12.5); under(ES, 1, 489, 768, 7.4); under(ES, 1, 806, 895, 7); under(ES, 1, 895, 1262, 12.5);
-    for (const [l, d] of [[[[1628, 1189.6], [1634.5, 1194.5], [1638.5, 1201], [1640.8, 1214], [1640, 1236]], -9], [[[1674, 1186], [1667, 1190.6], [1658.5, 1200.5], [1650, 1216.5], [1644.4, 1236]], 5]]) { const w = way(round(l)); band('concrete', S, t => w.at(t, d < 0 ? d : -.3), t => w.at(t, d < 0 ? .3 : d), 0, w.len, .034, 3, 3); }
+    for (const [l, d] of [[[[1628, 1189.6], [1634.5, 1194.5], [1638, 1201], [1639, 1206]], -9], [[[1674, 1186], [1667, 1190.6], [1658.5, 1200.5], [1653.4, 1209.5]], 5]]) { const w = way(round(l)); band('concrete', S, t => w.at(t, d < 0 ? d : -.3), t => w.at(t, d < 0 ? .3 : d), 0, w.len, .034, 3, 3); }
   }
   { // ---- ragged edges: earth washed over the tarmac on both sides
     const side = (w, k, cs, s0, s1, most) => { const a = of(w, s0), b = of(w, s1); let u = .2; for (let s = a; s < b; s += 1.5) { const v = Math.max(.02, Math.min(most, u + between(-.4, .42))), e = Math.min(b, s + 1.5), P = [w.at(s, -k * .4), w.at(e, -k * .4), w.at(e, k * v), w.at(s, k * u)].map(q => [...q, .049]); face('concrete', pick(cs), k > 0 ? [P[3], P[2], P[1], P[0]] : P); u = v; } };

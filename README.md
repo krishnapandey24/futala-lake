@@ -1,6 +1,6 @@
 # Futala Lake walk
 
-A walkable 3D model of Futala Lake, Seminary Hills Road, Futala Road with the Telankhedi Hanuman Temple, Surendragarh, MG Nagar road, Bal Udyan, Friends Colony Square and Katol Road (Gittikhadan Chowk to the Katol Naka toll) in Nagpur. It runs in the browser.
+A walkable 3D model of Futala Lake, Seminary Hills Road, Futala Road with the Telankhedi Hanuman Temple, the road past the WCL headquarters to TV Tower Square, Surendragarh, MG Nagar road, Bal Udyan, Friends Colony Square and Katol Road (Gittikhadan Chowk to the Katol Naka toll) in Nagpur. It runs in the browser.
 
 **Play: https://krishnapandey24.github.io/futala-lake/** (computer with keyboard and mouse; a username and password are needed)
 

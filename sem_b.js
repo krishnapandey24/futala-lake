@@ -1,9 +1,9 @@
 // Seminary Hills Road, section b: the college gates, from the line through (199, 1483) to the line through (-82, 1446), stops 1025 to 1048 (November 2025).
 // Positions come from two Street View cameras each where two see the same thing. L = south side (in the shade), R = north side. See surendra_a.js and sem_road.js for how to read it.
-import { line, fillRect, DEVA } from './exact.js?423d292d';
-import { makeView, span } from './trace.js?423d292d';
-import { CAM, HC, L, R, MID, off, beside } from './sem_road.js?423d292d';
-import { board, patch, dot, figure } from './surendra_a.js?423d292d';
+import { line, fillRect, DEVA } from './exact.js?596f5c8f';
+import { makeView, span } from './trace.js?596f5c8f';
+import { CAM, HC, L, R, MID, off, beside } from './sem_road.js?596f5c8f';
+import { board, patch, dot, figure } from './surendra_a.js?596f5c8f';
 
 const K = '1F1F21', GALV = ['B4B6B6', 'A0A2A4', 'C0C2C2', '929496'], RUSTY = ['A2694A', '8E8078', 'A8A29A', '7E5A48', '96897E'];
 const NEEM = ['4A6A2E', '5E8238', '6E943E', '86A84A'], DARK = ['2E4420', '3C5628', '4A6630', '5C7A38'], TEAK = ['4E6A30', '64803A', '7A9446', '96A852'], TEAKD = ['34491F', '435C2A', '557034', '6E8840'], BUSH = ['3E5A26', '527030', '66863A', '7E9C46'], FIG = ['3A5A24', '4E7A2C', '6A9A36', '86B444'], RAIN = ['3E5C2A', '54763A', '6E9444', '7CA44C'], WEED = ['5E7434', '748A3E', '8A9448', '4E6A2E'], BAMB = ['4A6A30', '5C7E38', '6E8E44', '3C5828'];

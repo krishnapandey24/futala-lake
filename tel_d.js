@@ -1,11 +1,11 @@
 // Futala Road, section D: the houses, stalls and shops on the north side below Telankhedi temple, stops 1234 to 1244 (x = 391 to 512).
 // West of the temple gate and from the Vi shop on as in June 2022, the restaurants between them as in November 2025.
 // Places are metres on the map (east, north), measured by crossing the lines of sight of neighbouring stops; heights are metres above the road. See exact.js, trace.js and tel_road.js.
-import { makeView, POLES } from './trace.js?423d292d';
-import { fillRect, line } from './exact.js?423d292d';
-import { board, patch, dot } from './surendra_a.js?423d292d';
-import { kit } from './surendra_e.js?423d292d';
-import { CAM, L, beside } from './tel_road.js?423d292d';
+import { makeView, POLES } from './trace.js?596f5c8f';
+import { fillRect, line } from './exact.js?596f5c8f';
+import { board, patch, dot } from './surendra_a.js?596f5c8f';
+import { kit } from './surendra_e.js?596f5c8f';
+import { CAM, L, beside } from './tel_road.js?596f5c8f';
 
 const HILL = true; // the blue-white house at x 424 to 437, y 778 to 786
 const K = '1E1E20', NEEM = ['5E7A32', '70903C', '84A448', '98B656', 'AAC466'], DARK = ['34502A', '425F34', '506E3E', '607E4A', '728E58'], MANGO = ['3E5A2C', '4E6C34', '60803E', '76964C', '8CAA5C'], DIM = ['4A3428', '5A4A3A', '3A3630', '6A4630', '4E4A44', '58302A', '6E6250'];

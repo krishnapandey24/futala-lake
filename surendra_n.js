@@ -1,9 +1,9 @@
 // Surendragarh main street, north end: from the academy and Noddy Saloon to the corner with Omshanti Road (around 21.1718, 79.0474).
 // Positions were measured from two Street View cameras each. See surendra_a.js for how to read it.
-import { line, fillRect } from './exact.js?423d292d';
-import { makeView, POLES } from './trace.js?423d292d';
-import { board, patch, dot, figure, goods } from './surendra_a.js?423d292d';
-import { kit } from './surendra_e.js?423d292d';
+import { line, fillRect } from './exact.js?596f5c8f';
+import { makeView, POLES } from './trace.js?596f5c8f';
+import { board, patch, dot, figure, goods } from './surendra_a.js?596f5c8f';
+import { kit } from './surendra_e.js?596f5c8f';
 
 const CAM = { 40: [21.1715308, 79.0474945], 41: [21.1716223, 79.0474805], 42: [21.1717097, 79.0474622], 43: [21.1718017, 79.047444], 44: [21.1718922, 79.0474342], 45: [21.1719833, 79.0474275], 46: [21.1720748, 79.0474349], 47: [21.1721633, 79.0474653] };
 const K = '1F1F21', LEAF = ['6F8A3C', '5E7A34', '86A04A', '4F6A2E'], DARK = ['4F6E30', '5E7E38', '3F5A28', '6E8E44'], MANGO = ['34502A', '3E5C28', '2C4424', '4A6A30', '5E7E3C'];

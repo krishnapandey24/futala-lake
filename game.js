@@ -1,64 +1,71 @@
-import { makePeople } from './people.js?423d292d';
+import { makePeople } from './people.js?596f5c8f';
 import * as THREE from 'three';
-import { player, ready as readyText } from './login.js?423d292d';
-import { makeBody } from './avatar.js?423d292d';
-import { loadCast, makeActors } from './characters.js?423d292d';
-import { makeTogether } from './together.js?423d292d';
+import { player, ready as readyText } from './login.js?596f5c8f';
+import { makeBody } from './avatar.js?596f5c8f';
+import { loadCast, makeActors } from './characters.js?596f5c8f';
+import { makeTogether } from './together.js?596f5c8f';
 import { Sky } from './vendor/Sky.js';
-import { makeMap } from './map.js?423d292d';
-import { loadScene, loadFile } from './unpack.js?423d292d';
-import { bake, surface } from './look.js?423d292d';
-import { makeDrive, kindOf } from './drive.js?423d292d';
-import { loadVehicles, choose, drivable, underneath, onlyShadow } from './vehicles.js?423d292d';
-import { makeSound } from './sound.js?423d292d';
-import { makeHeli, landmark } from './heli.js?423d292d';
-import { may, onRights, REFUSED } from './rights.js?423d292d';
-import { makeGnat } from './gnat.js?423d292d';
-import { makeView, remembered } from './firstperson.js?423d292d';
-import { step as show, bytes, breathe, done, fail } from './loading.js?423d292d';
-import { makePlaces } from './exact.js?423d292d';
-import { friendsColony } from './friendscolony.js?423d292d';
-import { surendraA } from './surendra_a.js?423d292d';
-import { surendraB } from './surendra_b.js?423d292d';
-import { surendraC, surendraD, surendraWires } from './surendra_c.js?423d292d';
-import { surendraE, surendraF } from './surendra_e.js?423d292d';
-import { surendraG } from './surendra_g.js?423d292d';
-import { surendraH } from './surendra_h.js?423d292d';
-import { surendraP } from './surendra_p.js?423d292d';
-import { surendraQ } from './surendra_q.js?423d292d';
-import { surendraR } from './surendra_r.js?423d292d';
-import { surendraS } from './surendra_s.js?423d292d';
-import { surendraT } from './surendra_t.js?423d292d';
-import { surendraU } from './surendra_u.js?423d292d';
-import { mgA } from './mg_a.js?423d292d';
-import { mgB } from './mg_b.js?423d292d';
-import { mgC } from './mg_c.js?423d292d';
-import { mgD } from './mg_d.js?423d292d';
-import { mgE } from './mg_e.js?423d292d';
-import { mgF } from './mg_f.js?423d292d';
-import { semAL, semAR } from './sem_a.js?423d292d';
-import { semBL, semBR } from './sem_b.js?423d292d';
-import { semCL, semCR } from './sem_c.js?423d292d';
-import { semDL, semDR } from './sem_d.js?423d292d';
-import { semEL, semER } from './sem_e.js?423d292d';
-import { semFL, semFR } from './sem_f.js?423d292d';
-import { telGate, telSteps, telHall, telRear } from './tel_temple.js?423d292d';
-import { telMid } from './tel_m.js?423d292d';
-import { telAL, telAR } from './tel_a.js?423d292d';
-import { telBL, telBR } from './tel_b.js?423d292d';
-import { telCL, telCR } from './tel_c.js?423d292d';
-import { telDL } from './tel_d.js?423d292d';
-import { telER } from './tel_e.js?423d292d';
-import { wclMid } from './wcl_m.js?423d292d';
-import { wclAL, wclAR } from './wcl_a.js?423d292d';
-import { wclBL, wclBR } from './wcl_b.js?423d292d';
-import { wclCL, wclCR } from './wcl_c.js?423d292d';
-import { surendraN, surendraO } from './surendra_n.js?423d292d';
+import { makeMap } from './map.js?596f5c8f';
+import { loadScene, loadFile } from './unpack.js?596f5c8f';
+import { bake, surface } from './look.js?596f5c8f';
+import { makeDrive, kindOf } from './drive.js?596f5c8f';
+import { loadVehicles, choose, drivable, underneath, onlyShadow } from './vehicles.js?596f5c8f';
+import { makeSound } from './sound.js?596f5c8f';
+import { makeHeli, landmark } from './heli.js?596f5c8f';
+import { may, onRights, REFUSED } from './rights.js?596f5c8f';
+import { makeGnat } from './gnat.js?596f5c8f';
+import { makeView, remembered } from './firstperson.js?596f5c8f';
+import { step as show, bytes, breathe, done, fail } from './loading.js?596f5c8f';
+import { makePlaces } from './exact.js?596f5c8f';
+import { friendsColony } from './friendscolony.js?596f5c8f';
+import { surendraA } from './surendra_a.js?596f5c8f';
+import { surendraB } from './surendra_b.js?596f5c8f';
+import { surendraC, surendraD, surendraWires } from './surendra_c.js?596f5c8f';
+import { surendraE, surendraF } from './surendra_e.js?596f5c8f';
+import { surendraG } from './surendra_g.js?596f5c8f';
+import { surendraH } from './surendra_h.js?596f5c8f';
+import { surendraP } from './surendra_p.js?596f5c8f';
+import { surendraQ } from './surendra_q.js?596f5c8f';
+import { surendraR } from './surendra_r.js?596f5c8f';
+import { surendraS } from './surendra_s.js?596f5c8f';
+import { surendraT } from './surendra_t.js?596f5c8f';
+import { surendraU } from './surendra_u.js?596f5c8f';
+import { mgA } from './mg_a.js?596f5c8f';
+import { mgB } from './mg_b.js?596f5c8f';
+import { mgC } from './mg_c.js?596f5c8f';
+import { mgD } from './mg_d.js?596f5c8f';
+import { mgE } from './mg_e.js?596f5c8f';
+import { mgF } from './mg_f.js?596f5c8f';
+import { semAL, semAR } from './sem_a.js?596f5c8f';
+import { semBL, semBR } from './sem_b.js?596f5c8f';
+import { semCL, semCR } from './sem_c.js?596f5c8f';
+import { semDL, semDR } from './sem_d.js?596f5c8f';
+import { semEL, semER } from './sem_e.js?596f5c8f';
+import { semFL, semFR } from './sem_f.js?596f5c8f';
+import { telGate, telSteps, telHall, telRear } from './tel_temple.js?596f5c8f';
+import { telMid } from './tel_m.js?596f5c8f';
+import { telAL, telAR } from './tel_a.js?596f5c8f';
+import { telBL, telBR } from './tel_b.js?596f5c8f';
+import { telCL, telCR } from './tel_c.js?596f5c8f';
+import { telDL } from './tel_d.js?596f5c8f';
+import { telER } from './tel_e.js?596f5c8f';
+import { wclMid } from './wcl_m.js?596f5c8f';
+import { wclAL, wclAR } from './wcl_a.js?596f5c8f';
+import { wclBL, wclBR } from './wcl_b.js?596f5c8f';
+import { wclCL, wclCR } from './wcl_c.js?596f5c8f';
+import { tvtMid } from './tvt_m.js?596f5c8f';
+import { tvtAL, tvtAR } from './tvt_a.js?596f5c8f';
+import { tvtBL, tvtBR } from './tvt_b.js?596f5c8f';
+import { tvtCL, tvtCR } from './tvt_c.js?596f5c8f';
+import { surendraN, surendraO } from './surendra_n.js?596f5c8f';
+import { farPieces, sendAhead } from './far.js?596f5c8f';
+import { makeLean } from './lean.js?596f5c8f';
+import { makeHidden } from './hidden.js?596f5c8f';
 
 const $ = id => document.getElementById(id), msg = $('msg');
 const R = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-let ratio = Math.min(devicePixelRatio, 1.5);
+const SHARP = Math.min(devicePixelRatio, 1.5); let ratio = SHARP, calm = 0, tries = 0;
 renderer.setPixelRatio(ratio);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -144,7 +151,9 @@ for (const s of meta.static) {
   for (const [n, f, o] of [['Veterinary Square to the garage, left', semAL, { gain: [1.24, 1.13, 1], shutter: 'shutter' }], ['Veterinary Square to the garage, right', semAR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['college gates, left', semBL, { gain: [1.24, 1.13, 1], shutter: 'shutter' }], ['college gates, right', semBR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['L.A.D. Square, left', semCL, { gain: [.84, .84, .82], shutter: 'shutter' }], ['L.A.D. Square, right', semCR, { gain: [1.24, 1.13, 1], shutter: 'shutter' }], ['riding ground and sharp bend, left', semDL, { gain: [1.1, 1.06, 1], shutter: 'shutter' }], ['riding ground and sharp bend, right', semDR, { gain: [1.1, 1.06, 1], shutter: 'shutter' }], ['botanical garden to the lawn, left', semEL, { gain: [.84, .84, .82], shutter: 'shutter' }], ['botanical garden to the lawn, right', semER, { gain: [1.24, 1.13, 1], shutter: 'shutter' }], ['lakeside, left', semFL, { gain: [.84, .84, .82], shutter: 'shutter' }], ['lakeside, right', semFR, { gain: [1.24, 1.13, 1], shutter: 'shutter' }]]) { place('Seminary Hills Road, ' + n, f, o); await breathe(0); }
   for (const [n, f, o] of [['median and kerbs', telMid, { gain: [1, 1, 1] }], ['lake to the poultry centre, north', telAL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['lake to the poultry centre, south', telAR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['university gate, north', telBL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['university gate, south', telBR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['old temple and farm, north', telCL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['old temple and farm, south', telCR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['below Telankhedi temple, north', telDL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['below Telankhedi temple, south', telER, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['Telankhedi temple, gate', telGate, { gain: [.95, .95, .95] }], ['Telankhedi temple, stairs', telSteps, { gain: [.86, .86, .85] }], ['Telankhedi temple, hall', telHall, { gain: [.92, .92, .92] }], ['Telankhedi temple, roofs and halls', telRear, { gain: [.94, .93, .92] }]]) { place('Futala Road, ' + n, f, o); await breathe(0); }
   for (const [n, f, o] of [['road and median', wclMid, { gain: [1, 1, 1] }], ['mural wall to the stone wall, north', wclAL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['mural wall to the stone wall, south', wclAR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['Gajanan Maharaj temple to the dairy, north', wclBL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['Gajanan Maharaj temple to the dairy, south', wclBR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['Western Coalfields headquarters, north', wclCL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['Western Coalfields headquarters, south', wclCR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }]]) { place('Road to Western Coalfields, ' + n, f, o); await breathe(0); }
+  for (const [n, f, o] of [['road and lines', tvtMid, { gain: [1, 1, 1] }], ['headquarters garden to the bend, west', tvtAL, { gain: [1, .98, .95], shutter: 'shutter', gloss: 1 }], ['Gondwana Club and forest wall, east', tvtAR, { gain: [1.05, 1.02, .98], shutter: 'shutter', gloss: 1 }], ['houses at the bend, south', tvtBL, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['forest wall, north', tvtBR, { gain: [.88, .87, .85], shutter: 'shutter', gloss: 1 }], ['Gurunanak market to the square, south', tvtCL, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['quarters and bus stop to the square, north', tvtCR, { gain: [.88, .87, .85], shutter: 'shutter', gloss: 1 }]]) { place('Road to TV Tower Square, ' + n, f, o); await breathe(0); }
 }
+const far = farPieces({ scene, detail }); await breathe(0);
 { // land beyond the mapped area, and the lake
   const P = meta.outer.flat().flatMap(([x, z]) => [x, 0, z]), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(P.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(P.length / 3 * 4).fill(1), 4));
   const m = new THREE.Mesh(g, mat('ground')); m.position.y = -1.95; scene.add(m);
@@ -258,11 +267,11 @@ const offRoad = new Map(), treeOff = t => { let d = offRoad.get(t); if (d === un
 const palmMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }); palmMat.onBeforeCompile = leafMat.onBeforeCompile; palmMat.defines = { LEAF: 1 };
 
 // ------------------------------------------------------------- instances shown by distance
-let fly = false, heli = null; const aloft = () => fly || !!heli?.on(), sets = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = V3(0, 1, 0);
+let fly = false, heli = null; const aloft = () => fly || !!heli?.on(), sets = [], lean = makeLean({ camera, sun }), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = V3(0, 1, 0);
 function instances(list, parts) { // parts: {geo, mat, from, to, shadow}
   const m = list.map(([x, y, z, r, s, lean, , nose = 0]) => M.compose(V3(x, y, z), lean || nose ? Q.setFromEuler(new THREE.Euler(lean, r, nose, 'YZX')) : Q.setFromAxisAngle(UP, r), V3(s, s, s)).clone());
   for (const p of parts) {
-    const i = new THREE.InstancedMesh(p.geo, p.mat, list.length); i.castShadow = !!p.shadow; i.receiveShadow = p.receive !== false; i.frustumCulled = false; i.count = 0; scene.add(i); sets.push({ i, m, list, a: p.from || 0, b: p.to, wide: p.wide, quick: p.quick });
+    const i = new THREE.InstancedMesh(p.geo, p.mat, list.length); i.castShadow = !!p.shadow; i.receiveShadow = p.receive !== false; i.frustumCulled = false; i.count = 0; scene.add(i); const s = { i, m, list, a: p.from || 0, b: p.to, wide: p.wide, quick: p.quick }; sets.push(s); lean.add(s, p.mat === onlyShadow);
     if (list[0]?.[6]) i.setColorAt(0, list[0][6]);
   }
   return sets.at(-1);
@@ -270,13 +279,20 @@ function instances(list, parts) { // parts: {geo, mat, from, to, shadow}
 const away = b => Math.hypot(Math.max(b.min.x - me.x, 0, me.x - b.max.x), Math.max(b.min.z - me.z, 0, me.z - b.max.z), Math.max(0, me.y - b.max.y));
 function trim() { // less detail far away; called when the viewer has moved a few metres
   for (const q of squares.values()) { q.near = away(q.b) < WHOLE; for (const m of q.far) m.visible = !q.near; }
-  for (const d of detail) { const near = !d.sq || squares.get(d.sq).near; d.m.visible = near; if (!near) continue;
-    const r = away(d.b), k = r > FAR[2] ? 3 : r > FAR[1] ? 2 : r > FAR[0] ? 1 : 0; if (k !== d.now) { d.now = k; d.g.setDrawRange(0, d.n[k]); } }
+  for (const q of far) { q.near = away(q.b) <= FAR[2]; const r = away(q.b) > 900 ? 1 : 0; for (const m of q.far) { m.visible = !q.near && m.userData.n[r] > 0; m.geometry.setDrawRange(0, m.userData.n[r]); } }
+  for (const d of detail) { const near = d.group ? d.group.near : !d.sq || squares.get(d.sq).near; d.m.visible = near; if (!near) continue;
+    const r = away(d.b), k = r > FAR[2] ? 3 : r > FAR[1] ? 2 : r > FAR[0] ? 1 : 0; if (k !== d.now) { d.now = k; d.g.setDrawRange(0, d.n[k]); } if (!d.n[k]) d.m.visible = false; } // nothing left to see at this distance
+  ahead.plan();
 }
+// what is drawn now, and what will be within a hundred metres or so: sent to the graphics chip before it comes into view
+const ahead = sendAhead({ list: () => { const l = []; for (const d of detail) { const r = away(d.b); if (d.m.visible || r < WHOLE + 180) l.push({ m: d.m, r }); } for (const q of [...squares.values(), ...far]) for (const m of q.far) if (m.visible) l.push({ m, r: away(q.b) }); for (const m of boards) l.push({ m, r: away(m.geometry.boundingBox) }); return l; } }), boards = scene.children.filter(m => m.isMesh && m.name.endsWith(' signs') && m.geometry.boundingBox);
+for (const m of [...detail.map(d => d.m), ...boards, ...[...squares.values(), ...far].flatMap(q => q.far)]) ahead.watch(m);
+const hidden = makeHidden({ renderer, scene, camera }); // what stands behind houses is not drawn
+for (const d of detail) hidden.add(d.m, d.b, d.place || d.sq); for (const [k, q] of squares) for (const m of q.far) { m.geometry.boundingBox || m.geometry.computeBoundingBox(); hidden.add(m, m.geometry.boundingBox, k); } for (const q of far) for (const m of q.far) hidden.add(m, m.geometry.boundingBox, 'far'); for (const m of boards) hidden.add(m, m.geometry.boundingBox, 'signs');
 function refresh(x, z, quick = false) { // quick: only the vehicles, whose finest detail reaches a few metres
   const fly = aloft(), up = fly ? (me.y - H(x, z)) ** 2 : 0; // height counts as distance too
-  for (const s of sets) { if (quick && !s.quick) continue; let n = 0; const air = d => fly && d === 130 ? 230 : d, a = air(s.a) ** 2, b = (air(s.b) * (fly && s.wide ? 2.5 : 1)) ** 2; // detailed trees reach farther from the air
-    s.list.forEach((l, k) => { const d = (l[0] - x) ** 2 + (l[2] - z) ** 2 + up; if (d >= a && d < b) { if (l[6]) s.i.setColorAt(n, l[6]); s.i.setMatrixAt(n++, s.m[k]); } }); if (s.i.instanceColor) s.i.instanceColor.needsUpdate = true; s.i.count = n; s.i.visible = n > 0; s.i.instanceMatrix.needsUpdate = true; }
+  for (const s of sets) { if (quick && !s.quick) continue; let n = 0; if (s.lean) { s.pick.length = 0; s.late = true; } const air = d => fly && d === 130 ? 230 : d, a = air(s.a) ** 2, b = (air(s.b) * (fly && s.wide ? 2.5 : 1)) ** 2; // detailed trees reach farther from the air
+    s.list.forEach((l, k) => { const d = (l[0] - x) ** 2 + (l[2] - z) ** 2 + up; if (d >= a && d < b) { if (s.lean) s.pick.push(k); else { if (l[6]) s.i.setColorAt(n, l[6]); s.i.setMatrixAt(n++, s.m[k]); } } }); if (s.lean) continue; s.i.count = n; s.i.visible = n > 0; if (n) for (const a of [s.i.instanceMatrix, s.i.instanceColor]) if (a) { a.clearUpdateRanges(); a.addUpdateRange(0, n * a.itemSize); a.needsUpdate = true; } } // only the places in use are sent
 }
 // undergrowth: low leafy clumps, thinner with distance
 function bush(h, w, tint) {
@@ -367,7 +383,7 @@ const gap = (x, z) => Math.min(9, ...(grid.get(key(x, z)) || []).map(o => { cons
 
 // ------------------------------------------------------------- the person you control
 const actors = makeActors({ scene, camera, cast: await loadCast(loadFile, breathe) }), { body, wear, show: showMe } = makeBody({ scene, camera, actors }); let shirt = '#2f5d8a', going = 0;
-const PLACES = [[29, -36, -.12], [-1.5, 117, -.24], [69, 133, 2.92], [19.5, -8, 1.2], [-60, 92, -.45], [73, -544, 1.48], [-352, -1147, 1.8], [103, -1477, -.2], [1993, -1797, -.75], [499, -1688, .19], [208.3, -2291.8, 0], [1276.5, -2524.9, 1.32], [-1284.5, -3601.5, 1.16], [80, -2993, 2.65], [88.5, -425.5, .87], [360, -2058, .42], [372, -1873, .86], [245, -2298.4, 1.45], [470, -1677.6, 1.52], [478, -1518.5, 1.68], [-127, -1413, 2.6], [-57, -587, -2.6], [444.3, -749, 0], [232, -729, 1.45], [1101.9, -1032, -1], [1473.8, -1201.3, 0]]; // x, z, yaw
+const PLACES = [[29, -36, -.12], [-1.5, 117, -.24], [69, 133, 2.92], [19.5, -8, 1.2], [-60, 92, -.45], [73, -544, 1.48], [-352, -1147, 1.8], [103, -1477, -.2], [1993, -1797, -.75], [499, -1688, .19], [208.3, -2291.8, 0], [1276.5, -2524.9, 1.32], [-1284.5, -3601.5, 1.16], [80, -2993, 2.65], [88.5, -425.5, .87], [360, -2058, .42], [372, -1873, .86], [245, -2298.4, 1.45], [470, -1677.6, 1.52], [478, -1518.5, 1.68], [-127, -1413, 2.6], [-57, -587, -2.6], [444.3, -749, 0], [232, -729, 1.45], [1101.9, -1032, -1], [1473.8, -1201.3, 0], [1090, -1639, 2.1], [936, -1711.5, .85]]; // x, z, yaw
 const keys = {}, me = V3(29, .17, -36); let yaw = -.12, pitch = -.04, third = remembered(), speed = 0, phase = 0, face = yaw, playing = false, camD = 3.4;
 const go = n => { if (heli.on()) { heli.jump(PLACES[n][0], PLACES[n][1]); shownX = 1e9; dirty = true; return; } drive.exit(true); me.set(PLACES[n][0], 0, PLACES[n][1]); push(me); me.y = level(me.x, me.z); yaw = face = PLACES[n][2]; pitch = -.04; dirty = true; if (fly) { me.y += 30; pitch = -.32; lift = 0; vel.set(0, 0, 0); } };
 
@@ -487,17 +503,17 @@ onRights(() => { if (fly && !may('fly')) { setFly(false); if (fly) { go(0); setF
 let broken = false;
 function figures(now, dt) { camera.updateMatrixWorld(); actors.begin(); try { showMe(dt, { drive, seated: team.seated, face, speed: going, look: [yaw, pitch] }); team.after(now, dt); people.step(dt); } catch (e) { if (!broken) console.error('figures', e); broken = true; } actors.end(); } // a fault in a figure must never stop the picture
 let last = performance.now(), tick = 0, turn = 0;
-sun.shadow.autoUpdate = false; const draw = () => { if (!(turn++ & 1) || pov.fresh()) sun.shadow.needsUpdate = true; renderer.render(scene, camera); }; // the sun's nearby shadows are redrawn every second frame
+sun.shadow.autoUpdate = false; let due = false; const draw = () => { if (!(turn++ & 1)) due = true; if (pov.fresh() || (due && !sunFar.shadow.needsUpdate && !above.shadow.needsUpdate)) { sun.shadow.needsUpdate = true; due = false; } lean.look(); ahead.before(); hidden.before(); renderer.render(scene, camera); hidden.after(); ahead.after(); }; // the sun's nearby shadows are redrawn every second frame, but not together with one of the wide ones
 function loop(now) {
   requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; if (noteUntil && now > noteUntil) { noteUntil = 0; $('tip').textContent = fly ? FLYTIP : heli.on() ? 'Space up, Shift down, W S A D fly, land and press E to get out' : drive.current() ? drive.seat() ? 'C to change seats, E to get out' : 'E to get out' : `${may('fly') ? 'F to fly, ' : ''}V for first person, M for the map`.replace('first', third ? 'first' : 'third'); } if (map.isOpen()) { sound.step(dt); return; } clock.value += dt; team.before(now, dt); step(dt); figures(now, dt); draw(); sound.step(dt);
   if (raw < .5) fps += (1 / Math.max(raw, .001) - fps) * .04;
   if (drive.current()) $('speed').firstChild.data = drive.speed();
   if (tick % 5 === 0) heli.signs(fly || !!drive.current() || !!drive.closest());
   if (tick % 10 === 0 && !fly && !heli.on()) { const o = drive.offer(); if (o !== undefined) { $('use').hidden = !o; if (o) $('use').textContent = team.offer(o); } } else if (fly) $('use').hidden = true;
-  if (++tick % 20 === 0) { const [la, lo] = meta.origin; $('pos').textContent = `${(la - me.z / 110740).toFixed(5)}, ${(lo + me.x / 103800).toFixed(5)}  ·  ${fly ? Math.round(me.y - H(me.x, me.z)) + ' m up  ·  ' : ''}${Math.round(fps)} fps`; if (!document.hidden && ready && fps < 38 && ratio > .85) { if (++slow > 6) { ratio = Math.max(.8, ratio - .2); renderer.setPixelRatio(ratio); slow = 0; } } else slow = 0; }
+  if (++tick % 20 === 0) { const [la, lo] = meta.origin; $('pos').textContent = `${(la - me.z / 110740).toFixed(5)}, ${(lo + me.x / 103800).toFixed(5)}  ·  ${fly ? Math.round(me.y - H(me.x, me.z)) + ' m up  ·  ' : ''}${Math.round(fps)} fps`; if (!document.hidden && ready && fps < 38 && ratio > .85) { if (++slow > 6) { ratio = Math.max(.8, ratio - .2); renderer.setPixelRatio(ratio); slow = calm = 0; } } else { slow = 0; if (!document.hidden && ready && ratio < SHARP && fps > 56 && tries < 3) { if (++calm > 45) { ratio = Math.min(SHARP, ratio + .2); renderer.setPixelRatio(ratio); calm = 0; tries++; } } else calm = 0; } } // sharp again after some 15 smooth seconds
 }
 show(3, 1); show(4, .1, 'last step, a few seconds'); msg.textContent = 'Almost ready…'; await breathe(0);
 setTime(); step(.016); figures(performance.now(), .016); await renderer.compileAsync(scene, camera); show(4, .6); await breathe(0); draw(); draw(); // the first picture sends everything nearby to the graphics chip
 ready = true; done();
-window.game = { actors, figures, team, people, drive, heli, pov, swapView, sound, map, openMap, jumpTo, me, H, level, allowed, onRoad, setFly, camera, flying: () => fly, go, keys, step, push, grid, renderer, scene, sunset: b => { sunset = b; setTime(); }, view: b => third = b, aim: (y, p = -.04) => { yaw = face = y; pitch = p; }, play: b => { playing = b; $('start').hidden = b; }, stats: () => ({ fps: Math.round(fps), ratio, tris: renderer.info.render.triangles, calls: renderer.info.render.calls }), draw };
+window.game = { hidden, actors, figures, team, people, drive, heli, pov, swapView, sound, map, openMap, jumpTo, me, H, level, allowed, onRoad, setFly, camera, flying: () => fly, go, keys, step, push, grid, renderer, scene, sunset: b => { sunset = b; setTime(); }, view: b => third = b, aim: (y, p = -.04) => { yaw = face = y; pitch = p; }, play: b => { playing = b; $('start').hidden = b; }, stats: () => ({ fps: Math.round(fps), ratio, tris: renderer.info.render.triangles, calls: renderer.info.render.calls }), draw };
 requestAnimationFrame(loop);

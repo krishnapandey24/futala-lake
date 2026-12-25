@@ -2,10 +2,10 @@
 // North: tea stall and snack cart before the yard of Shri Gajanan Maharaj temple, its gate, the row of food carts with the red teacup, the crossing with Telankhedi Road, tyre repair and culvert, the blue walls of Mother Dairy.
 // South: footpath, house gate 19/1, transformer, hedges and low walls of the bungalows, milk kiosk and road signs at the crossing, the painted mural wall.
 // Places are read from Street View pictures (1280 x 800): pl(stop, y) is the plane whose foot lies in picture row y, everything on it is written in picture coordinates. See exact.js, trace.js, wcl_road.js and wcl_tools.js.
-import { makeView, POLES, span } from './trace.js?423d292d';
-import { fillRect, line } from './exact.js?423d292d';
-import { CAM, HC, L, R, beside, at } from './wcl_road.js?423d292d';
-import { tools } from './wcl_tools.js?423d292d';
+import { makeView, POLES, span } from './trace.js?596f5c8f';
+import { fillRect, line } from './exact.js?596f5c8f';
+import { CAM, HC, L, R, beside, at } from './wcl_road.js?596f5c8f';
+import { tools } from './wcl_tools.js?596f5c8f';
 
 const K = '1C1C1E', RAD = Math.PI / 180, FO = 400 / Math.tan(42.5 * RAD), CP = Math.cos(4 * RAD), SP = Math.sin(4 * RAD);
 const HEAD = [356, 356, 355, 355, 355, 339, 333, 333, 333, 331, 328, 328, 328, 328, 327, 327, 327, 327, 327, 327, 327, 327, 327, 327, 320, 314, 314, 314, 314, 318, 327, 327, 327, 330]; // stops 1338 to 1371, north side; south side: 180 more

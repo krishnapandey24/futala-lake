@@ -1,7 +1,7 @@
 // How somebody sits in or on a vehicle: where the hips, hands and feet are. Measured places come from firstperson.js, so that the rider seen from outside holds the same bar.
 import * as THREE from 'three';
-import { FP } from './firstperson.js?423d292d';
-import { modelOf, seatAt } from './seats.js?423d292d';
+import { FP } from './firstperson.js?596f5c8f';
+import { modelOf, seatAt } from './seats.js?596f5c8f';
 const v = new THREE.Vector3(), body = (x, y, z) => [z, y, -x]; // from the vehicle's frame (nose +x, right +z) to the figure's (right +x, forward -z)
 const TURN = new THREE.Matrix4().makeRotationY(-Math.PI / 2);
 /** The figure's own frame when it sits in vehicle o: on the ground under the middle of the vehicle */

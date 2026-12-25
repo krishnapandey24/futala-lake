@@ -1,10 +1,10 @@
 // MG Nagar road, south side, stops 800 (east, junction with Surendragarh's main road) to 828 (west): the stalls at the corner and the long old
 // compound wall with its advertisements, trees, poles, rubble and bricks. See surendra_a.js for how to read it.
 // The wall was measured first: its pillars were fitted in all 27 pictures together, which also gave each camera its exact place (CAM: metres of the map, heading).
-import { line, fillRect } from './exact.js?423d292d';
-import { makeView, span } from './trace.js?423d292d';
-import { board, patch, dot, figure } from './surendra_a.js?423d292d';
-import { kit } from './surendra_e.js?423d292d';
+import { line, fillRect } from './exact.js?596f5c8f';
+import { makeView, span } from './trace.js?596f5c8f';
+import { board, patch, dot, figure } from './surendra_a.js?596f5c8f';
+import { kit } from './surendra_e.js?596f5c8f';
 
 const CAM = { 800: [499.75, 1668.3, 184], 801: [485.24, 1677.37, 183.99], 802: [475.11, 1677.8, 183.63], 803: [464.76, 1678.13, 183.29], 804: [454.31, 1678.18, 183.94], 805: [443.88, 1679.07, 182.11], 806: [433.96, 1679.93, 181.92], 807: [412.12, 1680.81, 182.0], 808: [401.28, 1681.14, 182.94], 809: [390.92, 1681.7, 183.0], 810: [380.78, 1681.94, 183.07], 811: [370.95, 1682.45, 182.99], 812: [360.72, 1682.91, 183.01], 813: [340.61, 1683.49, 183.11], 814: [330.41, 1683.61, 182.76], 815: [320.53, 1684.32, 182.88], 816: [309.9, 1684.85, 182.87], 817: [299.63, 1685.27, 182.98], 818: [279.9, 1685.96, 182.96], 819: [269.69, 1686.69, 183.22], 820: [259.4, 1687.59, 183.04], 821: [248.97, 1688.74, 183.14], 822: [233.23, 1690.22, 182.08], 823: [225.23, 1689.5, 182.11], 824: [215.32, 1689.66, 182.31], 825: [195.12, 1690.68, 182.18], 826: [184.91, 1691.02, 182.09], 827: [173.76, 1692.24, 181.97], 828: [163.83, 1693.08, 183.09] };
 const WALL = [[493.1, 1670], [394.3, 1675.52], [262.9, 1682.2], [150, 1687.94]];                                              // foot of the wall's face

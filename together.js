@@ -1,13 +1,13 @@
 // Playing together: joins the server's world to the game. Who is here, where they are, and who sits in which vehicle. Without a server none of this does anything, and the game is played alone.
 import * as THREE from 'three';
-import { SERVER } from './config.js?423d292d';
-import { player, again } from './login.js?423d292d';
-import { grant, may, REFUSED, words } from './rights.js?423d292d';
-import { MOVING } from './protocol.js?423d292d';
-import { connect } from './client.js?423d292d';
-import { makeTrack } from './track.js?423d292d';
-import { makeAvatars } from './avatar.js?423d292d';
-import { modelOf, seatAt, seatsOf } from './seats.js?423d292d';
+import { SERVER } from './config.js?596f5c8f';
+import { player, again } from './login.js?596f5c8f';
+import { grant, may, REFUSED, words } from './rights.js?596f5c8f';
+import { MOVING } from './protocol.js?596f5c8f';
+import { connect } from './client.js?596f5c8f';
+import { makeTrack } from './track.js?596f5c8f';
+import { makeAvatars } from './avatar.js?596f5c8f';
+import { modelOf, seatAt, seatsOf } from './seats.js?596f5c8f';
 const r2 = v => Math.round(v * 100) / 100, r3 = v => Math.round(v * 1000) / 1000, FAST = 80; // m/s: quicker than anything here moves, so it was a jump
 
 /** g: scene, camera, me, drive, heli, say, wear, spread, mode() → 'w' or 'f', face(), yaw(), pitch(), away(), horn(), third() */

@@ -1,5 +1,5 @@
 // The line to the game server: says who and where we are, passes on what the others do, and comes back by itself after an interruption. Knows nothing about the game's graphics.
-import { ALIVE, SEND, VERSION } from './protocol.js?423d292d';
+import { ALIVE, SEND, VERSION } from './protocol.js?596f5c8f';
 /** url, token, world: which version of the town this is; read(): where I am now, or null; on(message); state(text): 'on', 'lost' or 'off' */
 export function connect({ url, token, world, read, on, state }) {
   let ws = null, live = false, over = false, tries = 0, last = '', sent = 0, again = 0;

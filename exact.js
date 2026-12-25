@@ -34,7 +34,7 @@ let twigs; const twigMat = () => { if (twigs) return twigs; twigs = new THREE.Me
 export function makePlaces({ scene, H, normals, mat, detail, solids, posts, floors, ramps = [], anisotropy = 8 }) {
   const ground = (x, y) => H(x, -y);
   /** describe(front, tools) builds one place; its parts become one mesh per material */
-  return function place(name, describe, { gain = [1, 1, 1], shutter = 'rib' } = {}) {   // gain: makes the colours of a place lighter or darker, for the side of the street that lies in the shade or the sun
+  return function place(name, describe, { gain = [1, 1, 1], shutter = 'rib', gloss = .6 } = {}) {   // gain: makes the colours of a place lighter or darker, for the side of the street that lies in the shade or the sun
     const bags = new Map(), signs = []; let random = 1; const rnd = () => (random = random * 16807 % 2147483647) / 2147483647, between = (a, b) => a + (b - a) * rnd();
     const tones = new Map(), tone = h => tones.get(h) || tones.set(h, (q => q.map(v => Math.round(Math.sqrt(srgb(v / Math.max(1, ...q))) * 255)))([0, 2, 4].map((i, j) => parseInt(h.substr(i, 2), 16) / 255 * gain[j]))).get(h); // too bright: scaled down as a whole, so that the tint stays
     const bag = k => bags.get(k) || bags.set(k, { P: [], C: [], I: [] }).get(k);
@@ -185,8 +185,10 @@ flag(c, u, z, d, h = 1.1, w = .5, lean = .15) { const t = z + h + .9, at = k => 
       for (let i = 0; i < T; i++) { const p = [0, 1, 2].map(j => b.I[i * 3 + j] * 3), e = [[0, 1], [1, 2], [2, 0]].map(([a, c]) => [0, 1, 2].map(x => P[p[c] + x] - P[p[a] + x])), cr = [e[0][1] * e[1][2] - e[0][2] * e[1][1], e[0][2] * e[1][0] - e[0][0] * e[1][2], e[0][0] * e[1][1] - e[0][1] * e[1][0]]; size[i] = Math.hypot(...cr) / Math.max(1e-6, ...e.map(q => Math.hypot(...q))); }
       const lv = i => size[i] >= .3 ? 3 : size[i] >= .13 ? 2 : size[i] >= .06 ? 1 : 0; order.sort((a, c) => lv(c) - lv(a)); const I = new Uint32Array(T * 3), counts = [0, 0, 0, 0]; order.forEach((t, i) => { I.set(b.I.slice(t * 3, t * 3 + 3), i * 3); for (let q = 0; q <= lv(t); q++) counts[q] += 3; });
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('color', new THREE.BufferAttribute(C, 4, true)); g.setAttribute('normal', new THREE.BufferAttribute(b.N ? new Int8Array(b.N) : normals(P, I), 4, true)); if (b.U) g.setAttribute('uv', new THREE.Float32BufferAttribute(b.U, 2)); g.setIndex(new THREE.BufferAttribute(n < 65536 ? new Uint16Array(I) : I, 1)); g.computeBoundingBox(); g.computeBoundingSphere();
-      const m = new THREE.Mesh(g, k === 'twig' ? twigMat() : mat(k)); m.name = `${name} ${k}`; m.receiveShadow = m.castShadow = true; m.matrixAutoUpdate = false; scene.add(m); parts.push(m); detail.push({ m, g, b: g.boundingBox, n: [T * 3, counts[1], counts[2], counts[3]], now: 0 });
+      const m = new THREE.Mesh(g, k === 'twig' ? twigMat() : mat(k)); m.name = `${name} ${k}`; m.receiveShadow = m.castShadow = true; m.matrixAutoUpdate = false; scene.add(m); parts.push(m); detail.push({ m, g, b: g.boundingBox, n: [T * 3, counts[1], counts[2], counts[3]], now: 0, place: name });
     }
+
+    for (const b of bags.values()) b.P = b.C = b.I = b.N = b.U = null; bags.clear(); // the signs are kept and would keep these too
 
     // ---- all signs of the place share one picture, drawn here
     if (signs.length) {
@@ -199,7 +201,7 @@ flag(c, u, z, d, h = 1.1, w = .5, lean = .15) { const t = z + h + .9, at = k => 
         const o = P.length / 3, a = new THREE.Vector3(...s.q[0]), n = new THREE.Vector3(...s.q[1]).sub(a).cross(new THREE.Vector3(...s.q[3]).sub(a)).normalize(); for (const p of s.q) { P.push(...p); N.push(n.x, n.y, n.z); } U.push(x / S, 1 - (y + h) / S, (x + w) / S, 1 - (y + h) / S, (x + w) / S, 1 - y / S, x / S, 1 - y / S); I.push(o, o + 1, o + 2, o, o + 2, o + 3);
       }
       const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = anisotropy; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeBoundingBox();
-      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: t, roughness: .6, color: 0xe0e0e0, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .16, alphaTest: .5, side: THREE.DoubleSide })); m.name = `${name} signs`; m.receiveShadow = true; m.matrixAutoUpdate = false; scene.add(m); parts.push(m); lay.set('px', px);
+      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: t, roughness: gloss, color: 0xe0e0e0, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .16, alphaTest: .5, side: THREE.DoubleSide })); m.name = `${name} signs`; m.receiveShadow = true; m.matrixAutoUpdate = false; scene.add(m); parts.push(m); lay.set('px', px);
     }
     return { parts, px: lay.get('px'), triangles: parts.reduce((s, m) => s + m.geometry.index.count / 3, 0) };
   };

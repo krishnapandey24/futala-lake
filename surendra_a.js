@@ -1,7 +1,7 @@
 // Surendragarh main street around 21.17028, 79.04834, house by house. Traced from Street View (November 2025) with trace.js:
 // every [left, top, right, bottom] is a place in the 1280 x 800 picture taken from the camera named in CAM, looking along the heading given.
-import { line, fillRect } from './exact.js?423d292d';
-import { makeView } from './trace.js?423d292d';
+import { line, fillRect } from './exact.js?596f5c8f';
+import { makeView } from './trace.js?596f5c8f';
 
 const CAM = { 28: [21.1697371, 79.0485675], 29: [21.1699211, 79.0485347], 30: [21.170066, 79.0484387], '30b': [21.1702341, 79.0483652], 31: [21.1703192, 79.0483299], '31c': [21.1704052, 79.048292], 32: [21.1704959, 79.0482518], 33: [21.1705705, 79.0482062], '33b': [21.1706617, 79.0481435], 34: [21.1707323, 79.0480828], 35: [21.1708651, 79.0479555] };
 /** board: background, then rows [text, x, y, size, colour, options] in parts of its width and height, or functions that paint */

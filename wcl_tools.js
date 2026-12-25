@@ -1,13 +1,13 @@
 // From Telankhedi temple to the headquarters of Western Coalfields: what the sections share. tools: frames, walls along points, trees, lamps, stalls; along: kerbs, paving, slabs and painted lines that follow the road.
-import { fillRect, line } from './exact.js?423d292d';
-import { L, beside } from './wcl_road.js?423d292d';
+import { fillRect, line } from './exact.js?596f5c8f';
+import { L, beside } from './wcl_road.js?596f5c8f';
 
 const K = '1C1C1E', BAMBOO = ['9A8668', 'A89272', '8A7658'], BARK = '5A4A3E', CREEP = ['5E7A34', '6E8A3A', '4A6428', '86984A'], WEED = ['6E8A3C', '7E9A46', '5A7430', '94A450'];
 const YEL = ['C4982C', 'BA8E2A', 'C89F38', 'B4882A'], BLK = ['2B2B2B', '343332', '262626', '3A3836'], SAND = ['A88C6C', 'B09474', '9E8464'];
-/** what both sides share; P: the edge of the tarmac on this side */
-export const tools = (front, { rnd, between, ground }, P) => {
-  const isL = P === L, pick = l => l[Math.floor(rnd() * l.length)], lerp = (a, b, t) => a + (b - a) * t;
-  const out = (x, y) => { const a = beside(P, x, y, 0), b = beside(P, x, y, 1); return [b[0] - a[0], b[1] - a[1]]; }; // direction away from the road
+/** what both sides share; P: the edge of the tarmac on this side; another road (web/tvt_road.js) gives its own beside and left edge */
+export const tools = (front, { rnd, between, ground }, P, { beside: beside_ = beside, left = L } = {}) => {
+  const isL = P === left, pick = l => l[Math.floor(rnd() * l.length)], lerp = (a, b, t) => a + (b - a) * t;
+  const out = (x, y) => { const a = beside_(P, x, y, 0), b = beside_(P, x, y, 1); return [b[0] - a[0], b[1] - a[1]]; }; // direction away from the road
   /** frame of a thing standing at (x, y): u to the right as seen from the road, d towards the road, height 0 = the ground there */
   const fr = (x, y, turn = 0, up = 0) => { const n = out(x, y), c = Math.cos(turn), s = Math.sin(turn), e = [n[1], -n[0]], q = [e[0] * c - n[0] * s, e[1] * c - n[1] * s]; return front([x, y], [x + q[0], y + q[1]], ground(x, y) + up); };
   /** height of the ground at (u, d) in front of f */

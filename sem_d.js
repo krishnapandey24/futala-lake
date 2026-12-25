@@ -1,10 +1,10 @@
 // Seminary Hills Road, section d: nursery and riding ground, the sharp bend at the Air Force gate, the central school and the botanical garden gate
 // (stops 1065 to 1111, November 2025; 1100-1102 June 2022, 1104-1110 June 2025). Left side = semDL, right side = semDR, walking to the lake.
 // Everything is written in metres on the map (east, north), measured from the pictures with scripts/helpers/trace.py; heights are above the ground at that place.
-import { line, fillRect } from './exact.js?423d292d';
-import { L, R } from './sem_road.js?423d292d';
-import { span } from './trace.js?423d292d';
-import { board, patch, dot, figure } from './surendra_a.js?423d292d';
+import { line, fillRect } from './exact.js?596f5c8f';
+import { L, R } from './sem_road.js?596f5c8f';
+import { span } from './trace.js?596f5c8f';
+import { board, patch, dot, figure } from './surendra_a.js?596f5c8f';
 
 const K = '1F1F21', TAU = Math.PI * 2, RAD = Math.PI / 180;
 const NEEM = ['4F7430', '6E9A3E', '86AC4C', '5A8434', '98BC5A'], ACACIA = ['4E6E34', '66883E', '7E9E4A', '94B05A', '587A38'], DARK = ['33502A', '446232', '56763A', '688844', '3C5A2C'], MIX = ['4A6A30', '64863C', '7E9A48', '587636', '8EA654'], CREEP = ['3E6428', '54803A', '6C9444', '48702E', '82A650'], DRY = ['7A6A48', '8E7C54', '6A7040', '7E8448'], WEED = ['5C6E30', '6E8238', '86903E', '4E6A2C', '9A9450'], YELLOW = ['5E8A34', '7AA440', '98BC4E', 'AECA5A'];

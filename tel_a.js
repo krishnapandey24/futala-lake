@@ -1,7 +1,7 @@
 // Futala Road, section a (stops 1200 to 1211; the first two November 2025, the rest June 2025): from x = 86 at the lake to the line straight across the road at (189, 635), both sides.
 // Places were measured from the pictures after fitting the cameras to what neighbouring stops see together; metres of the map (east, north), left to right as seen from the road.
-import { fillRect, line } from './exact.js?423d292d';
-import { L, R, KS, MID, off, beside } from './tel_road.js?423d292d';
+import { fillRect, line } from './exact.js?596f5c8f';
+import { L, R, KS, MID, off, beside } from './tel_road.js?596f5c8f';
 
 const K = '1C1C1E', IRON = '3E322E', SILVER = 'A9AEB0', STEEL = 'BFC2C2', BAMBOO = ['9A8668', 'A89272', '8A7658'], BARK = '5A4A3E', DBARK = '37302C';
 const TEAK = ['9CB93E', 'B8CE4A', '839E36', 'CEDD58'], FEATHER = ['759234', '88A83E', '5E7A2C', '9CB948'], DARK = ['4D6728', '5E7A30', '708E38', '40561F'], LIGHT = ['97B944', 'B0D150', '81A338', 'C9E25C'], CREEP = ['5E7A34', '6E8A3A', '4A6428', '86984A'], DRY = ['8A7A54', '7A6A48', '9A8A60', '6A7A3A'], WEED = ['6E8A3C', '7E9A46', '5A7430', '94A450'];

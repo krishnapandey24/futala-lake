@@ -1,6 +1,6 @@
 // The players: which body each one has, how it moves on foot and sits in a vehicle, and the names over the heads. The bodies themselves are in characters.js.
 import * as THREE from 'three';
-import { ride, seatFrame } from './riding.js?423d292d';
+import { ride, seatFrame } from './riding.js?596f5c8f';
 const PLAYERS = ['kurta', 'henley', 'shirt', 'formal', 'sweater', 'dark', 'hoodie', 'office'], wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 /** The same name always has the same body, on every computer */
 export const bodyOf = id => { let h = 5; for (const c of id || '') h = (h * 33 + c.charCodeAt(0)) >>> 0; return id ? PLAYERS[h % PLAYERS.length] : 'hoodie'; };
