@@ -111,6 +111,10 @@ const SURF = {
   plaza: `vec2 p=vW.xz/7.;p.x+=mod(floor(p.y),2.)*.5;vec2 q=vec2(fract(p.x)-.5,fract(p.y));float a=abs(fract(length(q*vec2(1.,.8))*7.)-.5);c=mix(S(186.,173.,148.),S(158.,145.,122.),mac(vW.xz*.025).r);c*=mix(.8,1.,smoothstep(.02,.08+length(fwidth(vW.xz))*1.3,a));c*=tex(1.,2.4,.6,gU)*1.05;`,
   pavers: `c=mix(vec3(dot(c,vec3(.30,.59,.11))),c,.66);c*=tex(7.,1.92,1.1,gU);c*=mix(.82,1.02,mac(vW.xz*.23).g);`,          // interlocking pavers in the colour given: Futala Road
   clad: `c*=tex(2.,1.36,1.2,gU*vec2(1.,1.5454));${wallWear(.8)}`,
+  // worn concrete of a lane in the colour given, dry and wet: the photographed lane in Surendragarh
+  lane: `{float a=dot(tex(4.,1.5,.8,gU),vec3(.30,.59,.11));vec4 m1=mac(vW.xz*.05),m2=mac(vW.xz*.31);c*=(.30+.72*a)*mix(.80,1.12,m1.r)*mix(.90,1.08,m2.g);gR=.95;}`,
+  wet: `{float a=dot(tex(4.,1.5,.4,gU),vec3(.30,.59,.11));vec4 m2=mac(vW.xz*.55);c*=(.45+.5*a)*mix(.8,1.1,m2.g);gR=mix(.2,.5,smoothstep(.42,.62,m2.r));gBump*=.4;}`,
+  oldbrick: `c*=tex(2.,.7,1.2,gU*vec2(1.,1.5454));${wallWear(.8)}`, // bricks at their real size, courses of 8 cm: the same lane
   room: `if(abs(gN.y)<.5){c=room(gU,3.1,3.4,1.);gR=.9;}`, // the inside of an open shop
   bark: `vec3 an=abs(gN);gU=vec2(an.x>an.z?vW.z:vW.x,vW.y);c*=tex(11.,1.1,1.5,gU);c*=mix(.7,1.,smoothstep(0.,.5,vColor.a*12.75));c*=mix(.85,1.15,mac(vW.xz*.05).r);`,
   stone: `c=tex(3.,2.3,1.6,gU)*S(214.,202.,182.);c*=mix(.8,1.1,mac(gU*.06).r);c*=mix(.65,1.,smoothstep(0.,.4,vColor.a*12.75));`,

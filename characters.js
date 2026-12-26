@@ -2,7 +2,7 @@
 // The bones of everybody in the picture lie in one table (a picture for the graphics chip): one line per person, three points per bone. A figure's own frame: right +x, up +y, forward -z, feet at 0.
 import * as THREE from 'three';
 
-export const CAST = ['sweater', 'henley', 'shirt', 'office', 'kurta', 'hoodie', 'dark', 'formal', 'guard', 'jacket', 'scarf', 'tee', 'cardigan', 'saree', 'salwar', 'suit'];
+export const CAST = ['sweater', 'henley', 'shirt', 'office', 'kurta', 'hoodie', 'dark', 'formal', 'guard', 'jacket', 'scarf', 'tee', 'cardigan', 'saree', 'salwar', 'suit', 'maroon'];
 const B = 52, ROW = B * 4 + 4, SIDE = [6, 29], THIGH = 0, CALF = 1, FOOT = 2, TOE = 3, UPPER = 5, FORE = 6, HAND = 7, FINGER = 8, NECK = 4, HEAD = 5; // where the bones lie: six in the middle, then 23 for the left and 23 for the right side
 const IDLES = ['idle1', 'idle2', 'idle3', 'idle4', 'breathe', 'look'], FADE = .55, clamp = (v, a, b) => v < a ? a : v > b ? b : v, wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 

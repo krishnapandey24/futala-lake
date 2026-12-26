@@ -1,6 +1,6 @@
 // From Telankhedi temple to the headquarters of Western Coalfields: what the sections share. tools: frames, walls along points, trees, lamps, stalls; along: kerbs, paving, slabs and painted lines that follow the road.
-import { fillRect, line } from './exact.js?10730b49';
-import { L, beside } from './wcl_road.js?10730b49';
+import { fillRect, line } from './exact.js?007f6083';
+import { L, beside } from './wcl_road.js?007f6083';
 
 const K = '1C1C1E', BAMBOO = ['9A8668', 'A89272', '8A7658'], BARK = '5A4A3E', CREEP = ['5E7A34', '6E8A3A', '4A6428', '86984A'], WEED = ['6E8A3C', '7E9A46', '5A7430', '94A450'];
 const YEL = ['C4982C', 'BA8E2A', 'C89F38', 'B4882A'], BLK = ['2B2B2B', '343332', '262626', '3A3836'], SAND = ['A88C6C', 'B09474', '9E8464'];

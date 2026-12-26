@@ -1,8 +1,8 @@
 // From Telankhedi temple to the headquarters of Western Coalfields: what runs along the whole road. Concrete slabs, median with kerbs, plants and lamps, outer kerbs and red footpaths up to the junction beside Shetkari Bhavan, its grey pavers, and all painted lines, patches, rumble strips and zebra crossings beyond it.
 // Distances from Street View (stops 1300 to 1401), places from the satellite picture. s: metres along BASE (wcl_road.js), o: metres to the right (south) of a line.
-import { fillRect } from './exact.js?10730b49';
-import { NL, SL, MIDDLE, MEDIAN, KN, KS, L, R, BASE, SIDE } from './wcl_road.js?10730b49';
-import { along, tools } from './wcl_tools.js?10730b49';
+import { fillRect } from './exact.js?007f6083';
+import { NL, SL, MIDDLE, MEDIAN, KN, KS, L, R, BASE, SIDE } from './wcl_road.js?007f6083';
+import { along, tools } from './wcl_tools.js?007f6083';
 
 const RED = ['9C5046', '94493F', 'A2584C', '8C463E'], PAVE = ['757065', '7C776B', '6D695F', '827D71'], SLAB = ['ACA799', 'B2AD9F', 'A6A193', 'AFA99B'], DULL = ['86827C', '8C8882', '7F7B76', '898580'], OCHRE = ['B08A3C', 'A88238', 'BC9648', '9E7C3A', 'B4A078'], SOOT = ['3A3834', '44413C', '34322E', '5A564E'];
 const GREEN = ['5E7E34', '6E8E3C', '4E6C2C', '7E9A46', '88A44E'], DRY = ['8A6E4E', '9A7E5A', '7A6246'], PINK = ['C8488A', 'B8347A', 'D86AA0'], GRASS = ['7E8A46', '6E7E3A', '94965A'], BABUL = ['86A444', '96B450', '7A963C', 'A4C05C'];

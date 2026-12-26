@@ -1,7 +1,7 @@
 // Surendragarh main street around 21.17028, 79.04834: the houses at both ends of surendra_a.js and surendra_b.js. See surendra_a.js for how to read it.
-import { line, fillRect } from './exact.js?10730b49';
-import { makeView, span, POLES } from './trace.js?10730b49';
-import { board, patch, dot, figure, pushp, goods } from './surendra_a.js?10730b49';
+import { line, fillRect } from './exact.js?007f6083';
+import { makeView, span, POLES } from './trace.js?007f6083';
+import { board, patch, dot, figure, pushp, goods } from './surendra_a.js?007f6083';
 
 const CAM = { 28: [21.1697371, 79.0485675], 285: [21.1698222, 79.0485516], 29: [21.1699211, 79.0485347], '29b': [21.1699824, 79.0484793], 345: [21.1708002, 79.0480183], 35: [21.1708651, 79.0479555] };
 
@@ -10,14 +10,9 @@ export function surendraC(front, { rnd, between, ground }) {
   const pot = (g, x, y, d, c = '9A5A3E', s = 1) => { const [u, z] = g.P(x, y, d); g.f.rod('plain', c, [[u, z, d], [u, z + .2 * s, d]], [.07 * s, .11 * s], 9); return [u, z, d]; };
 
   // ================================================================= west side
-  { // ---- iron kiosk and the festival board on the rust poles
-    const v = V(285, 256), g = v.line([438, 690], [712, 722]), f = g.f, a = g.U(438), b = g.U(714);
-    g.box('paint', 'B4B2AE', [438, 474, 714, null], -1.5, 0).block(438, 714, -1.5, 0); for (let i = 0; i < 26; i++) { const x = between(445, 690), y = between(500, 690), w = between(14, 60), h = between(6, 26); g.quad('paint', ['7E6A62', '8E8078', 'CDCBC8', '6E8080', '9A8A84'][i % 5], [x, y, Math.min(712, x + w), y + h], .004 + i * .0003); } g.quad('paint', '7A625A', [438, 676, 714, null], .014).quad('paint', '7E8E8C', [440, 600, 712, 632], .013);
-    const note = board('#a8c4d4', ...[.14, .3, .46, .62, .78].map(y => ['रिक्षा वाला चाहिये', .5, y, .13, '#2a4a7a'])); g.sign([448, 494, 484, 542], .02, note).sign([524, 500, 566, 568], .02, note);
-    g.sheet('rib', 'B08A78', 420, 762, [450, -1.7], [470, .25]).rod('plain', '6A5A50', [[588, 460, -.6], [606, 458, -.6]], .12, 7);
-    g.pole('5E4238', 398, 676, 9, .085, { lean: [.55, -.3], arms: [[8.6, 1.5], [8.1, 1.3]] }).pole('5E4238', 492, 640, 8.8, .085, { lean: [-.35, -.2], arms: [[8.4, 1.1]] });
-    { const p = g.P(398, 260, .1), t = f.turned(p[0] - .02, .12, -.55), h = 1.95; t.sign(0, 1.55, p[1] - h / 2, p[1] + h / 2, 0, board('#e0803a', patch('#e8a838', .36, .1, .36, .76), patch('#c2502a', 0, 0, 1, .06), ['दिपावली', .56, .2, .1, '#b5281e', { edge: '#f2d890', w: .5 }], ['एवं', .56, .29, .05, '#7a1a14'], ['छठपुजा', .56, .38, .1, '#b5281e', { edge: '#f2d890', w: .5 }], ['की', .56, .46, .05, '#7a1a14'], ['हार्दिक', .56, .55, .08, '#b5281e', { edge: '#f2d890', w: .46 }], ['शुभकामनाएं', .56, .65, .08, '#b5281e', { edge: '#f2d890', w: .5 }], figure(.16, .08, .24, '#e9e4dc'), figure(.17, .3, .26, '#e9e4dc'), figure(.17, .56, .32, '#23304e'), figure(.85, .5, .42, '#e8dcd0'), patch('#f0d8b0', 0, .88, 1, .12), ['समस्त मित्र परिवार, सुरेन्द्रगढ़', .5, .94, .06, '#a8281e']), { back: '8A8078', deep: .05 }); }
-    f.leaves(LEAF, [a - .25, .35, -.4], [.25, .4, .3], 50, .11); g.things([[738, 706, .25, .12, .2, 'D8D4C8', 'dust'], [740, 690, .18, .1, .15, 'B9A890', 'dust']]).apron('dust', 'CDBFA8', 360, 1100, 1.4);
+  // The iron kiosk and the two rust poles at the mouth of the lane are in surendra_w.js, measured in the photos of 26 December 2026; the festival board of November 2025 is gone.
+  { // ---- two people beside the kiosk
+    const v = V(285, 256);
     const p = v.plane(8.4); p.person(955, 582, 2.9, 'D4D4C8', '2A3050', { h: 1.66, hair: '9A9088' }).person(902, 540, .2, '2A2A2E', 'B08A6A', { h: 1.6 });
   }
   { // ---- yellow house with the red balusters and its yard full of pots

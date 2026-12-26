@@ -1,7 +1,7 @@
 // Friends Colony Square on Katol Road, south side: from the corner building across the side street to Hotel Park Gardenia.
 // Measured in Street View (March 2026) from five camera positions and set on the satellite plan; see docs/how-we-built-it.md.
 // All sizes in metres; u to the right along the front, d towards the road, z up from the road.
-import { line as T, fillRect as R, SERIF } from './exact.js?10730b49';
+import { line as T, fillRect as R, SERIF } from './exact.js?007f6083';
 
 export const AREA = [80, -2985]; // middle, game x and z
 
@@ -271,8 +271,7 @@ export function friendsColony(front, { rnd, between, ground }) {
     const c = front([103.6, 2966.0], [99.3, 2966.6], on(101, 2966.3)); c.cloth('E2E2E0', [[0, .3, 0], [4.2, .5, .3], [4.2, 3.9, 0], [0, 3.6, 0]], 14, 10, .1, .14); for (const u of [0, 2, 4.2]) c.rod('plain', '6A5642', [[u, -.2, -.06], [u, 4.1, -.06]], .035, 5).post(u, -.06); c.rod('plain', '6A5642', [[-.2, 3.4, -.1], [4.3, 3.9, -.1]], .025, 5); c.solid([[0, -.1], [4.2, -.1], [4.2, .1], [0, .1]]);
     const p = front([103.9, 2968.4], [102.9, 2968.9], road); p.rod('plain', '6E6C66', [[0, -.4, 0], [0, 8.6, 0]], [.13, .09], 8).post(0, 0); for (const z of [6.4, 7.4, 8.2]) p.box('plain', '4A4E50', -.9, .9, z, z + .08, -.06, .06); p.rod('plain', '9A9C98', [[-.55, 7.55, .1], [-.55, 8.0, .1]], .13, 8).rod('plain', '9A9C98', [[.6, 7.55, .1], [.6, 8.0, .1]], .13, 8);
     for (const [u, d, z, s] of [[3.2, -1.4, 3.0, '5A3A3A'], [7.6, -1.6, .3, '4A5A6A'], [1.0, -.4, 1.6, 'C8C0AE']]) k.person(u, d, z, s);
-    // the big property board over the trees
-    const h = front([117.0, 2961.6], [112.5, 2956.3], road), LB = Math.hypot(4.5, 5.3); h.sign(0, LB, 6.7, 12.8, 0, (c, w, H) => { R(c, '#e8efe8', 0, 0, w, H); R(c, '#2f7a4a', 0, H * .9, w, H * .1); T(c, 'डेरा', w * .19, H * .37, H * .28, '#2a4a34', { align: 'center' }); T(c, 'Greens', w * .5, H * .43, H * .24, '#3a8a4a', { align: 'center', font: SERIF, w: w * .32 }); T(c, '3', w * .72, H * .5, H * .36, '#2f7a3a', { align: 'center' }); T(c, 'Greens 1 और 2 के बाद', w * .45, H * .1, H * .085, '#c8303a', { align: 'center' }); c.fillStyle = '#4a9a4a'; c.beginPath(); c.moveTo(w * .28, H * .27); c.lineTo(w * .38, H * .14); c.lineTo(w * .48, H * .27); c.fill(); T(c, 'NMRDA', w * .86, H * .16, H * .09, '#c8303a', { align: 'center' }); T(c, 'SANCTIONED', w * .86, H * .24, H * .055, '#c8303a', { align: 'center' }); T(c, 'PLOTS', w * .86, H * .35, H * .12, '#c8303a', { align: 'center', w: w * .2 }); T(c, '00000 00000 | 00000 00000', w * .4, H * .78, H * .1, '#2a4a34', { align: 'center', w: w * .72 }); R(c, '#c8303a', w * .78, H * .74, w * .2, H * .13); T(c, 'BOOK NOW', w * .88, H * .81, H * .07, '#fff', { align: 'center' }); }, { back: '8E9092', deep: .08 }); h.lattice('4A3A32', 0, LB, 4.6, 12.8, -.6, 5, 4, .035); for (const u of [.3, LB / 2, LB - .3]) h.rod('plain', '4A3A32', [[u, -.3, -.6], [u, 12.8, -.6]], .07, 6).rod('plain', '4A3A32', [[u, -.3, -2.2], [u, 10.6, -.65]], .05, 5).post(u, -.6);
+    // the big property board over the trees stands in web/kat_a.js, block a00
   }
 
   // goods carriers: one at the kerb under a yellow sheet, one driving into the side street

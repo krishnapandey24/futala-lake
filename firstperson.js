@@ -1,7 +1,7 @@
 // First person: your own arms, body and legs, hands on the real handlebar or wheel, and a simple cabin for vehicles whose model has none.
 // The body's own frame: right is +x, up is +y, forward is -z, as the figure in game.js. A vehicle's frame: nose +x, up +y, right +z.
 import * as THREE from 'three';
-import { onlyShadow } from './vehicles.js?10730b49';
+import { onlyShadow } from './vehicles.js?007f6083';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
 const SKIN = 0x9a6a4a, SHIRT = 0x2f5d8a, CLOTH = 0x2b3038, SHOE = 0x22201e; // the same as the figure seen in third person (game.js)
@@ -59,6 +59,16 @@ function pieces() {
   return { upper, fore, thigh, shank, foot, trunk, hips, open: hand(false), shut: hand(true) };
 }
 
+/** Clothes of the bodies that differ from the ordinary one: sleeves down to the wrist, trousers, how tall (1: the ordinary one) and how slender the limbs are */
+const DRESS = { maroon: { top: 0x70101a, legs: 0x9ea8b2, hand: 0xae7754, tall: .945, slim: .84 } };
+/** Colours the parts anew; without a dress they get their first colours back */
+function dye(own, d) {
+  const old = { top: new THREE.Color(SHIRT), legs: new THREE.Color(CLOTH), hand: new THREE.Color(SKIN) }, grey = c => c.r * .3 + c.g * .59 + c.b * .11, to = new THREE.Color();
+  const paint = (o, what, where = () => 1) => { const g = o.geometry, c = g.attributes.color, p = g.attributes.position, first = g.userData.first ||= c.array.slice(); c.array.set(first); if (d) { to.set(d[what]); const l0 = grey(old[what === 'sleeve' ? 'top' : what]); for (let i = 0; i < c.count; i++) { if (!where(p.getY(i))) continue; const l = Math.min(1.5, Math.max(.35, (first[i * 3] * .3 + first[i * 3 + 1] * .59 + first[i * 3 + 2] * .11) / l0)); c.setXYZ(i, to.r * l, to.g * l, to.b * l); } } c.needsUpdate = true; };
+  for (const s of [own.L, own.R]) { paint(s.upper, 'top'); paint(s.fore, 'hand'); if (d) { const c = s.fore.geometry.attributes.color, p = s.fore.geometry.attributes.position; to.set(d.top); for (let i = 0; i < c.count; i++) if (p.getY(i) > -.225) { const k = p.getY(i) < -.215 ? .55 : .93 + .1 * Math.sin(Math.atan2(p.getX(i), p.getZ(i)) * 22); c.setXYZ(i, to.r * k, to.g * k, to.b * k); } } paint(s.open, 'hand'); paint(s.shut, 'hand'); paint(s.thigh, 'legs'); paint(s.shank, 'legs'); const w = d ? d.slim : 1; for (const o of [s.upper, s.fore, s.thigh, s.shank]) { o.scale.x = o.scale.z = w; } for (const o of [s.open, s.shut]) o.scale.setScalar(d ? .9 : 1); }
+  paint(own.trunk, 'top'); paint(own.hips, 'legs'); own.trunk.scale.x = own.hips.scale.x = d ? .9 : 1; own.tall = d ? d.tall : 1;
+}
+
 /** The whole body without a head. Its joints are set by place() */
 function makeBody() {
   const G = pieces(), group = new THREE.Group(), mat = r => still(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: r })), skin = mat(.62), cloth = mat(.92), leather = mat(.6), add = (g, m) => { const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; group.add(o); return o; };
@@ -89,6 +99,8 @@ export const FP = {
   shine: { ...BIKE, eye: [-.24, 1.49, 0], grip: [[.241, 1.012, .240], [.55, .13, -.82]] },
   pulsar: { ...BIKE, eye: [-.26, 1.49, 0], grip: [[.160, 1.032, .312], [.56, 0, -.83]] },
   bullet: { ...BIKE, eye: [-.27, 1.50, 0], hip: [-.36, .84], grip: [[.207, 1.111, .320], [.31, .07, -.95]], foot: [-.06, .37, .205] },
+  fz: { ...BIKE, eye: [-.25, 1.49, 0], grip: [[.250, 1.03, .215], [.42, 0, -.91]] },
+  hunter: { ...BIKE, eye: [-.26, 1.49, 0], hip: [-.34, .83], grip: [[.342, 1.01, .270], [.02, 0, -1]] },
   activa: { ...BIKE, eye: [-.20, 1.45, 0], hip: [-.29, .79], foot: [.16, .29, .12], grip: [[.238, .954, .232], [.52, .14, -.84]], toe: 0 },
   jupiter: { ...BIKE, eye: [-.19, 1.48, 0], hip: [-.29, .82], foot: [.16, .29, .12], grip: [[.291, 1.027, .285], [.15, 0, -.99]], toe: 0, cut: { above: .935, at: [.42, 1, 0], axis: [-.36, .93, 0] } },
   auto: { eye: [.10, 1.36, 0], hip: [.14, .69], foot: [.50, .30, .17], grip: [[.505, .985, .225], [.55, .05, -.83]], toe: 0, knee: .5, cut: { whole: [.45, .90, -.45, .70, 1.06, .45], at: [.60, 1, 0], axis: [-.3, .95, 0] } },
@@ -96,6 +108,13 @@ export const FP = {
   dzire: { wheel: [[.378, .967, .329], .166, .55] },
   creta: { wheel: [[.458, .929, .408], .172, .45] },
   ertiga: { wheel: [[.580, 1.012, .331], .172, .58] },
+  wagonr: { wheel: [[.435, .971, .301], .178, .46] },
+  alto: { wheel: [[.367, .901, .287], .169, .46] },
+  punch: { wheel: [[.362, 1.015, .330], .168, .48] },
+  brezza: { wheel: [[.322, 1.045, .339], .174, .46] },
+  innova: { wheel: [[.729, .997, .460], .19, .40] },
+  eeco: { wheel: [[.693, 1.157, .303], .182, .62], low: .12 },
+  citybus: { wheel: [[4.255, 1.55, .68], .222, 1.12], low: .58, reach: .5 },
 };
 
 const around = (geo, pick, tris) => { // takes the picked triangles out of a model: [the rest, the piece]
@@ -112,11 +131,16 @@ function connected(geo, near, inside) {
 
 // ------------------------------------------------------------- a cabin for vehicles whose model is a closed shell
 // ws: windscreen, foot and top [x, y, half width]; roof, floor, belt: heights; wide: half widths at the floor, the belt and the roof; post: x of the pillar behind the driver; back: x of the rear wall; rows: x of the seats behind
+const LONG = .945, LORRY = { ws: [[2.72, 1.98, 1.14], [2.52, 2.72, 1.08]], roof: 2.9, floor: 1.15, belt: [2.0, 2.0], wide: [1.16, 1.18, 1.12], post: 1.75, back: 1.36, eye: [1.92, 2.40, .62], wheel: [[2.34, 1.98, .62], .23, 1.05], dash: 2.50, rows: [], seat: [0x4d2f24, 0x5b382b], trim: [0x3a3a38, 0x6a665c, 0xb3a888], garland: true, side: 1.34, bed: true };
 const CABINS = {
   nexon: { ws: [[1.12, 1.03, .70], [.24, 1.49, .53]], roof: 1.565, floor: .30, belt: [1.045, 1.16], wide: [.70, .74, .60], post: -.36, back: -1.45, eye: [-.13, 1.265, .36], wheel: [[.36, .930, .36], .175, .45], dash: .56, rows: [-1.0], seat: [0x2b2d31, 0x33363b], trim: [0x2a2c30, 0x4b4e53, 0xb4afa4], boot: true, screen: true },
   van: { ws: [[1.68, 1.0, .68], [1.20, 1.66, .60]], roof: 1.72, floor: .42, belt: [1.0, 1.0], wide: [.70, .72, .64], post: .42, back: -1.75, eye: [.66, 1.40, .34], wheel: [[1.10, 1.04, .34], .185, .95], dash: 1.26, rows: [-.35, -1.15], seat: [0x4a3b30, 0x55463a], trim: [0x2a2b2d, 0x55544f, 0xa9a598] },
   pickup: { ws: [[1.80, 1.0, .68], [1.34, 1.64, .60]], roof: 1.70, floor: .42, belt: [1.0, 1.0], wide: [.70, .72, .64], post: .74, back: .66, eye: [.86, 1.38, .34], wheel: [[1.28, 1.02, .34], .185, .95], dash: 1.42, rows: [], seat: [0x3c3a38, 0x474441], trim: [0x2a2b2d, 0x4c4d4e, 0xa9a598] },
   truck: { ws: [[2.50, 1.22, .92], [2.06, 2.0, .84]], roof: 2.07, floor: .62, belt: [1.24, 1.24], wide: [.93, .95, .88], post: 1.18, back: .98, eye: [1.48, 1.74, .45], wheel: [[1.96, 1.33, .45], .225, 1.05], dash: 2.12, rows: [], seat: [0x4d2f24, 0x5b382b], trim: [0x3a3a38, 0x6a665c, 0xb3a888], garland: true },
+  bolero: { ws: [[.86, 1.16, .76], [.63, 1.64, .70]], roof: 1.76, floor: .56, belt: [1.20, 1.20], wide: [.80, .82, .74], post: -.02, back: -.17, eye: [.04, 1.45, .36], wheel: [[.47, 1.12, .36], .19, .7], dash: .60, rows: [], seat: [0x3c3a38, 0x474441], trim: [0x2a2b2d, 0x4c4d4e, 0xa9a598], side: .9, bed: true },
+  ace: { ws: [[1.79, 1.17, .62], [1.50, 1.66, .58]], roof: 1.76, floor: .42, belt: [1.17, 1.17], wide: [.66, .69, .62], post: .82, back: .62, eye: [.98, 1.36, .32], wheel: [[1.40, 1.02, .32], .18, .9], dash: 1.54, rows: [], seat: [0x3c3a38, 0x474441], trim: [0x2a2b2d, 0x4c4d4e, 0xa9a598], side: 1.05, bed: true, any: true },
+  lorry: { ...LORRY },
+  hauler: { ...LORRY, ws: LORRY.ws.map(([x, ...q]) => [x + LONG, ...q]), post: LORRY.post + LONG, back: LORRY.back + LONG, eye: [LORRY.eye[0] + LONG, ...LORRY.eye.slice(1)], wheel: [[LORRY.wheel[0][0] + LONG, ...LORRY.wheel[0].slice(1)], ...LORRY.wheel.slice(1)], dash: LORRY.dash + LONG },
   bus: { ws: [[3.46, 1.22, .98], [3.10, 2.36, .90]], roof: 2.46, floor: .62, belt: [1.26, 1.26], wide: [.99, 1.0, .94], post: 1.95, back: -3.45, eye: [2.36, 1.80, .5], wheel: [[2.86, 1.38, .5], .235, 1.1], dash: 3.04, rows: [1.2, .4, -.4, -1.2, -2.0, -2.8], seat: [0x27406b, 0x2f4c7d], trim: [0x35373a, 0x6b6c6c, 0xb9b4a6], aisle: true },
 };
 const DIAL = (() => { let t; return () => { if (t) return t; const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#0b0c0e'; x.fillRect(0, 0, 512, 256); x.textAlign = 'center'; x.textBaseline = 'middle';
@@ -209,7 +233,7 @@ export function makeView(g) {
     const fw = -w.x * Math.sin(facing) - w.z * Math.cos(facing), sd = w.x * Math.cos(facing) - w.z * Math.sin(facing), back = fw < -.25 * Math.hypot(fw, sd) - .02 ? -1 : 1, twist = moving ? clamp(Math.atan2(sd * back, Math.abs(fw)), -1, 1) : 0; stood += (twist - stood) * Math.min(1, dt * 9);
     let near = 1; for (const t of [.45, .62, .8]) if (g.crossed(me.x, me.z, me.x - Math.sin(yaw) * t, me.z - Math.cos(yaw) * t)) { near = t < .5 ? 0 : t < .7 ? .35 : .7; break; } room += (near - room) * Math.min(1, dt * 9); // arms stay down at a wall
     const amp = k * (.016 + run * .026), bob = amp * Math.cos(phase * 2), sway = k * (.011 + run * .006) * Math.sin(phase), breath = .0025 * Math.sin(w.time * 1.5) * (1 - k);
-    group.position.copy(me); group.rotation.set(0, facing, 0, 'YXZ');
+    const T = own.tall || 1; group.position.copy(me); group.rotation.set(0, facing, 0, 'YXZ'); group.scale.setScalar(T);
     // legs: as the figure's, and the lower foot always stands on the ground
     const sw = Math.sin(phase) * back, A = k * (.46 + run * .42), D = c.set(Math.sin(stood), 0, -Math.cos(stood)).clone(), P = []; let low = 9;
     for (const [o, s] of [[own.L, 1], [own.R, -1]]) { const h = V(o.s * HIP * Math.cos(stood), 0, o.s * HIP * Math.sin(stood) * .6), shuffle = moving || !turning ? 0 : Math.max(0, Math.sin(step) * s) * .28, a1 = s * sw * A + shuffle, a2 = a1 - k * (.12 + (.55 + run * .75) * Math.max(0, Math.cos(phase) * s * back)) - shuffle * 1.7, kn = h.clone().addScaledVector(Y, -LEG[0] * Math.cos(a1)).addScaledVector(D, LEG[0] * Math.sin(a1)), an = kn.clone().addScaledVector(Y, -LEG[1] * Math.cos(a2)).addScaledVector(D, LEG[1] * Math.sin(a2)); P.push([o, h, kn, an, a2]); low = Math.min(low, an.y + Math.min(0, a2) * .06); }
@@ -218,7 +242,7 @@ export function makeView(g) {
     S.set(sway * .6, 1.62 - UP + bob, .012 - run * k * .05); H.y = up + .0; own.core(S, H, RIGHT); const on = k * (.35 + .65 * room) * (1 - .62 * clamp((-pitch - .2) / .5, 0, 1)), sh = .02 * sw * A;
     for (const o of [own.L, own.R]) { const s = o === own.L ? -1 : 1, p = V(o.s * SHOULDER, S.y - .012 + on * (.17 - run * .03), S.z + s * sh - on * (.05 + run * .03)), a1 = (s * sw * A * (.8 - run * .12) * mix(.7, 1, on) + on * (.20 + run * .16)) * mix(.25, 1, room) - .02, a2 = a1 + .20 + on * (.98 + run * .54), out = .10 - on * .03, inn = on * .22;
       const el = V(p.x + o.s * ARM[0] * Math.sin(out), p.y - ARM[0] * Math.cos(a1), p.z - ARM[0] * Math.sin(a1)), wr = V(el.x + o.s * ARM[1] * (.04 - inn), el.y - ARM[1] * Math.cos(a2), el.z - ARM[1] * Math.sin(a2)); own.arm(o, p, el, wr); f.subVectors(wr, el).normalize(); f.y -= .10 * (1 - on); th.set(-o.s * (.25 + .15 * on), .35 * on + .15, -1); own.palm(o, wr, f, th, run * k > .55); }
-    const y = me.y + 1.49 + bob + breath; b.set(me.x + Math.cos(yaw) * sway, y, me.z - Math.sin(yaw) * sway); head(b, yaw, pitch, mix(.55, 1, Math.min(1, room * 2)), eye); l.set(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
+    const y = me.y + 1.49 * T + bob + breath; b.set(me.x + Math.cos(yaw) * sway, y, me.z - Math.sin(yaw) * sway); head(b, yaw, pitch, mix(.55, 1, Math.min(1, room * 2)), eye); l.set(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
     camera.up.set(Math.cos(yaw) * sway * -.22, 1, -Math.sin(yaw) * sway * -.22).normalize();
   }
 
@@ -226,13 +250,14 @@ export function makeView(g) {
   const info = o => o.real ? FP[o.real.m.file] : FP[o.kind.replace(/[A-Z]$/, '')], body0 = o => o.mesh.children.find(m => m.isInstancedMesh);
   /** Shows what only the driver sees; undone by leave() */
   function enter(o) {
-    const file = o.real ? o.real.m.file : o.kind.replace(/[A-Z]$/, ''), F = FP[file] || {}, C = CABINS[file], undo = []; cab = { o, F, undo, eye: F.eye || o.k.eye, wheel: F.wheel, bar: o.mesh.bar, drop: drive.current };
-    const piece = (geo, make, at) => { const m = o.real.m, main = body0(o); m.fp ||= make(m.geo.body); const old = main.geometry; main.geometry = m.fp[0]; undo.push(() => { main.geometry = old; }); if (!m.fp[1].index.count) return null; const pivot = new THREE.Group(), i = new THREE.InstancedMesh(m.fp[1], Array.isArray(main.material) ? main.material[0] : main.material, 1); i.setMatrixAt(0, new THREE.Matrix4()); i.instanceColor = main.instanceColor; i.castShadow = i.receiveShadow = true; i.frustumCulled = false; pivot.position.set(...at); i.position.set(-at[0], -at[1], -at[2]); pivot.add(i); o.mesh.add(pivot); undo.push(() => { o.mesh.remove(pivot); }); return pivot; };
+    const file = o.real ? o.real.m.file : o.kind.replace(/[A-Z]$/, ''), F = FP[file] || {}, C = CABINS[file], undo = [], mesh = o.mesh; /* kept: the vehicle may be put away first */ cab = { o, F, undo, eye: F.eye || o.k.eye, wheel: F.wheel, bar: mesh.bar, drop: drive.current };
+    const piece = (geo, make, at) => { const m = o.real.m, main = body0(o); if (!m.ready) return null; m.fp ||= make(m.geo.body); const old = main.geometry; main.geometry = m.fp[0]; undo.push(() => { main.geometry = old; }); if (!m.fp[1].index.count) return null; const pivot = new THREE.Group(), i = new THREE.InstancedMesh(m.fp[1], Array.isArray(main.material) ? main.material[0] : main.material, 1); i.setMatrixAt(0, new THREE.Matrix4()); i.instanceColor = main.instanceColor; i.castShadow = i.receiveShadow = true; i.frustumCulled = false; pivot.position.set(...at); i.position.set(-at[0], -at[1], -at[2]); pivot.add(i); mesh.add(pivot); undo.push(() => { mesh.remove(pivot); }); return pivot; };
     if (F.wheel) { const [p, R, lean] = F.wheel, n = V(-Math.cos(lean), Math.sin(lean), 0); cab.pivot = piece(0, geo => { const [, ,] = p, inside = (x, y, z) => { const dx = x - p[0], dy = y - p[1], dz = z - p[2], u = dx * n.x + dy * n.y; return u > -.085 && u < .09 && Math.hypot(dx - n.x * u, dy - n.y * u, dz) < R + .035; }; return around(geo, connected(geo, (x, y, z) => Math.hypot(x - p[0], y - p[1], z - p[2]) < R + .1, inside)); }, p); cab.n = n; }
     if (F.cut) { const { above, whole, at, axis } = F.cut; cab.pivot = piece(0, geo => { const P = geo.attributes.position.array; return above ? around(geo, (i, j, k) => P[i * 3 + 1] + P[j * 3 + 1] + P[k * 3 + 1] > above * 3 && P[i * 3] > .1, true) : around(geo, connected(geo, (x, y, z) => x > whole[0] && y > whole[1] && Math.abs(z) < whole[5] && x < whole[3] && y < whole[4], (x, y, z) => x > whole[0] && y > whole[1] && z > whole[2] && x < whole[3] && y < whole[4] && z < whole[5])); }, at); cab.axis = V(...axis).normalize(); }
-    if (C) { const k = C.built ||= makeCabin(C); cab.eye = C.eye; cab.wheel = C.wheel; cab.built = k; o.mesh.add(k.group); undo.push(() => o.mesh.remove(k.group));
-      if (o.real) { const m = o.real.m, main = body0(o), old = main.geometry, P = old.attributes.position.array, [[fx, fy]] = C.ws, gone = i => P[i * 3 + 1] > C.belt[0] - .02 && P[i * 3] < fx + .22 && Math.abs(P[i * 3 + 2]) < .80 && !(P[i * 3] > fx - .12 && P[i * 3 + 1] < fy + .10 && Math.abs(P[i * 3 + 2]) > .6); m.fp ||= around(old, (i, j, k) => gone(i) && gone(j) && gone(k), true); main.geometry = m.fp[0]; undo.push(() => { main.geometry = old; }); }
-      else { const old = o.mesh.material; o.mesh.material = onlyShadow; undo.push(() => { o.mesh.material = old; }); } }
+    if (C) { const k = C.built ||= makeCabin(C); cab.eye = C.eye; cab.wheel = C.wheel; cab.built = k; mesh.add(k.group); undo.push(() => mesh.remove(k.group));
+      if (o.real) { const m = o.real.m, main = body0(o), old = main.geometry, P = old.attributes.position.array, [[fx, fy]] = C.ws, out = (x, y, z) => y > C.belt[0] - .02 && x < fx + .22 && !(C.bed && x < C.back - .12) && Math.abs(z) < (C.side || .80) && !(x > fx - .12 && y < fy + .10 && Math.abs(z) > .6) || C.bed && x > C.back && x < fx - (C.any ? 0 : .12) && y > C.floor && Math.abs(z) < (C.any ? C.side : C.wide[1] + .005), gone = i => out(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]),
+        off = (i, j, k) => gone(i) && gone(j) && gone(k) || C.any && (gone(i) || gone(j) || gone(k)) || C.bed && (gone(i) || gone(j) || gone(k)) && out(...[0, 1, 2].map(a => (P[i * 3 + a] + P[j * 3 + a] + P[k * 3 + a]) / 3)) /* large panes of glass reach beyond the frame */; const fp = m.ready && m.fp || around(old, off, true); if (m.ready) m.fp = fp; main.geometry = fp[0]; undo.push(() => { main.geometry = old; }); }
+      else { const old = mesh.material; mesh.material = onlyShadow; undo.push(() => { mesh.material = old; }); } }
   }
   function leave() { if (!cab) return; for (const f of cab.undo) f(); cab = null; }
 
@@ -244,7 +269,7 @@ export function makeView(g) {
   }
   function seat(dt, o) {
     const s = drive.state, k = o.k, { F, eye: E, wheel } = cab, yaw = g.yaw(), pitch = g.pitch(), rel = wrap(yaw - (o.h - Math.PI / 2)), sp = Math.abs(s.f), acc = clamp((s.f - lastF) / Math.max(dt, .004), -12, 12); lastF = s.f; lag += (acc - lag) * Math.min(1, dt * 4);
-    group.position.copy(o.mesh.position); group.quaternion.copy(o.mesh.quaternion).multiply(turn);
+    group.scale.setScalar(1); group.position.copy(o.mesh.position); group.quaternion.copy(o.mesh.quaternion).multiply(turn);
     // the head, in the frame of the body
     const shake = Math.min(1, sp / 12) * (k.bike ? .0016 : .0009), t = performance.now() / 1000, sway = clamp(-lag * .0035, -.03, .03); toBody(E[0] - NECK + sway, E[1] - .13 + shake * Math.sin(t * 31) * Math.sin(t * 7.3), E[2], c); if (s.hit > 1) c.y += Math.sin(t * 90) * .004 * Math.min(5, s.hit); if (!k.open || !k.bike && wheel) { const t = ease(clamp((Math.abs(rel) - 1.5) / .9, 0, 1)); c.x -= Math.min(.30, E[2]) * t; c.z -= .10 * t; } const neck = c.clone(); head(neck, rel, pitch, k.bike ? 1 : .75, eye);
     S.set(E[2], E[1] - UP, NECK - E[0] - sway); const hip = F.hip || [E[0] - .22, E[1] - .53]; toBody(hip[0], hip[1], E[2], H); H.x = S.x;
@@ -270,6 +295,8 @@ export function makeView(g) {
 
   return {
     own, seated: () => cab,
+    /** The same clothes as the body others see (LOOKS in protocol.js) */
+    dress: look => dye(own, DRESS[look]),
     /** After every step of the game. w: how the walk goes; null while flying */
     step(dt, w) {
       const third = g.third(), o = drive.current(); if (!w) { leave(); group.visible = false; blend = 0; ride = null; first = !third; was.copy(camera.position); lastYaw = g.yaw(); return; }

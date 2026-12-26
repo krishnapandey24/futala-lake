@@ -1,6 +1,6 @@
 // Everything you hear. The recordings are cut by scripts/sounds.py (sources in docs/sounds.md) and load after the game has started, so they never delay it.
 // If sound is not possible (old browser, missing files) the game simply stays silent.
-import { engineOf, revs } from './engines.js?10730b49';
+import { ENGINES, engineOf, revs } from './engines.js?007f6083';
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), pick = l => l[Math.floor(Math.random() * l.length)], between = (a, b) => a + Math.random() * (b - a);
 const VOLUME = { all: .9, engine: .85, street: .6, horns: .5, birds: .5, night: .55, water: .5, wind: .3, roll: .24, steps: .3, horn: 1, skid: .6, bump: .9, rotor: .8 };
 
@@ -88,7 +88,7 @@ export function makeSound(g) {
   /** The vehicles others drive, as far as one hears them */
   function traffic(dt) {
     const L = g.camera.position, seen = new Set(), l = g.traffic().map(o => [Math.hypot(o.x - L.x, o.z - L.z), o]).filter(([d]) => d < 160).sort((a, b) => a[0] - b[0]).slice(0, 5);
-    for (const [, o] of l) { if (!clips.bike0) break; seen.add(o); let r = passing.get(o); if (!r) passing.set(o, r = hook(o)); turnOver(r, o.f || 0, !!o.pull, false, o.mesh.position.y + .6, dt); if (o.horn && !r.honk) r.honk = blow(r); else if (!o.horn && r.honk) { hush(r.honk); r.honk = null; } }
+    for (const [, o] of l) { if (!clips.bike0) break; seen.add(o); let r = passing.get(o); if (!r) passing.set(o, r = hook(o)); turnOver(r, o.f || 0, !!o.pull, false, (o.mesh ? o.mesh.position.y : o.y) + .6, dt); if (o.horn && !r.honk) r.honk = blow(r); else if (!o.horn && r.honk) { hush(r.honk); r.honk = null; } }
     for (const [o, r] of passing) if (!seen.has(o)) { if (r.honk) hush(r.honk); unhook(r); passing.delete(o); }
   }
   function engine(dt) {
@@ -130,6 +130,8 @@ export function makeSound(g) {
       const c = g.camera, L = ctx.listener, m = c.matrixWorld.elements; if (L.positionX) { to(L.positionX, c.position.x, .02); to(L.positionY, c.position.y, .02); to(L.positionZ, c.position.z, .02); to(L.forwardX, -m[8], .02); to(L.forwardY, -m[9], .02); to(L.forwardZ, -m[10], .02); to(L.upX, m[4], .02); to(L.upY, m[5], .02); to(L.upZ, m[6], .02); } else { L.setPosition(c.position.x, c.position.y, c.position.z); L.setOrientation(-m[8], -m[9], -m[10], m[4], m[5], m[6]); } // Firefox knows only the old way
       engine(dt); traffic(dt); rotor(); places(dt); air(); if (!ride && !g.flying()) feet(); else stride = Math.floor(g.phase() / Math.PI);
     },
+    /** The countdown of a race */
+    beep(f, s) { if (!awake) return; const v = gain(0), o = ctx.createOscillator(), n = ctx.currentTime; o.type = 'triangle'; o.frequency.value = f; o.connect(v); v.gain.setTargetAtTime(.3, n, .005); v.gain.setTargetAtTime(0, n + s * .6, s * .12); o.start(); o.stop(n + s * 1.6); o.onended = () => v.disconnect(); },
     toggle() { on = !on; try { localStorage.setItem('sound', on ? 'on' : 'off'); } catch { } return on; },
     get: () => ({ heli, on, awake, ctx, out, near, clips, loops, ride, honk, next, skid, wind, roll }), // for tests
   };

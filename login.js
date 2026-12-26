@@ -1,6 +1,6 @@
 // The login on the start screen. The town loads behind it meanwhile. Nobody gets past it without a right name and password; only when the server cannot be reached there is a way to play alone.
-import { SERVER } from './config.js?10730b49';
-import { everything, grant, recall } from './rights.js?10730b49';
+import { SERVER } from './config.js?007f6083';
+import { everything, grant, recall } from './rights.js?007f6083';
 const $ = id => document.getElementById(id), box = $('start'), form = $('login'), said = $('loginsay'), go = $('enter'), alone = $('alone');
 export const player = { name: null, token: null, open: !SERVER }; // open: the game may start
 let tell = () => { }; export const entered = new Promise(r => { tell = r; });

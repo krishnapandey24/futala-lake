@@ -1,7 +1,7 @@
 // Surendragarh main street around 21.17028, 79.04834, house by house. Traced from Street View (November 2025) with trace.js:
 // every [left, top, right, bottom] is a place in the 1280 x 800 picture taken from the camera named in CAM, looking along the heading given.
-import { line, fillRect } from './exact.js?10730b49';
-import { makeView } from './trace.js?10730b49';
+import { line, fillRect } from './exact.js?007f6083';
+import { makeView } from './trace.js?007f6083';
 
 const CAM = { 28: [21.1697371, 79.0485675], 29: [21.1699211, 79.0485347], 30: [21.170066, 79.0484387], '30b': [21.1702341, 79.0483652], 31: [21.1703192, 79.0483299], '31c': [21.1704052, 79.048292], 32: [21.1704959, 79.0482518], 33: [21.1705705, 79.0482062], '33b': [21.1706617, 79.0481435], 34: [21.1707323, 79.0480828], 35: [21.1708651, 79.0479555] };
 /** board: background, then rows [text, x, y, size, colour, options] in parts of its width and height, or functions that paint */
@@ -21,43 +21,44 @@ export function surendraA(front, { rnd, between, ground }) {
   // ================================================================= west side (left going north)
   { // ---- yellow house with the green sheet
     const v = V(28, 261), g = v.through([363.02, 2024.08], [361.7, 2034.26], 600), w = v.through([363.26, 2022.02], [363.4, 2026.4], 300), f = g.f, Y = 'EFE6B4', P = 'C08AA0', CR = 'EDE6D0';
-    w.wall('paint', Y, [148, 396, 505, null], 0, [[312, 435, 392, 570, 'door', { colour: '7A5444', n: 2 }]]).box('paint', Y, [495, 396, 505, null], -2, 0).block(148, 505, -1, .05); g.wall('paint', Y, [440, 396, 1040, null], -.3, [[505, 425, 1030, 640, 'none', { deep: 2.2 }]]).body('paint', Y, 145, 1100, 372, 9, { d: -2.6 });
-    g.box('paint', Y, [1045, 400, 1118, null], 1.25, 1.95).block(1045, 1118, 1.2, 1.95).block(505, 1040, -2.4, -.3);
-    f.quad('room', '1B1A18', g.U(500, -2.4), g.U(1040, -2.4), -.3, 2.9, -2.45);
-    g.sheet('rib', '8E8A80', 100, 640, [366, 0], [412, 1.15], .06).sheet('rib', '96918A', 560, 1180, [372, 0], [406, 2.15], .06); f.rod('paint', 'B5B0A4', [g.P(495, 392, .5), g.P(556, 366, .05)], .09, 6);
+    w.wall('paint', Y, [148, 396, 505, null], 0, [[312, 435, 392, 570, 'door', { colour: '7A5444', n: 2 }]]).box('paint', Y, [495, 396, 505, null], -2, 0).block(148, 505, -1, .05); g.wall('paint', Y, [440, 396, 985, null], -.3, [[505, 425, 968, 640, 'none', { deep: 2.2 }]]).body('paint', Y, 145, 888, 372, 9, { d: -2.6 }); // the right end stops at the lane, measured in the photos of 26 December 2026
+    g.block(505, 880, -2.4, -.3);
+    f.quad('room', '1B1A18', g.U(500, -2.4), g.U(888, -2.4), -.3, 2.9, -2.45);
+    g.sheet('rib', '8E8A80', 100, 640, [366, 0], [412, 1.15], .06).sheet('rib', '96918A', 560, 1035, [372, 0], [406, 2.15], .06); f.rod('paint', 'B5B0A4', [g.P(495, 392, .5), g.P(556, 366, .05)], .09, 6);
     // terrace front: cream and pink balustrade, the right end turns nearer
     g.box('paint', CR, [288, 356, 988, 372], -.25, .02); g.balusters(P, [300, 318, 985, 360], 0, 26, { rail: 'C795AA', r: .075, deep: .2 }); g.quad('plain', CR, [300, 324, 985, 358], -.12);
     for (const [a, b, t] of [[290, 312, 282], [432, 446, 272], [593, 608, 258], [957, 989, 230]]) { g.box('paint', CR, [a, t, b, 366], -.28, .04); for (let i = 0; i < 4; i++) { const y = t + 8 + i * (358 - t) / 4; g.box('plain', P, [a, y, b, y + 9], .02, .05); } }
     { const a = g.P(746, 308, .03), b = g.P(828, 304, .03), c = g.P(787, 260, .03); f.prism('plain', P, [[a[0], a[1]], [b[0], b[1]], [c[0], c[1]]], -.14, .03).prism('plain', CR, [[a[0] + .16, a[1] + .05], [b[0] - .16, b[1] + .05], [c[0], c[1] - .13]], .03, .045); }
     g.cloth('E9E6DE', [[313, 290, .06], [432, 294, .06], [432, 326, .06], [313, 324, .06]], 6, 3, .05, .03).cloth('C9909A', [[850, 296, .1], [868, 296, .1], [868, 360, .1], [852, 360, .1]], 3, 4, .02, .02);
     // rooms upstairs: white wall set back, slab roof on the left, dark tin roof on the right
-    g.wall('paint', 'EAE8E0', [300, 214, 640, 372], -2.6, [[453, 282, 492, 330, 'win', { n: 2, bars: 6 }], [560, 236, 600, 360, 'door', { colour: '6A5A4A' }]]); g.box('paint', 'D9D6CC', [288, 204, 662, 216], -4.5, -.4); g.quad('paint', '6E675E', [640, 210, 980, 372], -3.4);
-    g.sheet('rib', '5E564C', 610, 985, [196, -4], [178, .1], .05); for (const x of [612, 800, 962]) g.rod('plain', '6A6660', [[x, 186, -.05], [x, 322, -.05]], .03); for (let i = 0; i < 4; i++) g.rod('plain', '4A443E', [[660 + i * 95, 200, -4], [690 + i * 95, 186, 0]], .03, 4);
+    g.wall('paint', 'EAE8E0', [300, 214, 640, 372], -2.6, [[453, 282, 492, 330, 'win', { n: 2, bars: 6 }], [560, 236, 600, 360, 'door', { colour: '6A5A4A' }]]); g.box('paint', 'D9D6CC', [288, 204, 662, 216], -4.5, -.4); g.quad('paint', '6E675E', [640, 210, 862, 372], -3.4);
+    g.sheet('rib', '5E564C', 610, 900, [196, -4], [178, .1], .05); for (const x of [612, 760, 895]) g.rod('plain', '6A6660', [[x, 186, -.05], [x, 322, -.05]], .03); for (let i = 0; i < 4; i++) g.rod('plain', '4A443E', [[640 + i * 62, 200, -4], [670 + i * 74, 186, 0]], .03, 4);
     for (let i = 0; i < 30; i++) { const x = 312 + i * 21; g.rod('plain', 'D9D6C8', [[x, 206 - i * .8, .12], [x + between(-2, 2), 300 + between(-14, 18), .1]], .004, 3); }
     g.rod('plain', 'B9BCBE', [[602, 330, .08], [604, 176, .08]], .04).leaves(LEAF, [380, 278, -.2], [.7, .35, .3], 70, .1).leaves(LEAF, [476, 292, -.2], [.45, .3, .25], 50, .1).leaves(LEAF, [580, 280, -.2], [.3, .5, .25], 60, .1);
     // the sheet and what stands in front of it
-    g.cloth('5E9C86', [[500, 416, 1.62], [888, 436, 1.62], [932, 664, 1.95], [462, 640, 1.95]], 26, 12, .06, .09).cloth('4F8C78', [[480, 420, 1.4], [520, 420, 1.6], [530, 640, 2.05], [455, 640, 1.9]], 6, 10, .03, .06); g.rod('plain', '8A7A5A', [[490, 416, 1.6], [1040, 430, 1.6]], .015);
+    g.cloth('17907A', [[500, 416, 1.62], [1072, 440, 1.62], [1086, 664, 1.95], [462, 640, 1.95]], 34, 12, .06, .09).cloth('127A68', [[480, 420, 1.4], [520, 420, 1.6], [530, 640, 2.05], [455, 640, 1.9]], 6, 10, .03, .06); g.rod('plain', '8A7A5A', [[490, 416, 1.6], [1040, 430, 1.6]], .015);
     w.cloth('D6D6D6', [[212, 418, .06], [291, 418, .06], [282, 524, .06], [207, 520, .06]], 5, 6, .02, .02);
     for (const [x, c] of [[347, K], [408, K], [470, K]]) w.rod('plain', c, [[x, 488, .5], [x, 598, .5]], .015); w.box('plain', '8A8478', [345, 484, 480, 490], -.1, .5).cloth('E6CF6A', [[349, 486, .55], [414, 486, .55], [380, 596, .7], [345, 590, .62]], 5, 8, .02, .04).cloth('DCDAD4', [[414, 487, .55], [462, 487, .55], [458, 596, .6], [410, 592, .6]], 4, 8, .02, .03).leaves(['B9A98A', '8A8478', 'A89070'], [430, 470, .2], [.7, .14, .3], 40, .12);
     ['B5424A', 'D8A860', 'C23A3A', '6A2A3A'].forEach((c, i) => g.leaves([c, c, 'E9DCC8'], [901 + i * 25 + (i > 2 ? 18 : 0), 460, 1.1], [.12, .17, .08], 26, .09)); g.rod('plain', '4A4A4C', [[885, 431, 1.2], [1040, 431, 1.2]], .014);
     [['B0403E', 975], ['E9E4DA', 985], ['2C3558', 994], ['5A78A8', 1008]].forEach(([c, x]) => g.cloth(c, [[x - 6, 500, .9], [x + 6, 500, .9], [x + 10, 606, .95], [x - 9, 602, .95]], 3, 6, .01, .04)); g.drum('2F4C86', 958, 596, .24, .85);
-    g.drum('D9D8D0', 1091, 706, .19, .42).things([[1190, 690, .9, .3, .5, 'B9B2A2', 'concrete'], [180, 570, .6, .12, .3, 'A8A294', 'concrete'], [68, 602, .5, .16, .3, 'A8A294', 'concrete']]);
-    { const [u, d] = f.loc([364.2, 2033.6]); f.rod('plain', '8E9A9C', [[u, .1, d], [u, 1.3, d]], .34, 18).rod('plain', '7F8C8E', [[u, 1.3, d], [u, 1.34, d]], .37, 18).block(u - .3, u + .3, d - .3, d + .3); }
+    g.things([[180, 570, .6, .12, .3, 'A8A294', 'concrete'], [68, 602, .5, .16, .3, 'A8A294', 'concrete']]);
     g.apron('dust', 'C9BFAE', 60, 1120, 2.6);
   }
   { // ---- clinic row: Radhadevi clinic, medical shop, dentist
-    const v = V(29, 252), g = v.line([280, 512], [885, 545]), f = g.f, W = 'DCE0E4';
-    g.wall('paint', W, [112, 385, 897, null], 0, [[280, 426, 357, 508, 'room', { deep: 1.6 }], [390, 430, 467, 512, 'room', { deep: 1.2 }], [522, 427, 558, 516, 'door', { colour: '46524E', n: 1 }], [575, 410, 678, 527, 'shutter', { colour: '7E6054', deep: .12 }], [719, 430, 830, 525, 'room', { deep: 1.8 }], [320, 400, 350, 408, 'open'], [524, 396, 552, 406, 'open']]).body('paint', W, 112, 897, 385, 6.2, { d: -1.95 }).box('paint', W, [112, 385, 120, null], -2, -.1).box('paint', W, [889, 385, 897, null], -2, -.1).box('paint', W, [357, 385, 390, null], -2, -.1).box('paint', W, [830, 385, 836, null], -2, -.1).box('paint', W, [712, 385, 719, null], -2, -.1).box('paint', W, [274, 385, 280, null], -2, -.1);
-    f.box('paint', '9A968A', g.U(150), g.U(910), g.Z(388, 1.2), g.Z(366, 1.2), -8.4, 1.25).box('paint', '8A867C', g.U(150), g.U(910), g.Z(372, 1.2), g.Z(364, 1.2), 1.1, 1.3);
+    const v = V(29, 252), q = v.line([280, 512], [885, 545]), g = v.through(q.f.xy(0, 2), q.f.xy(5, 2)), f = g.f, W = 'DCE0E4'; // 2 m nearer the road than first taken from Street View: measured at the lane's mouth in the photos of 26 December 2026
+    let side = 218; while (g.U(side, -1.95) < f.loc([357.5, 2037.4])[0]) side += 2; // its south wall is in surendra_w.js
+    g.wall('paint', W, [218, 385, 897, null], 0, [[280, 426, 357, 508, 'room', { deep: 1.6 }], [390, 430, 467, 512, 'room', { deep: 1.2 }], [522, 427, 558, 516, 'door', { colour: '46524E', n: 1 }], [575, 410, 678, 527, 'shutter', { colour: '7E6054', deep: .12 }], [719, 430, 830, 525, 'room', { deep: 1.8 }], [320, 400, 350, 408, 'open'], [524, 396, 552, 406, 'open']])
+      .body('paint', W, side, 897, 385, 6.2, { d: -1.95 }).box('paint', W, [112, 385, 120, null], -2, -.1).box('paint', W, [889, 385, 897, null], -2, -.1).box('paint', W, [357, 385, 390, null], -2, -.1).box('paint', W, [830, 385, 836, null], -2, -.1).box('paint', W, [712, 385, 719, null], -2, -.1).box('paint', W, [274, 385, 280, null], -2, -.1);
+    f.box('paint', '9A968A', f.loc([359.45, 2037.42])[0], g.U(910), g.Z(388, 1.2), g.Z(366, 1.2), -8.4, 1.25).box('paint', '8A867C', f.loc([359.45, 2037.42])[0], g.U(910), g.Z(372, 1.2), g.Z(364, 1.2), 1.1, 1.3);
     const cross = (x, y) => (c, w, h) => { fillRect(c, '#d8352c', w * x - h * .22, h * y - h * .07, h * .44, h * .14); fillRect(c, '#d8352c', w * x - h * .07, h * y - h * .22, h * .14, h * .44); };
     const med = t => board('#33211c', [t, .5, .5, .55, '#fff', { w: .66 }], dot('#fff', .07, .5, .33), dot('#fff', .93, .5, .33), cross(.07, .5), cross(.93, .5));
     g.sign([265, 413, 361, 431], .12, med('राधादेवी क्लिनिक')).sign([376, 412, 477, 431], .12, med('राधादेवी मेडिकल')).sign([714, 408, 841, 428], .12, med('दांत का दवाखाना')).sign([448, 400, 478, 411], .1, board('#cfc7b8', ['MEDICAL', .5, .5, .5, '#7a2a24']));
     g.sign([400, 446, 466, 482], -.9, goods).box('plain', 'E9E9E6', [394, 484, 465, 511], -.8, -.3).sign([396, 486, 463, 509], -.28, board('#f2f4f4', patch('#1f5fa8', 0, 0, 1, .22), ['MEDICINES', .55, .11, .16, '#fff'], figure(.18, .3, .7, '#d86a8a'), ['Health care', .62, .6, .2, '#1f5fa8']));
     g.quad('glass', '9FB0B4', [722, 454, 828, 520], -1.2).box('plain', 'E8E8E6', [774, 440, 778, 522], -1.2, -1.14).box('plain', 'F0EFEA', [716, 429, 722, 526], -.02, .05).box('plain', '9AA0A2', [827, 429, 833, 526], -.02, .05); g.box('plain', 'E2DCC4', [284, 430, 298, 506], -1.4, -1.3);
     g.rod('plain', '7A6A5A', [[312, 491, .5], [357, 489, .5]], .03, 4).box('plain', 'A89880', [311, 488, 357, 491], .35, .65); for (const x of [314, 354]) g.rod('plain', '6A6A6A', [[x, 491, .5], [x, 516, .5]], .015);
-    { const [u, d] = g.on(955, 600), a = g.on(893, 548); f.prism('paint', 'DDE0E0', [[a[0], -.6], [a[0] + .16, -.6], [a[0] + .16, 1], [a[0], 1]], 0, d).box('paint', 'EDEDE8', a[0] - .03, a[0] + .19, .98, 1.05, 0, d + .03).block(a[0], a[0] + .16, 0, d); g.things([[430, 676, .75, .42, .5, '9A7A5C', 'dust'], [192, 692, .35, .15, .25, 'C9BCA4', 'dust']]); }
+    { const [u, d] = g.on(955, 600), a = g.on(893, 548); f.prism('paint', 'DDE0E0', [[a[0], -.6], [a[0] + .16, -.6], [a[0] + .16, 1], [a[0], 1]], 0, d).box('paint', 'EDEDE8', a[0] - .03, a[0] + .19, .98, 1.05, 0, d + .03).block(a[0], a[0] + .16, 0, d); g.things([[430, 676, .75, .42, .5, '9A7A5C', 'dust']]); }
     ['4A4E66', '39405A', 'B9C4D4', 'E4DED6', '6A8E80', 'D88A7A', 'E9E6E0', '3A3A3E', 'C95A4A'].forEach((c, i) => { const x = 545 + i * 25; g.cloth(c, [[x, 347, -.6], [x + 21, 348, -.6], [x + 20, 366, -.6], [x + 1, 367, -.6]], 3, 3, .02, .03); }); g.rod('plain', K, [[535, 345, -.6], [780, 348, -.6]], .008, 3).flag('E8892E', 520, 366, -1, 1.7, .5, -.35);
-    g.apron('dust', 'D2C6B0', 60, 940, 6.5); tops.push(['w', g.P(30, 60, 5.4)]);
+    g.apron('dust', 'D2C6B0', 225, 940, 6.5); tops.push(['w', g.P(30, 60, 5.4)]);
     g.pole('5E4238', 22, 640, 8.6, .085, { lean: [.35, 0], arms: [[8.3, 1.3], [7.7, 1.1]] }).pole('5E4238', 1071, 606, 7.6, .085, { lean: [-.45, 0], arms: [[7.3, 1.2]], base: true });
   }
   { // ---- grey house, blue shutters: Om Kirana on its left, bangle shop on its right

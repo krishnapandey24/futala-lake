@@ -1,9 +1,9 @@
 // From Telankhedi temple to the headquarters of Western Coalfields, section c (stops 1372 to 1401, March 2026): from the gate of Mother Dairy (s 895) to the junction behind the headquarters (s 1264), both sides.
 // Places come from the pictures: V(stop) is the camera of a stop, F(stop, x, y) the point of the map at a picture point of the ground, X(stop, x, stop, x) the crossing of two sight lines, Z the height of a picture point over a place. Metres of the map (east, north); walls run left to right as seen from the road.
-import { fillRect, line, SERIF } from './exact.js?10730b49';
-import { L, R, HC, CAM, at, off } from './wcl_road.js?10730b49';
-import { tools, along } from './wcl_tools.js?10730b49';
-import { makeView, span } from './trace.js?10730b49';
+import { fillRect, line, SERIF } from './exact.js?007f6083';
+import { L, R, HC, CAM, at, off } from './wcl_road.js?007f6083';
+import { tools, along } from './wcl_tools.js?007f6083';
+import { makeView, span } from './trace.js?007f6083';
 
 const HEAD = { 1372: 333, 1373: 333, 1374: 333, 1375: 339, 1376: 342, 1377: 342, 1378: 342, 1379: 354, 1380: 359, 1381: 359, 1382: 359, 1383: 5, 1384: 8, 1385: 8, 1386: 7, 1387: 7, 1388: 7, 1389: 7, 1390: 7, 1391: 7, 1392: 7, 1393: 7, 1394: 6, 1395: 6, 1396: 6, 1397: 6, 1398: 6, 1399: 6, 1400: 6, 1401: 6 };
 const EXTRA = { '1382a': [1382, 20, 2, 45], '1383a': [1383, 325, 6, 60], '1386a': [1386, 341], '1386b': [1386, 30], '1387a': [1387, 335], '1387b': [1387, 10, 10, 45], '1389a': [1389, 335, 12, 60], '1390p': [1390, 15, 20, 60], '1392p': [1392, 352, 22, 60], '1394p': [1394, 335, 15, 60], '1395a': [1395, 315, 12, 60], '1400a': [1400, 322, 6, 45], '1372w': [1372, 63], '1376w': [1376, 72], '1380w': [1380, 89], '1384w': [1384, 98], '1388w': [1388, 97], '1392w': [1392, 97], '1396w': [1396, 96], '1400w': [1400, 96], '1401a': [1401, 276] };

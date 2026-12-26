@@ -1,6 +1,6 @@
 // Futala Road, section C: x = 272 to 391, stops 1224 to 1233 (June 2022, the painted animals at stop 1226 November 2025). telCL is the north side (long wall, painted animals, lane, open yard, repair stall), telCR the south side (striped wall, gate, temple of Vitthal and Rukmini, farm).
 // Places are metres of the map (east, north), crossed from the lines of sight of two or more stops; heights are metres above the ground at the spot unless a note says otherwise.
-import { fillRect, line } from './exact.js?10730b49';
+import { fillRect, line } from './exact.js?007f6083';
 
 const K = '1C1C1E', YEL = ['D9A928', 'CF9F26', 'DDB23A', 'C99A2C'], BLK = ['2B2B2B', '343332', '262626', '3A3836'], RED = ['9C5046', '94493F', 'A2584C', '8C463E'], GREY = ['8E8A82', '969288', '868278'], EARTH = ['9A8668', 'A38F70', '907C5E', 'AA9678'], SOIL = ['6E5E4A', '7A6A54', '645642', '74644C'];
 const FEATHER = ['6E8A3C', '7E9C48', '5E7A34', '92AE58', 'A2BA64'], DARK = ['3E5628', '4C6630', '5A7638', '34481F'], LEAF = ['5C7C36', '6E8E40', '4E6C2E', '82A04C'], PALE = ['768E4A', '869C56', '667E40', '94A862'], THORN = ['6A7C3E', '7C8C4A', '5A6C34', '8E9A58'], OLIVE = ['7C8A3C', '8E9A48', '6A7A34', '9CA656'], DEAD = ['8A7050', '9A8060', '7A6244', 'A48C6A'];

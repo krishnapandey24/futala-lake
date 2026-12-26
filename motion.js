@@ -1,9 +1,9 @@
 // How a vehicle moves: tyres that hold up to a limit and then slide, an engine with gears, a body on springs. Plain numbers only, nothing about the picture or the town (that is drive.js).
 // s: f forward, side to the right (m/s), w turning to the right (rad/s), steer (rad, right is plus). Everything is per kilogram, so a force is an acceleration.
-import { revs } from './engines.js?10730b49';
+import { revs } from './engines.js?007f6083';
 export const G = 9.8; const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), near = (v, to, k) => v + (to - v) * k, STEP = 1 / 120;
 /** kg with one person in it */
-const MASS = { swift: 960, dzire: 980, creta: 1300, nexon: 1300, ertiga: 1230, car: 1000, van: 1250, pickup: 1350, truck: 5200, bus: 8500, auto: 450, splendor: 180, activa: 175, shine: 182, pulsar: 215, jupiter: 175, bullet: 260, scooter: 175 };
+const MASS = { swift: 960, dzire: 980, creta: 1300, nexon: 1300, ertiga: 1230, car: 1000, van: 1250, pickup: 1350, truck: 5200, bus: 8500, auto: 450, splendor: 180, activa: 175, shine: 182, pulsar: 215, jupiter: 175, bullet: 260, fz: 210, hunter: 255, wagonr: 890, alto: 810, punch: 1060, brezza: 1170, innova: 1640, eeco: 1000, bolero: 1750, ace: 950, lorry: 7500, hauler: 12500, citybus: 9500, scooter: 175 };
 export const massOf = (model, k) => MASS[model] || (k.bike ? 180 : 1000);
 /** How hard it is to turn, per kilogram */
 export const inertiaOf = k => k.bike ? .42 : k.base * k.base / 4;

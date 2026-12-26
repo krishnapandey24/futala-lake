@@ -1,6 +1,6 @@
 // What this player may do. The server decides it for each account and says so at login and whenever it changes; the game only asks may('fly').
 // A new right: add it to RIGHTS in protocol.js, ask may('its name') where the game does the thing, and check p.can in server/src/room.js where others would notice it.
-import { RIGHTS } from './protocol.js?10730b49';
+import { RIGHTS } from './protocol.js?007f6083';
 const KEY = 'rights', told = []; let can = new Set();
 export const may = r => can.has(r), REFUSED = 'You do not have permission for that';
 /** The server's word, or what is right without any server. keep: remember it in this browser for playing alone while the server cannot be reached. Returns what is new and what is gone */

@@ -1,8 +1,8 @@
 // Getting into the parked vehicles and driving them. A vehicle's nose points along its own +x, up is +y, its right side is +z.
 import * as THREE from 'three';
-import { eyeAt, modelOf, seatAt } from './seats.js?10730b49';
-import { engineOf } from './engines.js?10730b49';
-import { fresh, G, inertiaOf, massOf, move as roll_, springs } from './motion.js?10730b49';
+import { eyeAt, modelOf, seatAt } from './seats.js?007f6083';
+import { engineOf } from './engines.js?007f6083';
+import { fresh, G, inertiaOf, massOf, move as roll_, springs } from './motion.js?007f6083';
 
 // size: half length, half width; base: between the wheels; top speed in m/s; acc, brake in m/s2; lock: steering in radians; seat: x, y, z of the driver (who sits on the right in India); eye: the first-person view, over the bonnet while the car windows are solid; cam: distance and height of the camera; rear: driven at the back; tall: height of the middle of the weight; soft: how much it leans on its springs
 const CAR = { name: 'car', size: [1.95, .84], base: 2.45, top: 44, acc: 3.4, brake: 8.5, back: 6, lock: .62, grip: 7.5, seat: [-.1, .62, .36], eye: [.85, 1.3, 0], cam: [6, 1.55] };
@@ -26,8 +26,10 @@ export function makeDrive(g) {
   let v = null, near = null, leaving = false, back = 3.5, since = 0, blend = 0, engine = null; const s = { ...fresh(), y: 0, pitch: 0, roll: 0, hit: 0, shake: 0, gy: 0, gp: 0, gr: 0 }, from = V(), a = V(), b = V(), turnBody = new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), -Math.PI / 2);
 
   // ---- vehicles in other people's hands
-  const fetch_ = o => { if (o.mesh) return; const p = where(o); o.mesh = g.take(o); o.mesh.rotation.order = 'YZX'; scene.add(o.mesh); own.add(o); o.home ||= p; };
+  const fetch_ = o => { if (o.flow) { const p = where(o); if (!o.ours) g.flow().part(o); if (!o.mesh) { [o.x, o.y, o.z, o.h] = p; o.mesh = g.flow().shape(o); scene.add(o.mesh); } own.add(o); return; } if (o.mesh) return; const p = where(o); o.mesh = g.take(o); o.mesh.rotation.order = 'YZX'; scene.add(o.mesh); own.add(o); o.home ||= p; };
   const where = o => o.mesh ? [o.x, o.mesh.position.y, o.z, o.h, o.mesh.rotation.z, o.mesh.rotation.x, o === v && !place ? s.steer : 0, o === v && !place ? s.f : 0] : [o.x, o.y, o.z, o.h, o.real?.nose || 0, o.real ? o.real.lean + o.real.roll : o.lies || 0, 0, 0];
+  /** A vehicle of the traffic (traffic/view.js) that is driven by the simulation again */
+  function give(o) { if (o.cells) g.unblock(o.cells); o.cells = null; live.delete(o); adrift.delete(o); own.delete(o); told.delete(o); }
   const loose = o => { if (o.cells) g.unblock(o.cells); o.cells = null; o.moved = true; }, flat = r => Math.abs(r) > .7 ? Math.sign(r) : 0; // which side a two-wheeler lies on
   function put(o, c) { [o.x, , o.z, o.h] = c; o.mesh.position.set(c[0], c[1], c[2]); o.mesh.rotation.set(c[5], c[3], c[4]); o.mesh.updateMatrixWorld(); if (o.k.bike) o.down = flat(c[5]); }
   /** Someone else sits in it */
@@ -37,14 +39,14 @@ export function makeDrive(g) {
   /** Everybody has got out */
   function rest(o, c) { live.delete(o); if (o === v) return; adrift.delete(o); fetch_(o); o.mesh.stop?.(false); if (o.cells) g.unblock(o.cells); put(o, c); o.f = 0; o.cells = g.block(o); o.moved = c !== o.home; }
   const corners = o => { const c = Math.cos(o.h), e = -Math.sin(o.h), L = o.k.size[0], W = broad(o), l = L - .06, w = W - (W < .5 ? .1 : 0), P = [[l, w], [l, -w], [-l, -w], [-l, w]].map(([a, b]) => [o.x + a * c - b * e, o.z + a * e + b * c]); return P.map((p, i) => ({ a: p, b: P[(i + 1) % 4], car: o })); }, broad = o => o.down ? .46 : o.k.size[1]; // lying down it is wider
-  function around(x, z, r, f, me_ = v) { g.around(x, z, r, f); for (const l of [live, adrift.keys()]) for (const o of l) if (o !== me_ && Math.abs(o.x - x) < 6 && Math.abs(o.z - z) < 6) corners(o).forEach(f); }
+  function around(x, z, r, f, me_ = v) { g.around(x, z, r, f); for (const l of [live, adrift.keys(), g.flow()?.near() || []]) for (const o of l) if (o !== me_ && Math.abs(o.x - x) < 7 && Math.abs(o.z - z) < 7) corners(o).forEach(f); }
   // what a pushed vehicle and one's own do to each other is settled in the own movement, so that no push counts twice
   /** Nobody on foot stands inside a vehicle that someone drives */
-  function shove(p, every) { for (const l of every ? [all] : [live, adrift.keys()]) for (const o of l) { if (o === v || Math.abs(o.x - p.x) > 6 || Math.abs(o.z - p.z) > 6) continue; const c = Math.cos(o.h), e = -Math.sin(o.h), dx = p.x - o.x, dz = p.z - o.z, a = dx * c + dz * e, b = -dx * e + dz * c, L = o.k.size[0] + .34 - Math.abs(a), W = broad(o) + .34 - Math.abs(b); if (L <= 0 || W <= 0) continue; const along = L < W ? Math.sign(a || 1) * L : 0, across = L < W ? 0 : Math.sign(b || 1) * W; p.x += c * along - e * across; p.z += e * along + c * across; } }
+  function shove(p, every) { for (const l of every ? [all] : [live, adrift.keys(), g.flow()?.near() || []]) for (const o of l) { if (o === v || Math.abs(o.x - p.x) > 6 || Math.abs(o.z - p.z) > 6) continue; const c = Math.cos(o.h), e = -Math.sin(o.h), dx = p.x - o.x, dz = p.z - o.z, a = dx * c + dz * e, b = -dx * e + dz * c, L = o.k.size[0] + .34 - Math.abs(a), W = broad(o) + .34 - Math.abs(b); if (L <= 0 || W <= 0) continue; const along = L < W ? Math.sign(a || 1) * L : 0, across = L < W ? 0 : Math.sign(b || 1) * W; p.x += c * along - e * across; p.z += e * along + c * across; } }
   const others = o => (o.who || []).some(w => w && w !== g.self()), riders = o => { let n = place + 1; (o.who || []).forEach((w, i) => { if (w) n = Math.max(n, i + 1); }); return n; };
 
   const reach = (o, x, z) => { const c = Math.cos(o.h), n = -Math.sin(o.h), dx = x - o.x, dz = z - o.z, u = dx * c + dz * n, w = -dx * n + dz * c; return Math.hypot(Math.max(0, Math.abs(u) - o.k.size[0]), Math.max(0, Math.abs(w) - o.k.size[1])); };
-  function closest() { let best = null, d = 2.3; for (const o of all) if (Math.abs(o.x - me.x) < 7 && Math.abs(o.z - me.z) < 7) { const r = reach(o, me.x, me.z); if (r < d) { d = r; best = o; } } return best; }
+  function closest() { let best = null, d = 2.3; for (const o of all) if (!(o.flow && !o.ours && o.f > 2) && Math.abs(o.x - me.x) < 7 && Math.abs(o.z - me.z) < 7) { const r = reach(o, me.x, me.z); if (r < d) { d = r; best = o; } } return best; }
 
   // many stand with the nose at a wall and something behind. Like a real rider, first roll it to the nearest place it can leave from
   const row = (k, f) => { const m = Math.max(0, k.size[0] - k.size[1]); return f(m) && f(0) && f(-m); };
@@ -58,7 +60,7 @@ export function makeDrive(g) {
   }
   let roll = null;
   function enter(o = closest(), seat = 0) {
-    if (v || !o || adrift.has(o) && Math.hypot(adrift.get(o).vx, adrift.get(o).vz) > 1) return false; adrift.delete(o); v = o; place = seat; lastH = o.h; leaving = false; o.from = [me.x, me.z, o.x, o.z]; loose(o); const lying = o.down ? where(o)[5] : 0; roll = seat || others(o) ? null : wayOut(o); if (lying && !seat) roll = { ...(roll || { x: o.x, z: o.z, h: o.h, x0: o.x, z0: o.z, h0: o.h, t: 0, len: 0 }), lying }; if (roll && lying) roll.len = Math.max(1, roll.len); o.down = 0; fetch_(o); engine = engineOf(o); if (seat) live.add(o); else live.delete(o); s.rider = !!seat;
+    if (v || !o || adrift.has(o) && Math.hypot(adrift.get(o).vx, adrift.get(o).vz) > 1) return false; adrift.delete(o); v = o; place = seat; lastH = o.h; leaving = false; o.from = [me.x, me.z, o.x, o.z]; loose(o); const lying = o.down ? where(o)[5] : 0; roll = seat || others(o) || o.flow && !o.ours ? null : wayOut(o); if (o.flow) fetch_(o); if (lying && !seat) roll = { ...(roll || { x: o.x, z: o.z, h: o.h, x0: o.x, z0: o.z, h0: o.h, t: 0, len: 0 }), lying }; if (roll && lying) roll.len = Math.max(1, roll.len); o.down = 0; fetch_(o); engine = engineOf(o); if (seat) live.add(o); else live.delete(o); s.rider = !!seat;
     Object.assign(s, fresh(), { y: o.mesh.position.y, pitch: o.mesh.rotation.z, roll: o.mesh.rotation.x, hit: 0, shake: 0, gy: o.mesh.position.y, gp: o.mesh.rotation.z, gr: o.k.bike ? 0 : o.mesh.rotation.x, lean: o.k.bike ? o.mesh.rotation.x : 0, hz: engine.idle }); from.copy(camera.position); blend = 1; since = 0; back = 3.5; if (!g.third()) { g.yaw(o.h - Math.PI / 2); g.pitch(o.k.bike ? -.17 : -.08); } pose(true); g.changed(o); return true;
   }
   function exit(force) { // step off beside the vehicle: from a car on the driver's side, from a bike on the left
@@ -76,8 +78,8 @@ export function makeDrive(g) {
   // ---- touching things
   const spot = (o, h = o.h) => [Math.cos(h), -Math.sin(h)], sizeOf = o => o.weight ||= { m: massOf(modelOf(o), o.k), I: o.k.bike ? .3 : inertiaOf(o.k) };
   /** How another vehicle moves at this moment, and how heavy it is; nothing: it does not move at all */
-  function other(o, hard) { if (adrift.has(o)) { const b = adrift.get(o); return b; } if (live.has(o)) { const [c, e] = spot(o), f = o.f || 0; return { o, vx: f * c, vz: f * e, w: 0, ...sizeOf(o), read: true }; } return hard > .04 ? wake(o) : null; }
-  /** A parked vehicle that has been hit is no longer fixed */
+  function other(o, hard, nx, nz) { if (adrift.has(o)) { const b = adrift.get(o); return b; } if (o.flow && !o.ours) { const [vx, vz] = [o.vx, o.vz]; if (hard + vx * nx + vz * nz < .8) return { o, vx, vz, w: 0, ...sizeOf(o), read: true }; const b = wake(o); b.vx = vx; b.vz = vz; return b; } if (live.has(o)) { const [c, e] = spot(o), f = o.f || 0; return { o, vx: f * c, vz: f * e, w: 0, ...sizeOf(o), read: true }; } return hard > .04 ? wake(o) : null; }
+  /** A parked vehicle that has been hit is no longer fixed, one of the traffic no longer driven */
   function wake(o) { fetch_(o); loose(o); const b = { o, vx: 0, vz: 0, w: 0, ...sizeOf(o), ...fresh(), w: 0, still: 0, fall: 0, tipped: o.k.bike ? o.mesh.rotation.x : 0, tipV: 0, gy: o.mesh.position.y, gp: o.mesh.rotation.z, gr: o.k.bike ? 0 : o.mesh.rotation.x }; adrift.set(o, b); return b; }
   /** p: a moving vehicle {o, vx, vz, w, m, I}. It is a row of circles; what it touches pushes back, and gets pushed itself if it can move. Adds up in p.jolt how much its own speed changed, returns how hard it hit */
   function collide(p) {
@@ -86,7 +88,7 @@ export function makeDrive(g) {
       const [c, e] = spot(o), x = o.x + u * c, z = o.z + u * e; let deep = 0, nx = 0, nz = 0, px = 0, pz = 0, what = null;
       around(x, z, W, q => { const [ax, az, r] = g.nearest(q, x, z), dx = x - ax, dz = z - az, d = Math.hypot(dx, dz), k = r + W - d; if (k > deep && d > 1e-6) { deep = k; nx = dx / d; nz = dz / d; px = ax + nx * r; pz = az + nz * r; what = q; } }, o);
       if (!deep) break;
-      const rx = px - o.x, rz = pz - o.z, t = rx * nz - rz * nx, own_ = 1 / p.m, spin = own_ / p.I, vn0 = (p.vx - p.w * rz) * nx + (p.vz + p.w * rx) * nz, q = what.car ? other(what.car, -vn0) : null, qx = q ? px - q.o.x : 0, qz = q ? pz - q.o.z : 0, t2 = qx * nz - qz * nx, w2 = q ? 1 / q.m : 0, spin2 = q ? w2 / q.I : 0;
+      const rx = px - o.x, rz = pz - o.z, t = rx * nz - rz * nx, own_ = 1 / p.m, spin = own_ / p.I, vn0 = (p.vx - p.w * rz) * nx + (p.vz + p.w * rx) * nz, q = what.car ? other(what.car, -vn0, nx, nz) : null, qx = q ? px - q.o.x : 0, qz = q ? pz - q.o.z : 0, t2 = qx * nz - qz * nx, w2 = q ? 1 / q.m : 0, spin2 = q ? w2 / q.I : 0;
       const kn = own_ + t * t * spin + w2 + t2 * t2 * spin2, mine = q ? own_ + t * t * spin : kn; // apart again: the lighter one gives way
       { const f = q?.read ? 1 : mine / kn, D = q && !q.read ? Math.min(Math.max(0, deep - .006) * .4, .05) : Math.min(deep, .08), a = D * f / (1 + t * t / p.I); o.x += nx * a; o.z += nz * a; o.h -= t / p.I * a; if (q && !q.read) { const a2 = D * (1 - f); q.o.x -= nx * a2; q.o.z -= nz * a2; } }
       const vx = p.vx - p.w * rz - (q ? q.vx - q.w * qz : 0), vz = p.vz + p.w * rx - (q ? q.vz + q.w * qx : 0), vn = vx * nx + vz * nz; if (vn >= 0) continue;
@@ -191,9 +193,9 @@ export function makeDrive(g) {
     const fov = 65 + Math.min(12, sp * .4); if (g.third() && Math.abs(camera.fov - fov) > .05) { camera.fov += (fov - camera.fov) * Math.min(1, dt * 4); camera.updateProjectionMatrix(); }
   }
   return {
-    all, enter, exit, sit, closest, world, adrift: () => adrift, told: () => { const l = [...adrift.keys()], now = performance.now(); for (const o of told) if (o.told < now || !o.mesh) told.delete(o); else if (!adrift.has(o)) l.push(o); return l; }, gear: () => !v || place || !engine?.gears ? '' : s.f < -.2 ? 'R' : String((s.gear || 0) + 1), hold, follow, rest, shove, where, reseat: () => { if (v) pose(true); }, held: () => live, seat: () => place, state: s, current: () => v,
+    all, enter, exit, sit, closest, world, give, ground, fetch: fetch_, adrift: () => adrift, told: () => { const l = [...adrift.keys()], now = performance.now(); for (const o of told) if (o.told < now || !o.mesh) told.delete(o); else if (!adrift.has(o)) l.push(o); return l; }, gear: () => !v || place || !engine?.gears ? '' : s.f < -.2 ? 'R' : String((s.gear || 0) + 1), hold, follow, rest, shove, where, reseat: () => { if (v) pose(true); }, held: () => live, seat: () => place, state: s, current: () => v,
     /** Everything that is being driven near the viewer, for sounds and for people who step aside */
-    traffic: () => [...(v ? [{ o: v, f: s.f }] : []), ...[...live].filter(o => o !== v).map(o => ({ o, f: o.f || 0 }))], speed: () => Math.round(Math.hypot(s.f, s.side) * 3.6),
+    traffic: () => [...(v ? [{ o: v, f: s.f }] : []), ...[...live, ...(g.flow()?.near() || [])].filter(o => o !== v).map(o => ({ o, f: o.f || 0 }))], speed: () => Math.round(Math.hypot(s.f, s.side) * 3.6),
     step(dt) { const dh = place ? ride() : move(dt); if (dh === null) return false; if (leaving && Math.abs(s.f) < 1 && exit(true)) return false; look(dt, dh); return true; },
     offer() { const o = v ? null : closest(), k = o && `${all.indexOf(o)} ${o.who || ''}`; if (k === near) return undefined; near = k; return o; },
   };

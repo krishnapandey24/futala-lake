@@ -1,7 +1,7 @@
 // Surendragarh main street around 21.17028, 79.04834, east side (right going north). See surendra_a.js for how to read it.
-import { line, fillRect } from './exact.js?10730b49';
-import { makeView } from './trace.js?10730b49';
-import { board, patch, dot, figure, pushp, goods } from './surendra_a.js?10730b49';
+import { line, fillRect } from './exact.js?007f6083';
+import { makeView } from './trace.js?007f6083';
+import { board, patch, dot, figure, pushp, goods } from './surendra_a.js?007f6083';
 
 const CAM = { 28: [21.1697371, 79.0485675], 29: [21.1699211, 79.0485347], 30: [21.170066, 79.0484387], '30a': [21.1701475, 79.0484009], '30b': [21.1702341, 79.0483652], 31: [21.1703192, 79.0483299], '31c': [21.1704052, 79.048292], 32: [21.1704959, 79.0482518], 33: [21.1705705, 79.0482062], '33b': [21.1706617, 79.0481435], 34: [21.1707323, 79.0480828], 35: [21.1708651, 79.0479555] };
 

@@ -1,9 +1,9 @@
 // From the headquarters of Western Coalfields to TV Tower Square, section a (stops 1500 to 1541, July 2022): from the crossing (s 24) to the first houses at the bend (s 512), both sides.
 // Places: A(s, o) = s metres along the road, o metres to the left of the base line; S(s, d) = d metres outside the tarmac; F, X, Z take them from the pictures (columns and rows of a stop). Heights in the pictures count from the road at that stop: up(stop, z, place) turns them into heights over the ground of the game at that place.
-import { fillRect, line } from './exact.js?10730b49';
-import { L, R, HC, CAM, at, beside } from './tvt_road.js?10730b49';
-import { tools, along } from './wcl_tools.js?10730b49';
-import { makeView } from './trace.js?10730b49';
+import { fillRect, line } from './exact.js?007f6083';
+import { L, R, HC, CAM, at, beside } from './tvt_road.js?007f6083';
+import { tools, along } from './wcl_tools.js?007f6083';
+import { makeView } from './trace.js?007f6083';
 
 const HEAD = { 1500: 255, 1501: 257, 1502: 261, 1503: 253, 1504: 239, 1505: 238, 1506: 238, 1507: 238, 1508: 239, 1509: 247, 1510: 253, 1511: 252, 1512: 250, 1513: 249, 1514: 251, 1515: 252, 1516: 254, 1517: 254, 1518: 255, 1519: 255, 1520: 255, 1521: 255, 1522: 255, 1523: 252, 1524: 250, 1525: 243, 1526: 241, 1527: 235, 1528: 233, 1529: 232, 1530: 232, 1531: 233, 1532: 233, 1533: 234, 1534: 235, 1535: 235, 1536: 233, 1537: 233, 1538: 232, 1539: 231, 1540: 222, 1541: 210 };
 const FEATHER = ['3E6A2A', '4E7E32', '669A3E', '35582A', '84B04A'], NEEM = ['5E7E34', '769A40', '8CB24A', '4C6A2C', 'A2C258'], DUSK = ['3E5628', '4C6830', '5C7A38', '34481F'], FIG = ['55782E', '6E943A', '87AE48', '46662A'], TEAK = ['5E8A3A', '76A048', '8CB050', '4E7432'], CREEP = ['4E7A30', '628E38', '7AA446', '3E6428', '8EB452'], WEED = ['5E8A38', '74A044', '4E7430', '8AAE4C'], ALST = ['3E6A34', '4E7E3C', '62904A', '305428'], BAMB = ['4E7E3A', '669444', '3E6A30', '82A854'];

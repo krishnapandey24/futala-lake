@@ -1,9 +1,9 @@
 // From the headquarters of Western Coalfields to TV Tower Square, section c: houses, junction and TV Tower Square (stops 1564 to 1596, November 2025).
 // Places come from the pictures: P(view, a, b, c, d) is a wall through two measured points, W(view, column, metres, column, metres) one through two picture columns with their distance from the camera; everything on it is written in picture coordinates (1280 x 800).
-import { fillRect, line, SERIF } from './exact.js?10730b49';
-import { L, R, HC, CAM, at, off } from './tvt_road.js?10730b49';
-import { tools, along } from './wcl_tools.js?10730b49';
-import { makeView, span } from './trace.js?10730b49';
+import { fillRect, line, SERIF } from './exact.js?007f6083';
+import { L, R, HC, CAM, at, off } from './tvt_road.js?007f6083';
+import { tools, along } from './wcl_tools.js?007f6083';
+import { makeView, span } from './trace.js?007f6083';
 
 const HEAD = { '1564L': 173, '1564R': 353, '1564W': 263, '1565L': 171, '1565R': 351, '1566L': 171, '1566R': 351, '1567L': 168, '1567R': 348, '1568L': 168, '1568La': 166, '1568R': 348, '1568Ra': 346, '1568W': 258, '1569L': 165, '1569R': 345, '1570L': 163, '1570R': 343, '1571L': 165, '1571R': 345, '1572L': 167, '1572R': 347, '1572W': 257, '1573L': 174, '1573R': 354, '1574L': 189, '1574La': 185, '1574R': 9, '1574Ra': 5, '1575L': 198, '1575R': 18, '1576L': 207, '1576R': 27, '1576W': 297, '1577L': 218, '1577R': 38, '1578L': 218, '1578R': 38, '1579L': 219, '1579R': 39, '1580L': 220, '1580R': 40, '1580W': 310, '1581L': 225, '1581R': 45, '1582L': 224, '1582La': 222, '1582R': 44, '1582Ra': 42, '1583L': 221, '1583R': 41, '1584L': 221, '1584R': 41, '1584W': 311, '1585L': 220, '1585R': 40, '1586L': 220, '1586R': 40, '1587E': 90, '1587L': 220, '1587N': 1, '1587NW': 315, '1587R': 40, '1587S': 180, '1587SE': 135, '1587We': 270, '1588L': 219, '1588R': 39, '1588W': 309, '1589L': 219, '1589La': 255, '1589R': 39, '1590L': 219, '1590La': 170, '1590R': 39, '1590W': 309, '1591B': 29, '1591L': 119, '1591La': 80, '1591R': 299, '1591W': 209, '1592B': 29, '1592L': 119, '1592La': 75, '1592Lb': 160, '1592R': 299, '1592Ra': 255, '1592W': 209, '1593B': 221, '1593Ba': 250, '1593L': 311, '1593R': 131, '1593W': 41, '1594B': 221, '1594L': 311, '1594La': 345, '1594R': 131, '1594W': 41, '1595B': 41, '1595L': 131, '1595La': 170, '1595R': 311, '1595W': 221, '1596B': 41, '1596L': 131, '1596R': 311, '1596W': 221 };
 const CAMS = { '1568a': [1568, 21.1663104, 79.0556635], '1574a': [1574, 21.166155, 79.0550917], '1582a': [1582, 21.1666836, 79.0542605] }, OWN = { '1568La': '1568a', '1568Ra': '1568a', '1574La': '1574a', '1574Ra': '1574a', '1582La': '1582a', '1582Ra': '1582a' };

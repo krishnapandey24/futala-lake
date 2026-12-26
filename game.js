@@ -1,68 +1,77 @@
-import { makePeople } from './people.js?10730b49';
+import { makePeople } from './people.js?007f6083';
 import * as THREE from 'three';
-import { player, ready as readyText } from './login.js?10730b49';
-import { makeBody } from './avatar.js?10730b49';
-import { loadCast, makeActors } from './characters.js?10730b49';
-import { makeTogether } from './together.js?10730b49';
+import { player, ready as readyText } from './login.js?007f6083';
+import { makeBody } from './avatar.js?007f6083';
+import { loadCast, makeActors } from './characters.js?007f6083';
+import { makeTogether } from './together.js?007f6083';
 import { Sky } from './vendor/Sky.js';
-import { makeMap } from './map.js?10730b49';
-import { loadScene, loadFile } from './unpack.js?10730b49';
-import { bake, surface } from './look.js?10730b49';
-import { makeDrive, kindOf } from './drive.js?10730b49';
-import { makeEffects } from './effects.js?10730b49';
-import { makeTumble } from './tumble.js?10730b49';
-import { loadVehicles, choose, drivable, underneath, onlyShadow } from './vehicles.js?10730b49';
-import { makeSound } from './sound.js?10730b49';
-import { makeHeli, landmark } from './heli.js?10730b49';
-import { may, onRights, REFUSED } from './rights.js?10730b49';
-import { makeGnat } from './gnat.js?10730b49';
-import { makeView, remembered } from './firstperson.js?10730b49';
-import { step as show, bytes, breathe, done, fail } from './loading.js?10730b49';
-import { makePlaces } from './exact.js?10730b49';
-import { friendsColony } from './friendscolony.js?10730b49';
-import { surendraA } from './surendra_a.js?10730b49';
-import { surendraB } from './surendra_b.js?10730b49';
-import { surendraC, surendraD, surendraWires } from './surendra_c.js?10730b49';
-import { surendraE, surendraF } from './surendra_e.js?10730b49';
-import { surendraG } from './surendra_g.js?10730b49';
-import { surendraH } from './surendra_h.js?10730b49';
-import { surendraP } from './surendra_p.js?10730b49';
-import { surendraQ } from './surendra_q.js?10730b49';
-import { surendraR } from './surendra_r.js?10730b49';
-import { surendraS } from './surendra_s.js?10730b49';
-import { surendraT } from './surendra_t.js?10730b49';
-import { surendraU } from './surendra_u.js?10730b49';
-import { mgA } from './mg_a.js?10730b49';
-import { mgB } from './mg_b.js?10730b49';
-import { mgC } from './mg_c.js?10730b49';
-import { mgD } from './mg_d.js?10730b49';
-import { mgE } from './mg_e.js?10730b49';
-import { mgF } from './mg_f.js?10730b49';
-import { semAL, semAR } from './sem_a.js?10730b49';
-import { semBL, semBR } from './sem_b.js?10730b49';
-import { semCL, semCR } from './sem_c.js?10730b49';
-import { semDL, semDR } from './sem_d.js?10730b49';
-import { semEL, semER } from './sem_e.js?10730b49';
-import { semFL, semFR } from './sem_f.js?10730b49';
-import { telGate, telSteps, telHall, telRear } from './tel_temple.js?10730b49';
-import { telMid } from './tel_m.js?10730b49';
-import { telAL, telAR } from './tel_a.js?10730b49';
-import { telBL, telBR } from './tel_b.js?10730b49';
-import { telCL, telCR } from './tel_c.js?10730b49';
-import { telDL } from './tel_d.js?10730b49';
-import { telER } from './tel_e.js?10730b49';
-import { wclMid } from './wcl_m.js?10730b49';
-import { wclAL, wclAR } from './wcl_a.js?10730b49';
-import { wclBL, wclBR } from './wcl_b.js?10730b49';
-import { wclCL, wclCR } from './wcl_c.js?10730b49';
-import { tvtMid } from './tvt_m.js?10730b49';
-import { tvtAL, tvtAR } from './tvt_a.js?10730b49';
-import { tvtBL, tvtBR } from './tvt_b.js?10730b49';
-import { tvtCL, tvtCR } from './tvt_c.js?10730b49';
-import { surendraN, surendraO } from './surendra_n.js?10730b49';
-import { farPieces, sendAhead } from './far.js?10730b49';
-import { makeLean } from './lean.js?10730b49';
-import { makeHidden } from './hidden.js?10730b49';
+import { makeMap } from './map.js?007f6083';
+import { makeRaces } from './race.js?007f6083';
+import { START } from './rules.js?007f6083';
+import { loadScene, loadFile } from './unpack.js?007f6083';
+import { bake, surface } from './look.js?007f6083';
+import { makeDrive, kindOf } from './drive.js?007f6083';
+import { makeFlow } from './traffic/view.js?007f6083';
+import { makeEffects } from './effects.js?007f6083';
+import { makeTumble } from './tumble.js?007f6083';
+import { loadVehicles, refine, choose, drivable, underneath, onlyShadow } from './vehicles.js?007f6083';
+import { makeSound } from './sound.js?007f6083';
+import { makeHeli, landmark } from './heli.js?007f6083';
+import { may, onRights, REFUSED } from './rights.js?007f6083';
+import { makeGnat } from './gnat.js?007f6083';
+import { makeView, remembered } from './firstperson.js?007f6083';
+import { step as show, bytes, breathe, done, fail } from './loading.js?007f6083';
+import { makePlaces } from './exact.js?007f6083';
+import { friendsColony } from './friendscolony.js?007f6083';
+import { surendraA } from './surendra_a.js?007f6083';
+import { surendraB } from './surendra_b.js?007f6083';
+import { surendraC, surendraD, surendraWires } from './surendra_c.js?007f6083';
+import { surendraE, surendraF } from './surendra_e.js?007f6083';
+import { surendraG } from './surendra_g.js?007f6083';
+import { surendraH } from './surendra_h.js?007f6083';
+import { surendraP } from './surendra_p.js?007f6083';
+import { surendraQ } from './surendra_q.js?007f6083';
+import { surendraR } from './surendra_r.js?007f6083';
+import { surendraS } from './surendra_s.js?007f6083';
+import { surendraT } from './surendra_t.js?007f6083';
+import { surendraU } from './surendra_u.js?007f6083';
+import { surendraV } from './surendra_v.js?007f6083';
+import { surendraW } from './surendra_w.js?007f6083';
+import { mgA } from './mg_a.js?007f6083';
+import { mgB } from './mg_b.js?007f6083';
+import { mgC } from './mg_c.js?007f6083';
+import { mgD } from './mg_d.js?007f6083';
+import { mgE } from './mg_e.js?007f6083';
+import { mgF } from './mg_f.js?007f6083';
+import { semAL, semAR } from './sem_a.js?007f6083';
+import { semBL, semBR } from './sem_b.js?007f6083';
+import { semCL, semCR } from './sem_c.js?007f6083';
+import { semDL, semDR } from './sem_d.js?007f6083';
+import { semEL, semER } from './sem_e.js?007f6083';
+import { semFL, semFR } from './sem_f.js?007f6083';
+import { telGate, telSteps, telHall, telRear } from './tel_temple.js?007f6083';
+import { telMid } from './tel_m.js?007f6083';
+import { telAL, telAR } from './tel_a.js?007f6083';
+import { telBL, telBR } from './tel_b.js?007f6083';
+import { telCL, telCR } from './tel_c.js?007f6083';
+import { telDL } from './tel_d.js?007f6083';
+import { telER } from './tel_e.js?007f6083';
+import { wclMid } from './wcl_m.js?007f6083';
+import { wclAL, wclAR } from './wcl_a.js?007f6083';
+import { wclBL, wclBR } from './wcl_b.js?007f6083';
+import { wclCL, wclCR } from './wcl_c.js?007f6083';
+import { tvtMid } from './tvt_m.js?007f6083';
+import { tvtAL, tvtAR } from './tvt_a.js?007f6083';
+import { tvtBL, tvtBR } from './tvt_b.js?007f6083';
+import { tvtCL, tvtCR } from './tvt_c.js?007f6083';
+import { katMid } from './kat_m.js?007f6083';
+import { katAL, katAR } from './kat_a.js?007f6083';
+import { katBL, katBR } from './kat_b.js?007f6083';
+import { katCL, katCR } from './kat_c.js?007f6083';
+import { surendraN, surendraO } from './surendra_n.js?007f6083';
+import { farPieces, sendAhead } from './far.js?007f6083';
+import { makeLean } from './lean.js?007f6083';
+import { makeHidden } from './hidden.js?007f6083';
 
 const $ = id => document.getElementById(id), msg = $('msg');
 const R = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
@@ -114,7 +123,7 @@ function setTime() {
 if (matchMedia('(hover: none) and (pointer: coarse)').matches) { msg.textContent = 'Made for a computer with a keyboard and mouse. Tap to load it anyway (about 50 MB).'; $('load').hidden = true; await new Promise(r => $('start').addEventListener('click', r, { once: true })); $('load').hidden = false; }
 msg.textContent = 'Loading the neighbourhood…'; show(0, 0);
 const [meta, bin] = await loadScene(bytes, p => show(1, p, p < 1 ? Math.floor(p * 100) + '%' : ''), breathe).catch(e => { console.error(e); fail(navigator.onLine === false ? 'You are offline. Connect to the internet and try again.' : 'The download stopped. Check your internet connection and try again.'); throw e; });
-landmark(meta); msg.textContent = 'Building the neighbourhood…'; let built = 0; const num = n => n.toLocaleString('en-IN');
+landmark(meta); const json = async f => JSON.parse(new TextDecoder().decode(await loadFile(f))), [net, signals, inTheWay] = await Promise.all(['net', 'signals', 'away'].map(f => json(`traffic/${f}.json`))); msg.textContent = 'Building the neighbourhood…'; let built = 0; const num = n => n.toLocaleString('en-IN');
 const f32 = ([o, n]) => new Float32Array(bin, o, n), u8 = ([o, n]) => new Uint8Array(bin, o, n), u32 = ([o, n]) => new Uint32Array(bin, o, n);
 // height of the ground above the lake road: the same triangles the ground is built from
 const TR = meta.terrain;
@@ -148,12 +157,14 @@ for (const s of meta.static) {
     for (const [n, f, o] of [['west side', surendraA, shade], ['east side', surendraB, lit], ['west side, ends', surendraC, shade], ['east side, ends', surendraD, lit], ['west side, north', surendraE, shade], ['east side, north', surendraF, lit], ['west side, south end', surendraG, shade], ['east side, south end', surendraH, lit], ['west side, north end', surendraN, shade], ['east side, north end', surendraO, lit], ['wires', surendraWires]]) { place('Surendragarh main street, ' + n, f, o); await breathe(0); }
     for (const [n, f, o] of [['south side, east', surendraP, shade], ['north side, east', surendraQ, lit], ['south side, west', surendraR, shade], ['north side, west', surendraS, lit]]) { place('Surendragarh main road, ' + n, f, o); await breathe(0); }
     for (const [n, f, o] of [['inner side', surendraT, shade], ['outer side', surendraU, { ...shade, gain: [1.12, 1.06, .98] }]]) { place('Surendragarh north-west lane, ' + n, f, o); await breathe(0); }
+    for (const [n, f] of [['south side', surendraV], ['north side', surendraW]]) { place('Surendragarh photographed lane, ' + n, f, { ...shade, gain: [1.14, 1.09, 1.03] }); await breathe(0); }
     const sun = { gain: [1.2, 1.12, 1], shutter: 'shutter' };
     for (const [n, f, o] of [['north side, market', mgA, sun], ['north side, second part', mgB, { ...sun, gain: [1, 1, .98] }], ['north side, garden houses', mgD, sun], ['north side, west end', mgF, sun], ['south side, east', mgC, shade], ['south side, west', mgE, shade]]) { place('MG Nagar road, ' + n, f, o); await breathe(0); } }
   for (const [n, f, o] of [['Veterinary Square to the garage, left', semAL, { gain: [1.24, 1.13, 1], shutter: 'shutter' }], ['Veterinary Square to the garage, right', semAR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['college gates, left', semBL, { gain: [1.24, 1.13, 1], shutter: 'shutter' }], ['college gates, right', semBR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['L.A.D. Square, left', semCL, { gain: [.84, .84, .82], shutter: 'shutter' }], ['L.A.D. Square, right', semCR, { gain: [1.24, 1.13, 1], shutter: 'shutter' }], ['riding ground and sharp bend, left', semDL, { gain: [1.1, 1.06, 1], shutter: 'shutter' }], ['riding ground and sharp bend, right', semDR, { gain: [1.1, 1.06, 1], shutter: 'shutter' }], ['botanical garden to the lawn, left', semEL, { gain: [.84, .84, .82], shutter: 'shutter' }], ['botanical garden to the lawn, right', semER, { gain: [1.24, 1.13, 1], shutter: 'shutter' }], ['lakeside, left', semFL, { gain: [.84, .84, .82], shutter: 'shutter' }], ['lakeside, right', semFR, { gain: [1.24, 1.13, 1], shutter: 'shutter' }]]) { place('Seminary Hills Road, ' + n, f, o); await breathe(0); }
   for (const [n, f, o] of [['median and kerbs', telMid, { gain: [1, 1, 1] }], ['lake to the poultry centre, north', telAL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['lake to the poultry centre, south', telAR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['university gate, north', telBL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['university gate, south', telBR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['old temple and farm, north', telCL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['old temple and farm, south', telCR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['below Telankhedi temple, north', telDL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['below Telankhedi temple, south', telER, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['Telankhedi temple, gate', telGate, { gain: [.95, .95, .95] }], ['Telankhedi temple, stairs', telSteps, { gain: [.86, .86, .85] }], ['Telankhedi temple, hall', telHall, { gain: [.92, .92, .92] }], ['Telankhedi temple, roofs and halls', telRear, { gain: [.94, .93, .92] }]]) { place('Futala Road, ' + n, f, o); await breathe(0); }
   for (const [n, f, o] of [['road and median', wclMid, { gain: [1, 1, 1] }], ['mural wall to the stone wall, north', wclAL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['mural wall to the stone wall, south', wclAR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['Gajanan Maharaj temple to the dairy, north', wclBL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['Gajanan Maharaj temple to the dairy, south', wclBR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['Western Coalfields headquarters, north', wclCL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['Western Coalfields headquarters, south', wclCR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }]]) { place('Road to Western Coalfields, ' + n, f, o); await breathe(0); }
   for (const [n, f, o] of [['road and lines', tvtMid, { gain: [1, 1, 1] }], ['headquarters garden to the bend, west', tvtAL, { gain: [1, .98, .95], shutter: 'shutter', gloss: 1 }], ['Gondwana Club and forest wall, east', tvtAR, { gain: [1.05, 1.02, .98], shutter: 'shutter', gloss: 1 }], ['houses at the bend, south', tvtBL, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['forest wall, north', tvtBR, { gain: [.88, .87, .85], shutter: 'shutter', gloss: 1 }], ['Gurunanak market to the square, south', tvtCL, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['quarters and bus stop to the square, north', tvtCR, { gain: [.88, .87, .85], shutter: 'shutter', gloss: 1 }]]) { place('Road to TV Tower Square, ' + n, f, o); await breathe(0); }
+  for (const [n, f, o] of [['road and divider', katMid, { gain: [1, 1, 1] }], ['Friends Colony Square to the temple, north', katAL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['Friends Colony Square to the temple, south', katAR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['bank corner to the last bus stop, north', katBL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['bank corner to the last bus stop, south', katBR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }], ['Gittikhadan market and chowk, north', katCL, { gain: [.88, .87, .85], shutter: 'shutter' }], ['Gittikhadan market and chowk, south', katCR, { gain: [1.2, 1.12, 1], shutter: 'shutter' }]]) { place('Katol Road, ' + n, f, o); await breathe(0); }
 }
 const far = farPieces({ scene, detail }); await breathe(0);
 { // land beyond the mapped area, and the lake
@@ -331,7 +342,8 @@ const level = (x, z) => { let y = H(x, z) + Math.max(step0(x, z), divider(x, z))
 const standing = (k, x, z, h) => { const c = Math.cos(h), e = -Math.sin(h), r = k.base / 2, W = k.size[1], a = level(x + c * r, z + e * r), b = level(x - c * r, z - e * r); return [(a + b) / 2, Math.atan2(a - b, k.base), k.bike ? 0 : Math.atan2(H(x + e * W, z - c * W) - H(x - e * W, z + c * W), 2 * W)]; };
 const models = await loadVehicles(f => loadFile(`vehicles/${f}`), breathe), real = new Map(models.map(m => [m, []]));
 const parked = new Map(), spotOf = (x, z) => `${x.toFixed(2)},${z.toFixed(2)}`; // which picture belongs to which parked vehicle
-built = 0; for (const p of meta.props) {
+const kept = (gone => (x, z) => !gone.has(spotOf(x, z)))(new Set((location.search === '?all' ? [] : inTheWay).map(p => spotOf(...p)))); meta.cars = meta.cars.filter(c => kept(c[0], c[1])); // vehicles parked in the middle of a lane, where the traffic drives now
+built = 0; for (const p of meta.props) { if (p.group === 'Vehicles') p.inst = p.inst.filter(q => kept(q[0], q[2]));
   show(3, .5 + .4 * ++built / meta.props.length); await breathe();
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(f32(p.p).slice(), 3)); g.setAttribute('normal', new THREE.BufferAttribute(f32(p.n).slice(), 3)); g.setAttribute('color', new THREE.BufferAttribute(u8(p.c), 4, true));
   if (p.text) g.rotateX(Math.PI / 2);
@@ -340,13 +352,13 @@ built = 0; for (const p of meta.props) {
     const w = (b.max.x - b.min.x) / 2, h = b.max.y - b.min.y, d = new THREE.CylinderGeometry(w * .8, w * .96, h, 8, 1).translate((b.max.x + b.min.x) / 2, b.min.y + h / 2, (b.max.z + b.min.z) / 2); d.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(d.attributes.position.count * 4).map((_, i) => i % 4 === 3 ? 1 : m[i % 4] / c.count), 4));
     instances(p.inst, [{ geo: g, mat: paint, to: 60, shadow: true }, { geo: d, mat: paint, from: 60, to: RANGE[p.group], shadow: true, wide: true }]); continue;
   }
-  if (p.group === 'Vehicles' && /^(car[^CD]?|scooter|auto)$/.test(p.name)) { // the real models take the places of the plain ones
+  if (p.group === 'Vehicles' && /^(car[^CD]?|scooter|auto|van[A-Z]?|pickup[A-Z]?|truck|bus)$/.test(p.name)) { // the real models take the places of the plain ones
     for (const [x, , z, h] of p.inst) { const c = choose(p.name, x, z), l = real.get(c.m), [y, nose, roll] = standing(c.m.k, x, z, h); c.nose = nose; c.roll = roll; parked.set(spotOf(x, z), { real: c, list: l, n: l.length, y, h }); l.push([x, y, z, h, 1, c.lean + roll, c.colour, nose, roll]); } continue;
   }
   const set = instances(p.inst, [{ geo: g, mat: paint, to: RANGE[p.group], shadow: !p.text, wide: true }]);
   if (p.group === 'Vehicles') p.inst.forEach((q, n) => parked.set(spotOf(q[0], q[2]), { set, n, y: q[1], h: q[3] }));
 }
-for (const [m, list] of real) if (list.length) instances(list, [{ geo: m.geo.whole, mat: m.dress(m.geo.whole), to: m.k.near || 12, quick: true }, { geo: m.geo.lod1, mat: onlyShadow, to: m.k.near || 12, shadow: true, receive: false, quick: true }, { geo: m.geo.lod1, mat: m.skin, from: m.k.near || 12, to: 45, shadow: true, quick: true }, { geo: m.geo.lod2, mat: m.skin, from: 45, to: RANGE.Vehicles, shadow: true, wide: true, quick: true }]);
+for (const [m, list] of real) if (list.length) instances(list, [{ geo: m.geo.whole, mat: m.dress(m.geo.whole), to: m.k.near || 12, quick: true }, { geo: m.geo.lod1, mat: onlyShadow, to: m.k.near || 12, shadow: true, receive: false, quick: true }, { geo: m.geo.lod1, mat: m.dress(m.geo.lod1), from: m.k.near || 12, to: 45, shadow: true, quick: true }, { geo: m.geo.lod2, mat: m.skin, from: 45, to: RANGE.Vehicles, shadow: true, wide: true, quick: true }]);
 for (const [m, list] of real) if (list.length) { const u = underneath(m), size = new THREE.Matrix4().makeScale(...u.s).setPosition(u.x, .012, 0), s = instances(list.map(l => l), [{ geo: u.g, mat: u.mat, to: 70, receive: false, quick: true }]); s.list = list; s.under = size; s.m = list.map(l => M.compose(V3(l[0], l[1], l[2]), Q.setFromEuler(new THREE.Euler(l[8], l[3], l[7], 'YZX')), V3(1, 1, 1)).clone().multiply(size)); s.i.renderOrder = 1; }
 const box = r => r.reduce((b, [x, z]) => [Math.min(b[0], x), Math.min(b[1], z), Math.max(b[2], x), Math.max(b[3], z)], [1e9, 1e9, -1e9, -1e9]);
 const hard = [...meta.roads, ...meta.paths, ...meta.prom.map(p => [p]), ...meta.plaza.map(p => [p]), [meta.shore], ...meta.solids.map(p => [p])].map(p => ({ p, b: box(p[0]) }));
@@ -355,7 +367,7 @@ function paved(x, z) { return (hardAt.get(Math.floor(x / HC) * 5000 + Math.floor
 { // grass tufts under nearby trees
   const P = [], N = [], K = [], I = [];
   for (let i = 0; i < 46; i++) { const a = R() * 6.28, d = R() * .5, x = Math.cos(a) * d, z = Math.sin(a) * d, b = R() * 6.28, h = .1 + R() * .28, dx = Math.cos(b), dz = Math.sin(b), o = P.length / 3; P.push(x - dz * .014, 0, z + dx * .014, x + dz * .014, 0, z - dx * .014, x + dx * h * .5, h, z + dz * h * .5); for (let j = 0; j < 3; j++) { N.push(0, 1, 0); const v = j === 2 ? 1 : .55; K.push(.50 * v, .46 * v, .23 * v); } I.push(o, o + 1, o + 2); }
-  built = 0; const list = []; for (const t of meta.trees) { if (!(++built % 100)) { show(3, .9 + .1 * built / meta.trees.length); await breathe(); } if ((Math.abs(t[0]) < 420 && Math.abs(t[1]) < 420) || (t[0] < 1050 && treeOff(t) < 26)) for (let i = 0; i < 12; i++) { const x = t[0] + (R() + R() - 1) * 6, z = t[1] + (R() + R() - 1) * 6; if (!paved(x, z)) list.push([x, H(x, z), z, R() * 6.28, .6 + R() * .9]); } }
+  built = 0; const list = []; for (const t of meta.trees) { if (!(++built % 100)) { show(3, .9 + .1 * built / meta.trees.length); await breathe(); } if ((Math.abs(t[0]) < 420 && Math.abs(t[1]) < 420) || (t[0] < 1050 && treeOff(t) < 26)) for (let i = 0; i < 12; i++) { const x = t[0] + (R() + R() - 1) * 6, z = t[1] + (R() + R() - 1) * 6; const turn = R() * 6.28, big = .6 + R() * .9; if (!paved(x, z) && !(x > 288 && x < 366 && z < -2024 && z > -2039 && meta.trees.length)) list.push([x, H(x, z), z, turn, big]); } } // none on the concrete of the photographed lane
   instances(list, [{ geo: build(P, N, null, K, I), mat: Object.assign(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), { defines: { LEAF: 1 } }), to: 42 }]);
 }
 
@@ -386,7 +398,7 @@ const gap = (x, z) => Math.min(9, ...(grid.get(key(x, z)) || []).map(o => { cons
 
 // ------------------------------------------------------------- the person you control
 const actors = makeActors({ scene, camera, cast: await loadCast(loadFile, breathe) }), { body, wear, show: showMe } = makeBody({ scene, camera, actors }); let shirt = '#2f5d8a', going = 0;
-const PLACES = [[29, -36, -.12], [-1.5, 117, -.24], [69, 133, 2.92], [19.5, -8, 1.2], [-60, 92, -.45], [73, -544, 1.48], [-352, -1147, 1.8], [103, -1477, -.2], [1993, -1797, -.75], [499, -1688, .19], [208.3, -2291.8, 0], [1276.5, -2524.9, 1.32], [-1284.5, -3601.5, 1.16], [80, -2993, 2.65], [88.5, -425.5, .87], [360, -2058, .42], [372, -1873, .86], [245, -2298.4, 1.45], [470, -1677.6, 1.52], [478, -1518.5, 1.68], [-127, -1413, 2.6], [-57, -587, -2.6], [444.3, -749, 0], [232, -729, 1.45], [1101.9, -1032, -1], [1473.8, -1201.3, 0], [1090, -1639, 2.1], [936, -1711.5, .85]]; // x, z, yaw
+const PLACES = [[29, -36, -.12], [-1.5, 117, -.24], [69, 133, 2.92], [19.5, -8, 1.2], [-60, 92, -.45], [73, -544, 1.48], [-352, -1147, 1.8], [103, -1477, -.2], [1993, -1797, -.75], [499, -1688, .19], [208.3, -2291.8, 0], [1276.5, -2524.9, 1.32], [-1284.5, -3601.5, 1.16], [80, -2993, 2.65], [88.5, -425.5, .87], [360, -2058, .42], [372, -1873, .86], [245, -2298.4, 1.45], [470, -1677.6, 1.52], [478, -1518.5, 1.68], [-127, -1413, 2.6], [-57, -587, -2.6], [444.3, -749, 0], [232, -729, 1.45], [1101.9, -1032, -1], [1473.8, -1201.3, 0], [1090, -1639, 2.1], [936, -1711.5, .85], [438.6, -2819.8, -2], [988.7, -2613.3, -1.83]]; // x, z, yaw
 const keys = {}, me = V3(29, .17, -36); let yaw = -.12, pitch = -.04, third = remembered(), speed = 0, phase = 0, face = yaw, playing = false, camD = 3.4;
 const go = n => { tumble.stop(); if (heli.on()) { heli.jump(PLACES[n][0], PLACES[n][1]); shownX = 1e9; dirty = true; return; } drive.exit(true); me.set(PLACES[n][0], 0, PLACES[n][1]); push(me); me.y = level(me.x, me.z); yaw = face = PLACES[n][2]; pitch = -.04; dirty = true; if (fly) { me.y += 30; pitch = -.32; lift = 0; vel.set(0, 0, 0); } };
 
@@ -399,7 +411,7 @@ function land() { // nearest open ground below: never on a roof, in a wall or in
   return false;
 }
 function setFly(b) {
-  if (b && !may('fly')) { say(REFUSED); return; }
+  if (b && !may('fly')) { say(REFUSED); return; } if (b && races.racing()) { say('No flying during a race'); return; }
   if (heli.on()) { say('Get out of the helicopter first: land, then E'); return; }
   tumble.stop(); if (b) drive.exit(true); if (b === fly || (!b && !land())) return; fly = b; speed = 0; vel.set(0, 0, 0); shownX = 1e9;
   if (fly) { lift = me.y + 28; pitch = Math.min(pitch, -.3); } else { lift = 0; pitch = -.04; face = yaw; me.y = Math.min(me.y, H(me.x, me.z) + 3); }
@@ -414,24 +426,25 @@ function flyStep(dt) {
   body.visible = false; camera.position.copy(me); camera.lookAt(me.x - Math.sin(yaw) * cp, me.y + Math.sin(pitch), me.z - Math.cos(yaw) * cp);
 }
 let lookedAt = 0; // when the mouse last moved
-let team = null; // the others, when playing together
+let team = null, races = null; // the others, when playing together; the race
 const fx = makeEffects({ scene, camera, level, sunset: () => sunset });
 const tumble = makeTumble({ me, body, camera, level, push, crossed, keepIn, gap, free, say: t => say(t), shove: (p, every) => drive.shove(p, every), walled, yaw: a => a === undefined ? yaw : yaw = a, pitch: a => a === undefined ? pitch : pitch = a, wall: (x, z) => (grid.get(key(x, z)) || []).some(o => { if (!o.tall) return false; const q = nearest(o, x, z); return Math.hypot(x - q[0], z - q[1]) < .3; }), up: f => { face = f; speed = 0; vel.set(0, 0, 0); camD = 3.4; } });
-const drive = makeDrive({ self: () => team?.self(), say: t => say(t), scene, camera, me, body, keys, vehicles, H, level, keepIn, allowed, crossed, nearest, land, free, playing: () => playing, third: () => third, idle: () => (performance.now() - lookedAt) / 1000,
+const clearOff = l => l.forEach(([k, o]) => { const c = grid.get(k), i = c.indexOf(o); if (i >= 0) c.splice(i, 1); }); let flow = null;
+const drive = makeDrive({ flow: () => flow, self: () => team?.self(), say: t => say(t), scene, camera, me, body, keys, vehicles, H, level, keepIn, allowed, crossed, nearest, land, free, playing: () => playing, third: () => third, idle: () => (performance.now() - lookedAt) / 1000,
   yaw: a => a === undefined ? yaw : yaw = a, pitch: a => a === undefined ? pitch : pitch = a,
   around: (x, z, r, f) => { for (let i = Math.floor((x - r) / CELL); i <= Math.floor((x + r) / CELL); i++) for (let j = Math.floor((z - r) / CELL); j <= Math.floor((z + r) / CELL); j++) for (const o of grid.get(i * 5000 + j) || []) f(o); },
   wall: (x, z) => (grid.get(key(x, z)) || []).some(o => { if (!o.tall) return false; const q = nearest(o, x, z); return Math.hypot(x - q[0], z - q[1]) < .3; }),
   take: o => { if (o.real) { const m = drivable(o.real.m, o.real.colour); m.position.set(o.x, o.y, o.z); m.rotation.set(o.real.lean + o.real.roll, o.h, o.real.nose, 'YZX'); o.list[o.n] = [1e9, 0, 1e9, 0, 1]; shownX = 1e9; return m; }
     const m = new THREE.Mesh(o.set.i.geometry, paint); m.castShadow = m.receiveShadow = true; m.position.set(o.x, o.y, o.z); m.rotation.y = o.h; o.set.list[o.n] = [1e9, 0, 1e9, 0, 1]; shownX = 1e9; return m; }, // from the parked pictures into a thing of its own
-  stow: (o, [x, y, z, h, nose, tilt]) => { const l = o.real ? o.list : o.set.list, E = new THREE.Euler(tilt, h, nose, 'YZX'); if (!o.real && Math.abs(tilt) > .3) return false; // back among the parked pictures, where it stands now
+  stow: (o, [x, y, z, h, nose, tilt]) => { if (o.flow) return flow.rests(o, [x, y, z, h, nose, tilt]); const l = o.real ? o.list : o.set.list, E = new THREE.Euler(tilt, h, nose, 'YZX'); if (!o.real && Math.abs(tilt) > .3) return false; // back among the parked pictures, where it stands now
       o.y = y; o.lies = tilt; if (o.real) { o.real = { ...o.real, lean: 0, roll: tilt, nose }; } l[o.n] = [x, y, z, h, 1, tilt, o.real?.colour, nose, tilt]; const m = new THREE.Matrix4().compose(V3(x, y, z), new THREE.Quaternion().setFromEuler(E), V3(1, 1, 1)); for (const s of sets) if (s.list === l) s.m[o.n] = s.under ? m.clone().multiply(s.under) : m; shownX = 1e9; return true; },
   paved, fx, thrown: t => tumble.start(t),
-  block: o => belongs(vehicleShape(o.x, o.z, o.h, o.kind, o.down ? [o.k.size[0], .46] : o.real && o.k.size), o), unblock: l => l.forEach(([k, o]) => { const c = grid.get(k); c.splice(c.indexOf(o), 1); }),
+  block: o => belongs(vehicleShape(o.x, o.z, o.h, o.kind, o.down ? [o.k.size[0], .46] : o.real && o.k.size), o), unblock: l => clearOff(l),
   changed: o => { $('speed').hidden = !o; speed = 0; vel.set(0, 0, 0); if (o && drive.seat()) { const who = o.who?.[0]; say(`${who ? `${who} is driving` : 'Nobody is driving'}. C to change seats, E to get ${o.k.bike ? 'off' : 'out'}`); } else if (o) say(o.k.bike ? 'W go, S brake, A D steer, Space back brake, H horn, E get off' : 'W go, S brake and reverse, A D steer, Space handbrake, H horn, E get out'); else { yaw = face = Math.atan2(Math.sin(yaw), Math.cos(yaw)); noteUntil = 1; } } });
-{ const m = new THREE.Mesh(vehicles.find(o => o.set).set.i.geometry, paint); m.visible = false; m.castShadow = m.receiveShadow = true; scene.add(m); } // so that the first ride starts without a pause
+{ const o = vehicles.find(o => o.set), m = o && new THREE.Mesh(o.set.i.geometry, paint); if (o) m.visible = false, m.castShadow = m.receiveShadow = true, scene.add(m); } // so that the first ride starts without a pause
 let quickX = 1e9, quickZ = 1e9;
 heli = makeHeli({ may: () => may('heli'), toGround: () => { if (!land()) go(0); me.y = level(me.x, me.z); }, scene, camera, me, body, keys, H, level, free, inside, seg, ring, disc, detail, trees: meta.trees, shore: meta.shore, bounds: [-WEST, EAST, -NORTH, SIDE, TOP], playing: () => playing, third: () => third, idle: () => (performance.now() - lookedAt) / 1000, say: t => say(t),
-  yaw: a => a === undefined ? yaw : yaw = a, pitch: a => a === undefined ? pitch : pitch = a, block: (x, z, h, l, w) => { log = []; slab(x, z, h, l, w); const c = log; log = null; return c; }, unblock: l => l.forEach(([k, o]) => { const c = grid.get(k); c.splice(c.indexOf(o), 1); }),
+  yaw: a => a === undefined ? yaw : yaw = a, pitch: a => a === undefined ? pitch : pitch = a, block: (x, z, h, l, w) => { log = []; slab(x, z, h, l, w); const c = log; log = null; return c; }, unblock: l => clearOff(l),
   changed: () => { speed = 0; vel.set(0, 0, 0); shownX = 1e9; face = yaw; } });
 makeGnat({ scene, level, ring });
 const pov = makeView({ scene, camera, me, body, drive, keys, crossed, third: () => third, yaw: () => yaw, pitch: () => pitch });
@@ -464,23 +477,23 @@ function jumpTo(x, z) { // walking: the nearest open ground; flying: the same he
   if (fly) me.y = H(x, z) + Math.max(30, up); else { if (!roomy(x, z) && !land()) { me.set(...from); return false; } me.y = level(me.x, me.z); yaw = face = openView(); pitch = -.04; }
   shownX = 1e9; dirty = true; return Math.hypot(me.x - x, me.z - z);
 }
-const map = makeMap({ people: () => team?.people() || [], meta, edge: EDGE, places: PLACES, here: () => ({ x: me.x, z: me.z, yaw }), jump: (x, z) => x === null ? go(z) : jumpTo(x, z), closed: far => { begin(); if (far > 12) say(`You can't walk there, so this is the nearest street (${Math.round(far)} m away).${may('fly') ? ' Press F to fly.' : ''}`); } });
-function openMap() { if (!ready || !player.open) return; team.start(); for (const k in keys) keys[k] = false; playing = false; map.show(); $('start').hidden = true; if (document.pointerLockElement) document.exitPointerLock(); }
-const sound = makeSound({ traffic: () => [...drive.held()].filter(o => o !== drive.current() && o.who?.[0]), me, H, camera, keys, trees: meta.trees, shore: meta.shore, paved, load: f => loadFile('sounds/' + f), playing: () => playing, third: () => third, flying: aloft, airspeed: () => heli.on() ? heli.speed() / 3.6 : vel.length(), heli: () => heli, sunset: () => sunset, phase: () => phase, speed: () => speed, current: () => drive.current(), drive: () => drive.state });
+const map = makeMap({ signals: { list: () => flow.signals(), change: (x, z, near) => flow.change(x, z, near), set: l => flow.signals(l), streets: () => flow.net.roads }, people: () => team?.people() || [], meta, edge: EDGE, places: PLACES, here: () => ({ x: me.x, z: me.z, yaw }), jump: (x, z) => x === null ? go(z) : jumpTo(x, z), closed: far => { begin(); if (far > 12) say(`You can't walk there, so this is the nearest street (${Math.round(far)} m away).${may('fly') ? ' Press F to fly.' : ''}`); } });
+function openMap() { if (!ready || !player.open) return; if (races.racing()) { say('No map during a race. Find your own way'); return; } team.start(); for (const k in keys) keys[k] = false; playing = false; map.show(); $('start').hidden = true; if (document.pointerLockElement) document.exitPointerLock(); }
+const sound = makeSound({ traffic: () => [...drive.held()].filter(o => o !== drive.current() && o.who?.[0]).concat(flow.near()), me, H, camera, keys, trees: meta.trees, shore: meta.shore, paved, load: f => loadFile('sounds/' + f), playing: () => playing, third: () => third, flying: aloft, airspeed: () => heli.on() ? heli.speed() / 3.6 : vel.length(), heli: () => heli, sunset: () => sunset, phase: () => phase, speed: () => speed, current: () => drive.current(), drive: () => drive.state });
 const WALK = 1.6, RUN = 5.2;
 const typing = e => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName);
-addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || typing(e)) return; if (map.isOpen()) { if (e.code === 'KeyM' || e.code === 'Escape') { map.hide(); begin(); } return; } if (e.code === 'KeyM' && !e.repeat) { openMap(); return; } keys[e.code] = true; if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault(); if (e.repeat || !playing) return; if (e.code === 'KeyF') setFly(!fly); if (e.code === 'KeyE' && !fly && !tumble.on()) team.use(); if (e.code === 'KeyC' && !fly && !heli.on()) team.swap(); if (e.code === 'KeyV') swapView(); if (e.code === 'KeyT') { sunset = !sunset; setTime(); } if (/^Digit[0-9]$/.test(e.code)) go((+e.code.slice(5) + 9) % 10); if (e.code === 'KeyG') go(10); if (e.code === 'KeyN') say(sound.toggle() ? 'Sound on' : 'Sound off, N to switch it on'); });
+addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || typing(e)) return; if (races.isOpen()) { if (e.code === 'KeyR' || e.code === 'Escape') races.hide(); return; } if (map.isOpen()) { if (e.code === 'KeyM' || e.code === 'Escape') { map.hide(); begin(); } return; } if (e.code === 'KeyM' && !e.repeat) { openMap(); return; } if (e.code === 'KeyR' && !e.repeat) { openRace(); return; } keys[e.code] = true; if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault(); if (e.repeat || !playing) return; if (e.code === 'KeyF') setFly(!fly); if (e.code === 'KeyE' && !fly && !tumble.on() && !races.held()) team.use(); if (e.code === 'KeyC' && !fly && !heli.on()) team.swap(); if (e.code === 'KeyV') swapView(); if (e.code === 'KeyT') { sunset = !sunset; setTime(); } if (/^(Digit[0-9]|KeyG)$/.test(e.code)) { if (races.racing()) say('No jumping during a race'); else go(e.code === 'KeyG' ? 10 : (+e.code.slice(5) + 9) % 10); } if (e.code === 'KeyN') say(sound.toggle() ? 'Sound on' : 'Sound off, N to switch it on'); });
 addEventListener('keyup', e => { keys[e.code] = false; }); addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 const el = renderer.domElement; let drag = false;
 const look = e => { lookedAt = performance.now(); yaw -= Math.max(-150, Math.min(150, e.movementX)) * .0023; pitch = Math.max(-1.2, Math.min(1.2, pitch - Math.max(-150, Math.min(150, e.movementY)) * .0021)); };
 const begin = () => { if (!ready || !player.open) return; team.start(); playing = true; sound.start(); $('start').hidden = true; try { el.requestPointerLock()?.catch?.(() => {}); } catch { } };
-$('start').addEventListener('click', begin); $('openmap').addEventListener('click', e => { e.stopPropagation(); openMap(); }); $('view').addEventListener('click', e => { e.stopPropagation(); swapView(); }); el.addEventListener('pointerdown', () => { drag = true; if (document.pointerLockElement !== el) begin(); }); addEventListener('pointerup', () => drag = false);
+$('start').addEventListener('click', begin); $('openmap').addEventListener('click', e => { e.stopPropagation(); openMap(); }); $('openrace').addEventListener('click', e => { e.stopPropagation(); openRace(); }); $('view').addEventListener('click', e => { e.stopPropagation(); swapView(); }); el.addEventListener('pointerdown', () => { drag = true; if (document.pointerLockElement !== el) begin(); }); addEventListener('pointerup', () => drag = false);
 addEventListener('pointermove', e => { if (document.pointerLockElement === el || (drag && playing)) look(e); });
-document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && !map.isOpen()) { playing = false; msg.textContent = player.open ? 'Click to keep walking' : readyText(); $('start').hidden = false; } });
+document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && !map.isOpen() && !races.isOpen()) { playing = false; msg.textContent = player.open ? 'Click to keep walking' : readyText(); $('start').hidden = false; } });
 
 const streets = JSON.parse(new TextDecoder().decode(await loadFile('people.json')));
 for (const [l, w, h] of streets.raised || []) for (let i = 1; i < l.length; i++) { const [ax, az] = l[i - 1], [bx, bz] = l[i]; for (let u = cell(Math.min(ax, bx) - w); u <= cell(Math.max(ax, bx) + w); u++) for (let v = cell(Math.min(az, bz) - w); v <= cell(Math.max(az, bz) + w); v++) { const k = u + ',' + v; if (!high.has(k)) high.set(k, []); high.get(k).push([ax, az, bx, bz, w, h]); } }
-const people = makePeople({ actors, me, level, gap, crossed, paved, drive, walk: [...meta.walk, ...streets.lines], up: () => aloft() ? me.y - H(me.x, me.z) : 0, busy: streets.busy,
+const people = makePeople({ driven: (x, z) => flow.driven(x, z), actors, me, level, gap, crossed, paved, drive, walk: [...meta.walk, ...streets.lines], up: () => aloft() ? me.y - H(me.x, me.z) : 0, busy: streets.busy,
   built: (x, z) => { let n = 0; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) if ((grid.get(key(x + i * CELL, z + j * CELL)) || []).some(o => o.tall)) n++; return Math.min(1, n / 16); } });
 let shownX = 1e9, shownZ = 1e9, shownY = 0, ready = false, fps = 60, slow = 0; const v = V3(), eye = V3(), tgt = V3();
 function step(dt) {
@@ -488,7 +501,7 @@ function step(dt) {
   if (fly) { flyStep(dt); heli.step(dt); pov.step(dt); follow(); return; }
   if (heli.step(dt)) { pov.step(dt); follow(); return; }
   if (drive.current()) { if (drive.step(dt)) { if (drive.seat()) pov.ride(dt); else pov.step(dt, {}); follow(); return; } if (tumble.on()) { pov.step(dt); follow(); return; } }
-  const f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0), s = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0), moving = playing && (f || s);
+  const f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0), s = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0), moving = playing && (f || s) && !races.held();
   const goal = moving ? (keys.ShiftLeft || keys.ShiftRight ? RUN : WALK) : 0; speed += (goal - speed) * Math.min(1, dt * 9);
   if (moving) { v.set(s * Math.cos(yaw) - f * Math.sin(yaw), 0, -s * Math.sin(yaw) - f * Math.cos(yaw)).normalize(); const w = Math.atan2(-v.x, -v.z); let d = w - face; d = Math.atan2(Math.sin(d), Math.cos(d)); face += d * Math.min(1, dt * 11); }
   const n = Math.max(1, Math.ceil(speed * dt / .12)), ox = me.x, oz = me.z; for (let i = 0; i < n && speed > .02; i++) { const x0 = me.x, z0 = me.z, c0 = gap(x0, z0); me.x += v.x * speed * dt / n; me.z += v.z * speed * dt / n; push(me); people.push(me); drive.shove(me); const c1 = gap(me.x, me.z); if ((c1 < .2 && c1 < c0) || crossed(x0, z0, me.x, me.z)) { me.x = x0; me.z = z0; } }
@@ -505,24 +518,36 @@ function step(dt) {
   camera.position.copy(eye); camera.lookAt(eye.x + lx, eye.y + ly, eye.z + lz);
   pov.step(dt, { phase, amount: g, run, x: (me.x - ox) / Math.max(dt, 1e-4), z: (me.z - oz) / Math.max(dt, 1e-4), time: clock.value }); follow();
 }
-team = makeTogether({ fall: () => tumble.at(), falling: () => tumble.face(), scene, camera, actors, me, drive, heli, say, wear: (c, id) => { shirt = c; wear(c, id); }, colour: () => shirt, mode: () => fly ? 'f' : 'w', face: () => face, yaw: () => yaw, pitch: () => pitch, third: () => third, away: () => document.hidden || map.isOpen(), horn: () => playing && !!keys.KeyH && !!drive.current() && !drive.seat(), pause: () => { playing = false; document.exitPointerLock?.(); },
+flow = makeFlow({ scene, camera, sun, actors, me, level, gap, crossed, paint, kindOf, data: net, signals, aloft, plain: f => vehicles.find(o => o.set && o.kind.startsWith(f)).set.i.geometry, post: (x, z, r) => { log = []; disc(x, z, r); const l = log; log = null; return l; }, unpost: clearOff });
+team = makeTogether({ races: () => races, put: p => putRacer(p, 0), flow, fall: () => tumble.at(), falling: () => tumble.face(), scene, camera, actors, me, drive, heli, say, wear: (c, id, look) => { shirt = c; wear(c, id, look); pov.dress(look); }, colour: () => shirt, mode: () => fly ? 'f' : 'w', face: () => face, yaw: () => yaw, pitch: () => pitch, third: () => third, away: () => document.hidden || map.isOpen(), horn: () => playing && !!keys.KeyH && !!drive.current() && !drive.seat(), pause: () => { playing = false; document.exitPointerLock?.(); },
   spread: () => { if (fly || heli.on() || drive.current() || Math.hypot(me.x - PLACES[0][0], me.z - PLACES[0][1]) > 1) return; for (let i = 0; i < 40; i++) { const a = Math.random() * 6.28, r = 1.2 + Math.random() * 3, x = PLACES[0][0] + Math.cos(a) * r, z = PLACES[0][1] + Math.sin(a) * r; if (free(x, z) && gap(x, z) > .6 && !crossed(PLACES[0][0], PLACES[0][1], x, z)) { me.x = x; me.z = z; me.y = level(x, z); return; } } } }); // so that not everyone starts on the same spot
+flow.join(drive, () => team.state() === 'on');
+/** To the start of a race, n: which of the places there; or p: to where one was */
+function putRacer(p, n) {
+  noteUntil = 1; tumble.stop(); if (map.isOpen()) map.hide(); if (heli.on()) heli.exit(true); drive.exit(true); if (fly) setFly(false); speed = 0; vel.set(0, 0, 0); pitch = -.04; shownX = 1e9; dirty = true;
+  if (p) { me.set(...p); push(me); me.y = level(me.x, me.z); return; } const [x0, z0, a] = START; me.set(x0, 0, z0); yaw = face = a;
+  for (let r = 0, k = 0; r < 14; r += 1.3) for (let i = 0, m = r ? Math.floor(r * 4.8) : 1; i < m; i++) { const b = i / m * 6.2832, x = x0 + Math.cos(b) * r, z = z0 + Math.sin(b) * r; if (free(x, z) && gap(x, z) > .5 && !crossed(x0, z0, x, z) && k++ === n) { me.x = x; me.z = z; r = 99; break; } }
+  push(me); me.y = level(me.x, me.z);
+}
+races = makeRaces({ scene, level, team: () => team, say, put: putRacer, home: () => { if (heli.on()) heli.exit(true); drive.exit(true); team.home(); }, tip: () => { noteUntil ||= 1; }, here: () => [me.x, me.y, me.z], begin, pause: () => { for (const k in keys) keys[k] = false; playing = false; $('start').hidden = true; if (document.pointerLockElement) document.exitPointerLock(); }, beep: (f, s) => sound.beep(f, s) });
+function openRace() { if (!ready || !player.open) return; if (map.isOpen()) map.hide(); team.start(); races.show(); }
 onRights(() => { if (fly && !may('fly')) { setFly(false); if (fly) { go(0); setFly(false); } } if (!noteUntil) noteUntil = 1; }); // taken back in the air: down to the street
 /** Everybody in the picture: oneself, the other players and the people in the streets */
 let broken = false;
-function figures(now, dt) { camera.updateMatrixWorld(); actors.begin(); try { showMe(dt, { drive, seated: team.seated, face, speed: going, look: [yaw, pitch], fall: tumble.on() ? [tumble.at(), tumble.face()] : null }); team.after(now, dt); people.step(dt); } catch (e) { if (!broken) console.error('figures', e); broken = true; } actors.end(); } // a fault in a figure must never stop the picture
+function figures(now, dt) { camera.updateMatrixWorld(); actors.begin(); try { showMe(dt, { drive, seated: team.seated, face, speed: going, look: [yaw, pitch], fall: tumble.on() ? [tumble.at(), tumble.face()] : null }); team.after(now, dt); flow.people(dt); people.step(dt); } catch (e) { if (!broken) console.error('figures', e); broken = true; } actors.end(); } // a fault in a figure must never stop the picture
 let last = performance.now(), tick = 0, turn = 0, gearShown = '';
 sun.shadow.autoUpdate = false; let due = false; const draw = () => { if (!(turn++ & 1)) due = true; if (pov.fresh() || (due && !sunFar.shadow.needsUpdate && !above.shadow.needsUpdate)) { sun.shadow.needsUpdate = true; due = false; } lean.look(); ahead.before(); hidden.before(); renderer.render(scene, camera); hidden.after(); ahead.after(); }; // the sun's nearby shadows are redrawn every second frame, but not together with one of the wide ones
 function loop(now) {
-  requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; if (noteUntil && now > noteUntil) { noteUntil = 0; $('tip').textContent = fly ? FLYTIP : heli.on() ? 'Space up, Shift down, W S A D fly, land and press E to get out' : drive.current() ? drive.seat() ? 'C to change seats, E to get out' : 'E to get out' : `${may('fly') ? 'F to fly, ' : ''}V for first person, M for the map`.replace('first', third ? 'first' : 'third'); } if (map.isOpen()) { sound.step(dt); return; } clock.value += dt; team.before(now, dt); step(dt); figures(now, dt); draw(); sound.step(dt);
+  requestAnimationFrame(loop); races.step(now); const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; if (noteUntil && now > noteUntil) { noteUntil = 0; $('tip').textContent = fly ? FLYTIP : heli.on() ? 'Space up, Shift down, W S A D fly, land and press E to get out' : drive.current() ? drive.seat() ? 'C to change seats, E to get out' : 'E to get out' : races.racing() ? 'E to get in or on a vehicle, R to give up' : `R for a race, ${may('fly') ? 'F to fly, ' : ''}V for first person, M for the map`.replace('first', third ? 'first' : 'third'); } if (map.isOpen()) { sound.step(dt); return; } clock.value += dt; team.before(now, dt); flow.step(now, dt); step(dt); figures(now, dt); draw(); sound.step(dt);
   if (raw < .5) fps += (1 / Math.max(raw, .001) - fps) * .04;
   if (drive.current()) { $('speed').firstChild.data = drive.speed(); const n = drive.gear(); if (n !== gearShown) $('gear').textContent = gearShown = n; }
   if (tick % 5 === 0) heli.signs(fly || !!drive.current() || !!drive.closest());
   if (tick % 10 === 0 && !fly && !heli.on()) { const o = drive.offer(); if (o !== undefined) { $('use').hidden = !o; if (o) $('use').textContent = team.offer(o); } } else if (fly) $('use').hidden = true;
-  if (++tick % 20 === 0) { const [la, lo] = meta.origin; $('pos').textContent = `${(la - me.z / 110740).toFixed(5)}, ${(lo + me.x / 103800).toFixed(5)}  ·  ${fly ? Math.round(me.y - H(me.x, me.z)) + ' m up  ·  ' : ''}${Math.round(fps)} fps`; if (!document.hidden && ready && fps < 38 && ratio > .85) { if (++slow > 6) { ratio = Math.max(.8, ratio - .2); renderer.setPixelRatio(ratio); slow = calm = 0; } } else { slow = 0; if (!document.hidden && ready && ratio < SHARP && fps > 56 && tries < 3) { if (++calm > 45) { ratio = Math.min(SHARP, ratio + .2); renderer.setPixelRatio(ratio); calm = 0; tries++; } } else calm = 0; } } // sharp again after some 15 smooth seconds
+  if (++tick % 20 === 0) { const [la, lo] = meta.origin; $('pos').textContent = `${races.racing() ? '' : `${(la - me.z / 110740).toFixed(5)}, ${(lo + me.x / 103800).toFixed(5)}  ·  `}${fly ? Math.round(me.y - H(me.x, me.z)) + ' m up  ·  ' : ''}${Math.round(fps)} fps`; if (!document.hidden && ready && fps < 38 && ratio > .85) { if (++slow > 6) { ratio = Math.max(.8, ratio - .2); renderer.setPixelRatio(ratio); slow = calm = 0; } } else { slow = 0; if (!document.hidden && ready && ratio < SHARP && fps > 56 && tries < 3) { if (++calm > 45) { ratio = Math.min(SHARP, ratio + .2); renderer.setPixelRatio(ratio); calm = 0; tries++; } } else calm = 0; } } // sharp again after some 15 smooth seconds
 }
 show(3, 1); show(4, .1, 'last step, a few seconds'); msg.textContent = 'Almost ready…'; await breathe(0);
 setTime(); step(.016); figures(performance.now(), .016); await renderer.compileAsync(scene, camera); show(4, .6); await breathe(0); draw(); draw(); // the first picture sends everything nearby to the graphics chip
 ready = true; done();
-window.game = { hidden, tumble, fx, actors, figures, team, people, drive, heli, pov, swapView, sound, map, openMap, jumpTo, me, H, level, allowed, onRoad, setFly, camera, flying: () => fly, go, keys, step, push, grid, renderer, scene, sunset: b => { sunset = b; setTime(); }, view: b => third = b, aim: (y, p = -.04) => { yaw = face = y; pitch = p; }, play: b => { playing = b; $('start').hidden = b; }, stats: () => ({ fps: Math.round(fps), ratio, tris: renderer.info.render.triangles, calls: renderer.info.render.calls }), draw };
+refine(f => loadFile(`vehicles/${f}`), left => { let best = null, d = 1e9; for (const o of drive.all) if (o.real && left.includes(o.real.m)) { const q = Math.hypot(o.x - me.x, o.z - me.z); if (q < d) { d = q; best = o.real.m; } } return best; }, breathe); // the finest version of each vehicle, the nearest first, while one already plays
+window.game = { races, putRacer, flow, gap, hidden, tumble, fx, actors, figures, team, people, drive, heli, pov, swapView, sound, map, openMap, jumpTo, me, H, level, allowed, onRoad, setFly, camera, flying: () => fly, go, keys, step, push, grid, renderer, scene, sunset: b => { sunset = b; setTime(); }, view: b => third = b, aim: (y, p = -.04) => { yaw = face = y; pitch = p; }, play: b => { playing = b; $('start').hidden = b; }, stats: () => ({ fps: Math.round(fps), ratio, tris: renderer.info.render.triangles, calls: renderer.info.render.calls }), draw };
 requestAnimationFrame(loop);

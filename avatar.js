@@ -1,16 +1,17 @@
 // The players: which body each one has, how it moves on foot and sits in a vehicle, and the names over the heads. The bodies themselves are in characters.js.
 import * as THREE from 'three';
-import { mount, ride, seatFrame } from './riding.js?10730b49';
-import { posture } from './tumble.js?10730b49';
-const PLAYERS = ['kurta', 'henley', 'shirt', 'formal', 'sweater', 'dark', 'hoodie', 'office'], wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
-/** The same name always has the same body, on every computer */
-export const bodyOf = id => { let h = 5; for (const c of id || '') h = (h * 33 + c.charCodeAt(0)) >>> 0; return id ? PLAYERS[h % PLAYERS.length] : 'hoodie'; };
+import { mount, ride, seatFrame } from './riding.js?007f6083';
+import { posture } from './tumble.js?007f6083';
+import { LOOKS } from './protocol.js?007f6083';
+const PLAYERS = LOOKS.slice(0, 8), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+/** The body chosen with the account, otherwise by the name: the same name always has the same body, on every computer */
+export const bodyOf = (id, look) => { if (LOOKS.includes(look)) return look; let h = 5; for (const c of id || '') h = (h * 33 + c.charCodeAt(0)) >>> 0; return id ? PLAYERS[h % PLAYERS.length] : 'hoodie'; };
 const dye = (a, col) => { const c = new THREE.Color(col), g = c.r * .3 + c.g * .59 + c.b * .11; a.dye = [c.r, c.g, c.b].map(v => (g + (v - g) * .8) * .62).concat(.9); };
 
 /** One player's figure. on foot: walk(); in a vehicle: sit() */
-function makePlayer(actors, id, col) {
+function makePlayer(actors, id, col, body) {
   const M = new THREE.Matrix4(), E = new THREE.Euler(0, 0, 0, 'YXZ'), Q = new THREE.Quaternion(), P = new THREE.Vector3(), ONE = new THREE.Vector3(1, 1, 1), keep = {}; let a, face = null, turn = 0, v = 0, tilt = 0, roll = 0;
-  const wear = (i, c) => { if (a) actors.drop(a); a = actors.actor(bodyOf(i), .37); if (c) dye(a, c); }; wear(id, col);
+  const wear = (i, c, b) => { if (a) actors.drop(a); a = actors.actor(bodyOf(i, b), .37); if (c) dye(a, c); }; wear(id, col, body);
   return {
     wear, drop: () => actors.drop(a),
     /** at: x, y, z; speed in m/s; to: where the head looks [yaw, pitch] in the world; lean: tipped forward (flying) */
@@ -26,9 +27,9 @@ function makePlayer(actors, id, col) {
 }
 /** The own figure. body is an empty place holder that game.js, drive.js, heli.js and firstperson.js move, show and hide; show() puts the person there */
 export function makeBody({ scene, camera, actors }) {
-  const body = new THREE.Group(), p = makePlayer(actors, null, '#2f5d8a'); let who = null, col = '#2f5d8a', wide = null; scene.add(body);
+  const body = new THREE.Group(), p = makePlayer(actors, null, '#2f5d8a'); let who = null, col = '#2f5d8a', like, wide = null; scene.add(body);
   return {
-    body, wear: (c, id = who) => { if (id !== who || c !== col) p.wear(id, c); who = id; col = c; },
+    body, wear: (c, id = who, look = like) => { if (id !== who || c !== col || look !== like) p.wear(id, c, look); who = id; col = c; like = look; },
     show(dt, { drive, seated, face, speed, look, fall }) { if (!body.visible) { wide = null; return; } const o = drive.current(), d = camera.position.distanceTo(body.position) * .4; if (fall && !o) p.down(dt, body.position.x, body.position.y, body.position.z, fall[1], fall[0], d); else if (o) { if (o.k.open) p.sit(dt, o, drive.seat(), Math.max(seated(o), drive.seat() + 1), { steer: drive.state.steer, speed: drive.state.f, acc: drive.state.acc }, look, d); } else p.walk(dt, body.position.x, body.position.y, body.position.z, face, speed, look, d); },
   };
 }
@@ -42,10 +43,10 @@ export function makeAvatars({ scene, camera, actors }) {
   const tags = new Map(), folk = new Map();
   return {
     folk, tags,
-    /** list: {id, col, x, y, z} and either face, speed[, lean] on foot, or sit: [vehicle, seat, seats taken], or nothing but the name; look: [yaw, pitch]; tag: height of the name over y, false for none */
+    /** list: {id, col, body, x, y, z} and either face, speed[, lean] on foot, or sit: [vehicle, seat, seats taken], or nothing but the name; look: [yaw, pitch]; tag: height of the name over y, false for none */
     show(list, dt) {
       for (const p of list) {
-        let f = folk.get(p.id); if (!f || f.col !== p.col) { f?.p.drop(); f = { p: makePlayer(actors, p.id, p.col), col: p.col }; folk.set(p.id, f); }
+        let f = folk.get(p.id); if (!f || f.col !== p.col || f.body !== p.body) { f?.p.drop(); f = { p: makePlayer(actors, p.id, p.col, p.body), col: p.col, body: p.body }; folk.set(p.id, f); }
         const d = Math.hypot(p.x - camera.position.x, p.y - camera.position.y, p.z - camera.position.z), near = d * camera.fov / 65;
         if (p.sit) { const [o, i, n] = p.sit; f.p.sit(dt, o, i, n, { steer: o.steer || 0, speed: o.f || 0 }, p.look, near); } else if (p.fall >= 0) f.p.down(dt, p.x, p.y, p.z, p.face, p.fall, near); else if (p.speed !== undefined) f.p.walk(dt, p.x, p.y, p.z, p.face, p.speed, p.look, near, p.lean);
         let t = tags.get(p.id); if (!t || t.col !== p.col) { if (t) { scene.remove(t); t.material.map.dispose(); t.material.dispose(); } t = label(p.id, p.col); t.col = p.col; tags.set(p.id, t); scene.add(t); }

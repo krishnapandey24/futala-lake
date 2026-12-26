@@ -2,7 +2,7 @@
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 // clips: loops of the same engine at different speeds; idle, max: how often it fires per second; gears: speed in m/s at the end of each gear (none: automatic scooter); shift: part of max at which one changes up; pitch: heavier engines sound lower
 const SINGLE = { start: 'start_bike', wait: 1.1, idle: 11, max: 62, shift: .68, clips: ['bike0', 'com1', 'com2'] };
-const ENGINES = {
+export const ENGINES = {
   splendor: { ...SINGLE, gears: [7, 13, 19, 26] }, shine: { ...SINGLE, max: 64, gears: [7, 13, 19, 25, 31] },
   pulsar: { ...SINGLE, max: 76, shift: .72, gears: [8, 14, 20, 27, 35], clips: ['bike0', 'bike1', 'bike2'], loud: 1.15 },
   bullet: { ...SINGLE, idle: 8.7, max: 51, shift: .62, gears: [10, 15.5, 20.5, 26, 31.5], clips: ['bull0', 'bull1', 'bull2'], loud: 1.2 }, // a slow, heavy single
@@ -11,6 +11,7 @@ const ENGINES = {
   car: { start: 'start_car', wait: 1.2, stop: 'stop_car', idle: 25, max: 200, shift: .5, gears: [12, 22, 32, 42, 54], clips: ['car0', 'car1', 'car2'], inside: ['car0', 'in1', 'in2'], loud: .8, door: true },
 };
 const HEAVY = { ...ENGINES.car, idle: 20, max: 95, shift: .75, gears: [5, 10, 16, 23, 34], pitch: .72, loud: 1.2 }; // van, pickup, truck, bus
+Object.assign(ENGINES, { fz: { ...ENGINES.pulsar, max: 72 }, hunter: { ...ENGINES.bullet, idle: 9.3, max: 54 }, ace: { ...HEAVY, pitch: .82, gears: [4, 8, 13, 19, 26], loud: 1.1 }, lorry: { ...HEAVY, pitch: .62, loud: 1.3 }, hauler: { ...HEAVY, pitch: .56, loud: 1.35 } });
 export function engineOf(o) { // o: a vehicle of the game
   const f = o.real?.m.file; if (ENGINES[f]) return ENGINES[f]; if (f === 'activa' || f === 'jupiter' || o.k.bike) return ENGINES.scooter; if (/auto/.test(o.k.name)) return ENGINES.auto; return /van|pickup|truck|bus/.test(o.k.name) ? HEAVY : ENGINES.car;
 }
