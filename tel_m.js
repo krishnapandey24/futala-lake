@@ -1,7 +1,7 @@
 // Futala Road from the lake to Telankhedi temple: what runs along the whole road. Concrete slabs and their lines, the median with its painted kerbs, plants, ball-shaped trees and lamps, the outer kerbs, grey pavers and the red footpaths.
 // Distances from Street View (stops 1200 to 1245), places from the satellite picture. s: metres along the middle of the median, o: metres to the south of it.
-import { fillRect } from './exact.js?007f6083';
-import { L, MID, MID2, R2, HALF, SOUTH, KN, KS } from './tel_road.js?007f6083';
+import { fillRect } from './exact.js?876d625d';
+import { L, MID, MID2, R2, HALF, SOUTH, KN, KS } from './tel_road.js?876d625d';
 
 const YEL = ['C4982C', 'BA8E2A', 'C89F38', 'B4882A'], OCHRE = ['B08A3C', 'A88238', 'BC9648', '9E7C3A', 'B4A078'], SOOT = ['3A3834', '44413C', '34322E', '5A564E'], BLK = ['2B2B2B', '343332', '262626', '3A3836'], GREEN = ['5E7E34', '6E8E3C', '4E6C2C', '7E9A46', '88A44E'], BALL = ['4E6A2E', '5E7A36', '6C8640', '7E9448'], DRY = ['8A6E4E', '9A7E5A', '7A6246'], RED = ['9C5046', '94493F', 'A2584C', '8C463E'], PAVE = ['757065', '7C776B', '6D695F', '827D71'], SAND = ['A88C6C', 'B09474', '9E8464'];
 

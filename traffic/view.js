@@ -1,12 +1,12 @@
 // Shows the traffic. Playing together the server says where everybody is; alone (or while the line is down) the same simulation runs here. Both arrive as the same message, see near() in sim.js.
 // Every vehicle is a record like the parked ones (drive.js): one can walk up to it, get in, or run into it. From that moment it is `ours` and moves like any other vehicle, until the simulation takes it back.
 import * as THREE from 'three';
-import { FIRST, FLAGS, FLEET, KINDS, makeNet, makeTraffic, SLOTS } from './sim.js?007f6083';
-import { drivable, lampsOf, MODELS, underneath } from '../vehicles.js?007f6083';
-import { ride, seatFrame } from '../riding.js?007f6083';
-import { modelOf } from '../seats.js?007f6083';
-import { posture } from '../tumble.js?007f6083';
-import { makeLights, shining } from './lights.js?007f6083';
+import { FIRST, FLAGS, FLEET, KINDS, makeNet, makeTraffic, SLOTS } from './sim.js?876d625d';
+import { drivable, lampsOf, MODELS, underneath } from '../vehicles.js?876d625d';
+import { ride, seatFrame } from '../riding.js?876d625d';
+import { modelOf } from '../seats.js?876d625d';
+import { posture } from '../tumble.js?876d625d';
+import { makeLights, shining } from './lights.js?876d625d';
 
 const STEP = 75, FINE = 15, KEEP = 19, MIDDLE = 45, FAR = 330, CREW = 40, SILENT = 2500; // ms; up to where the finest, the middle and the last version of a vehicle is shown, and people as real figures (m)
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), some = (l, u) => l[Math.floor(u * l.length) % l.length];

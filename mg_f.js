@@ -1,9 +1,9 @@
 // MG Nagar road, north side, west part: from x = 60 west to the junction at x = -236 (stops 836 to 862, November 2025).
 // Positions were measured from two Street View cameras each where two see the same corner. See surendra_a.js for how to read it.
-import { line, fillRect } from './exact.js?007f6083';
-import { makeView } from './trace.js?007f6083';
-import { board, patch, dot, figure } from './surendra_a.js?007f6083';
-import { kit } from './surendra_e.js?007f6083';
+import { line, fillRect } from './exact.js?876d625d';
+import { makeView } from './trace.js?876d625d';
+import { board, patch, dot, figure } from './surendra_a.js?876d625d';
+import { kit } from './surendra_e.js?876d625d';
 
 const CAM = { 835: [21.1667244, 79.0458115], 836: [21.1667331, 79.0456168], 837: [21.166737, 79.0455179], 838: [21.166747, 79.0454206], 839: [21.1667611, 79.0452655], 840: [21.166759, 79.0451661], 841: [21.1667615, 79.0450698], 842: [21.1667658, 79.0449702], 843: [21.1667687, 79.0448728], 844: [21.1667698, 79.044776], 845: [21.1667735, 79.0446772], 846: [21.1667959, 79.0445317], 847: [21.1668007, 79.0443432], 848: [21.1668000, 79.0442509], 849: [21.1667962, 79.0441509], 850: [21.1667874, 79.0440542], 851: [21.1667507, 79.043866], 852: [21.1667340, 79.0437601], 853: [21.1666883, 79.0436759], 854: [21.1666275, 79.0435989], 855: [21.1665943, 79.0435111], 856: [21.1665289, 79.0433285], 857: [21.1664880, 79.043244], 858: [21.1664485, 79.0431569], 859: [21.1664059, 79.0430795], 860: [21.1663654, 79.0429875], 861: [21.1662507, 79.0428304], 862: [21.1662206, 79.0428232] }; // 848: Google has it 4.7 m too far north, corrected
 const K = '1F1F21', LEAF = ['6F8A3C', '5E7A34', '86A04A', '4F6A2E'], DARK = ['4F6E30', '5E7E38', '3F5A28', '6E8E44'], NEEM = ['6E9A3E', '86B24E', '5A8434', '9CC45E', '4A7030'], MANGO = ['3E6428', '4E7A32', '5E8C3C', '78A04A', '2E5020'], BUSH = ['4E7A30', '64943C', '7CAC4C', '3E6428'], BRICK = ['A4705A', 'AE7E66', '986450', 'B68E7A', 'AA7A62'];

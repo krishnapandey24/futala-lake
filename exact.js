@@ -151,7 +151,7 @@ flag(c, u, z, d, h = 1.1, w = .5, lean = .15) { const t = z + h + .9, at = k => 
           return v.solid([[0, -.78], [3.85 + long, -.78], [3.85 + long, .78], [0, .78]]);
         },
         /** what you cannot walk through: outline in [u, d] */
-        solid(pts) { solids.push(pts.map(p => { const q = xy(...p); return [q[0], -q[1]]; })); return f; },
+        solid(pts) { if (pts.length > 2) solids.push(pts.map(p => { const q = xy(...p); return [q[0], -q[1]]; })); return f; },
         block: (u0, u1, d0, d1) => f.solid([[u0, d0], [u1, d0], [u1, d1], [u0, d1]]),
         post(u, d) { const q = xy(u, d); posts.push([q[0], -q[1]]); return f; },
         /** a low step you can walk on (15 cm) */

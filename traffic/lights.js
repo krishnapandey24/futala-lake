@@ -1,6 +1,6 @@
 // Traffic signals: a post on the left of every arm with three lamps and the seconds that are left, over large roads a second head on an arm, and the white line to stop at.
 import * as THREE from 'three';
-import { light } from './sim.js?007f6083';
+import { light } from './sim.js?876d625d';
 
 /** Something that shines by itself: neither sun nor shadow changes it. map: its shape in white; digits: ten figures side by side, the attribute `digit` picks one */
 export const shining = ({ map = null, add = false, digits = false } = {}) => new THREE.ShaderMaterial({ uniforms: { map: { value: map } }, transparent: !!map, depthWrite: !map, side: THREE.DoubleSide, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending,

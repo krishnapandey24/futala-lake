@@ -1,9 +1,9 @@
 // Telankhedi Hanuman temple (Shri Sankat Mochan Bade Hanuman Mandir) on the hill beside Futala Road: gate, covered marble stairs, terrace with two pavilions, red stair hall with the shrine, roofs and the halls behind.
 // Built by hand from visitors' public photos (gate, stairs, hall, roof), one visitor's 360 degree picture and the satellite view (outlines, 9 cm a pixel). Everything stands in map metres:
 // the front A has u = metres east, d = -metres north, z = height above the game's zero. Parts nobody photographed are plain walls.
-import { fillRect, line } from './exact.js?007f6083';
-import { board } from './surendra_a.js?007f6083';
-import { kit } from './surendra_e.js?007f6083';
+import { fillRect, line } from './exact.js?876d625d';
+import { board } from './surendra_a.js?876d625d';
+import { kit } from './surendra_e.js?876d625d';
 
 export const GATE = { x: 444.6, y: 763, turn: -4, z: 2.85, size: .61 }, P = 10.55, U = 13; // foot of the gate (middle of its front, measured in three Street View pictures: 4.2 m wide, 4.5 m high), height of the terrace and of the upper floor
 const RED = 'BE3426', DEEP = '8E2430', MAROON = '7E2A2E', ORANGE = 'D8764A', WHITE = 'E9E6DE', MARBLE = 'D9D9D4', CREAM = 'DCC98E', GOLD = 'C9A040', K = '1E1E20', GREEN = '2E4A40', PINK = 'BE7F78', TIN = '8C9092', PEEPAL = ['5E8A34', '6E9C3C', '7FAE48', '4C7429', '8DBA52'], FLAGS = ['E0662A', 'D8B63A', '3F6AB8', '4F9A4A', 'E8E4DC', 'C8452E'], MARI = ['E08A2A', 'E8C23A', 'D8622A'];

@@ -1,7 +1,7 @@
 // Surendragarh lane (galli), its north side from the clinic to the cross street, and the paving. Measured in the photos of 26 December 2026; see surendra_v.js.
-import { board, patch } from './surendra_a.js?007f6083';
-import { kit } from './surendra_e.js?007f6083';
-import { laneKit } from './surendra_v.js?007f6083';
+import { board, patch } from './surendra_a.js?876d625d';
+import { kit } from './surendra_e.js?876d625d';
+import { laneKit } from './surendra_v.js?876d625d';
 
 const K = '1D1D1F', W = 'DDE1E3', LEAF = ['4F6A2E', '5E7A34', '6F8A3C', '3F5A28'], DARK = ['2F4A22', '3F5A28', '4F6A2E', '5E7A34'], DEAD = ['B08A3A', '9A6A3A', '7A5A34', 'C29A4A'];
 

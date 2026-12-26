@@ -1,10 +1,10 @@
 // Katol Road from Friends Colony Square to Gittikhadan Chowk, section b: bank corner to the last bus stop, both sides (stops 1756 to 1789 and 1956 to 1988).
 // Front lines come from the satellite plan (s along the divider, o to its north), everything on them is written in picture coordinates (1280 x 800) of the view that shows it best.
-import { fillRect, line, SERIF } from './exact.js?007f6083';
-import { L, R, HC, at, so, off, beside } from './kat_road.js?007f6083';
-import { CAM } from './kat_cam.js?007f6083';
-import { tools, along } from './wcl_tools.js?007f6083';
-import { makeView, span } from './trace.js?007f6083';
+import { fillRect, line, SERIF } from './exact.js?876d625d';
+import { L, R, HC, at, so, off, beside } from './kat_road.js?876d625d';
+import { CAM } from './kat_cam.js?876d625d';
+import { tools, along } from './wcl_tools.js?876d625d';
+import { makeView, span } from './trace.js?876d625d';
 
 const WHITE = 'E6E3DA', REDP = 'A8432E', RINGS = [[0, .42, WHITE], [.42, .82, REDP], [.82, 1.25, WHITE]], IRON = '26282B', RUST = '6A4A38', STEEL = 'A9AEB0', TIN = 'B4B4AE', TYRE = '1E1E20', DARK = '1C1D20', EARTH = ['877967', '8C7E6B', '827462', '91836F'], RUBBLE = ['8E8880', 'A09A90', '7A746C', '99908A', '6E6862'], CEMENT = ['A39F95', 'ADA99F', '99958B'];
 const NET = '2E7A5A', PACK = ['#d8a02e', '#c8402e', '#3a7ab0', '#4a9a4e', '#e0d8c4', '#e07a2e', '#8a2a4a', '#e8c84a'], CLOTHES = ['4A6A9A', 'C8C4BC', 'A83A3A', 'D8A83A', '2A2C38', '6A9A7A', 'B87A9A'];

@@ -1,10 +1,10 @@
 // Katol Road from Friends Colony Square to Gittikhadan Chowk, section A (s 24 to 640): both sides, measured in Street View of March 2026.
 // Places are written as s (metres along the divider, eastwards) and o (metres north of it); P(stop, o, s0, s1) is a wall line whose parts are written in picture coordinates (1280 x 800).
-import { fillRect, line, SERIF } from './exact.js?007f6083';
-import { L, R, HC, at, off, beside } from './kat_road.js?007f6083';
-import { CAM } from './kat_cam.js?007f6083';
-import { tools } from './wcl_tools.js?007f6083';
-import { makeView, span, wire } from './trace.js?007f6083';
+import { fillRect, line, SERIF } from './exact.js?876d625d';
+import { L, R, HC, at, off, beside } from './kat_road.js?876d625d';
+import { CAM } from './kat_cam.js?876d625d';
+import { tools } from './wcl_tools.js?876d625d';
+import { makeView, span, wire } from './trace.js?876d625d';
 
 const RUST = '5A3E32', IRON = '2A2826', STEEL = 'A6AAAB', CREAM = 'E6DCC2', CONC = '9A958A', TIN = '9EA2A2', PLANK = '7A5E44', WHITE = 'E9E6DC', DARK = '1C1D20', TARP = '2E8A66';
 const EARTH = ['BCA68A', 'C4AE92', 'B49E82', 'CAB69A'], RUBBLE = ['8E8880', 'A09A90', '7A746C', '99908A'], GOODS = ['C8402E', '3A7AB0', 'D8A02E', '4A9A4E', 'E0D8C4', '8A2A4A', 'E07A2E'];

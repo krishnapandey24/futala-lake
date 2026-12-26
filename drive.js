@@ -1,8 +1,8 @@
 // Getting into the parked vehicles and driving them. A vehicle's nose points along its own +x, up is +y, its right side is +z.
 import * as THREE from 'three';
-import { eyeAt, modelOf, seatAt } from './seats.js?007f6083';
-import { engineOf } from './engines.js?007f6083';
-import { fresh, G, inertiaOf, massOf, move as roll_, springs } from './motion.js?007f6083';
+import { eyeAt, modelOf, seatAt } from './seats.js?876d625d';
+import { engineOf } from './engines.js?876d625d';
+import { fresh, G, inertiaOf, massOf, move as roll_, springs } from './motion.js?876d625d';
 
 // size: half length, half width; base: between the wheels; top speed in m/s; acc, brake in m/s2; lock: steering in radians; seat: x, y, z of the driver (who sits on the right in India); eye: the first-person view, over the bonnet while the car windows are solid; cam: distance and height of the camera; rear: driven at the back; tall: height of the middle of the weight; soft: how much it leans on its springs
 const CAR = { name: 'car', size: [1.95, .84], base: 2.45, top: 44, acc: 3.4, brake: 8.5, back: 6, lock: .62, grip: 7.5, seat: [-.1, .62, .36], eye: [.85, 1.3, 0], cam: [6, 1.55] };

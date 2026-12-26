@@ -1,17 +1,17 @@
 // Playing together: joins the server's world to the game. Who is here, where they are, and who sits in which vehicle. Without a server none of this does anything, and the game is played alone.
 import * as THREE from 'three';
-import { SERVER } from './config.js?007f6083';
-import { player, again } from './login.js?007f6083';
-import { grant, may, REFUSED, words } from './rights.js?007f6083';
-import { MOVING, PUSHED } from './protocol.js?007f6083';
-import { FIRST } from './traffic/sim.js?007f6083';
-import { connect } from './client.js?007f6083';
-import { makeTrack } from './track.js?007f6083';
-import { makeAvatars } from './avatar.js?007f6083';
-import { modelOf, seatAt, seatsOf } from './seats.js?007f6083';
+import { SERVER } from './config.js?876d625d';
+import { player, again } from './login.js?876d625d';
+import { grant, may, REFUSED, words } from './rights.js?876d625d';
+import { MOVING, PUSHED } from './protocol.js?876d625d';
+import { FIRST } from './traffic/sim.js?876d625d';
+import { connect } from './client.js?876d625d';
+import { makeTrack } from './track.js?876d625d';
+import { makeAvatars } from './avatar.js?876d625d';
+import { modelOf, seatAt, seatsOf } from './seats.js?876d625d';
 const r2 = v => Math.round(v * 100) / 100, r3 = v => Math.round(v * 1000) / 1000, FAST = 80; // m/s: quicker than anything here moves, so it was a jump
 
-/** g: scene, camera, me, drive, heli, say, wear, spread, mode() → 'w' or 'f', face(), yaw(), pitch(), away(), horn(), third() */
+/** g: scene, camera, me, drive, heli, say, wear, spread, mode() → 'w' or 'f', face(), yaw(), pitch(), away(), horn(), third(), stays(): where one stands while one watches somebody */
 export function makeTogether(g) {
   const { drive, heli, me } = g, all = drive.all, folk = new Map(), avatars = makeAvatars(g), $ = id => document.getElementById(id); let net = null, id = null, state = 'alone', asked = null, was = null, jump = 0, sent = null, stamp = performance.now(), listed = '', due = 0; all.forEach((o, i) => { o.id = i; });
   const H = { heli: true, who: [null], track: makeTrack([3]) }, flow = g.flow, find = v => v === 'heli' ? H : v >= FIRST ? flow?.cars[v - FIRST] : all[v], num = o => o === H ? 'heli' : o.id, model = o => o === H ? 'heli' : modelOf(o), mine = () => heli.on() ? H : drive.current(), poseNow = o => (o === H ? heli.pose() : drive.where(o)).map(r3);
@@ -19,8 +19,8 @@ export function makeTogether(g) {
   const names = (o, but) => (o.who || []).filter(w => w && w !== but), others = o => names(o, id).length > 0, full = o => names(o, id).length >= (o === H ? 1 : seatsOf(o));
 
   function read() { // where I am, for the others
-    const o = mine(), at = o ? 's' : g.mode(), p = [r2(me.x), r2(me.y - (at === 'f' ? 1.62 : 0)), r2(me.z)], t = performance.now(); if (sent && Math.hypot(p[0] - sent.p[0], p[1] - sent.p[1], p[2] - sent.p[2]) > 4 + FAST * (stamp - sent.k) / 1000) jump++; sent = { p, k: stamp };
-    const s = { k: Math.round(stamp * 10) / 10, j: jump, m: at, p, f: r2(at === 'f' ? g.yaw() : g.face()), l: [r2(g.yaw()), r2(g.pitch())] }; if (g.away() || t - stamp > 700) { s.a = 1; s.k = Math.round(t); } // no pictures: the window is hidden or the map is open
+    const o = mine(), at = o ? 's' : g.mode(), q = g.stays?.(), p = q ? q.p.map(r2) : [r2(me.x), r2(me.y - (at === 'f' ? 1.62 : 0)), r2(me.z)], t = performance.now(); if (sent && Math.hypot(p[0] - sent.p[0], p[1] - sent.p[1], p[2] - sent.p[2]) > 4 + FAST * (stamp - sent.k) / 1000) jump++; sent = { p, k: stamp };
+    const s = { k: Math.round(stamp * 10) / 10, j: jump, m: at, p, f: r2(at === 'f' ? g.yaw() : g.face()), l: q ? [r2(q.yaw), r2(q.pitch)] : [r2(g.yaw()), r2(g.pitch())] }; if (g.away() || t - stamp > 700) { s.a = 1; s.k = Math.round(t); } // no pictures: the window is hidden or the map is open
     if (g.fall?.() >= 0) { s.d = r2(g.fall()); s.f = r2(g.falling()); } const b = drive.told().filter(q => !q.who?.[0] || q.who[0] === id).slice(0, PUSHED); if (b.length) s.b = b.map(q => [q.id, modelOf(q), ...drive.where(q).slice(0, 6).map(r3)]);
     if (o && (o === H || drive.seat() === 0)) { s.c = poseNow(o); if (s.a) s.c[7] = 0; if (g.horn() && o !== H) s.h = 1; } return s;
   }
@@ -91,6 +91,9 @@ export function makeTogether(g) {
     },
     /** The line at the bottom beside a vehicle */
     offer(o) { const l = names(o, id), n = seatsOf(o); if (!l.length) return o.k.bike ? `E: ride the ${o.k.name}` : `E: drive the ${o.k.name}`; if (full(o)) return `${o.k.name}: every seat is taken`; const who = o.who[0]; return who ? `E: ride along with ${who} (${n - l.length} of ${n} seats free)` : `E: drive the ${o.k.name}, ${l.join(' and ')} ${l.length > 1 ? 'are' : 'is'} inside`; },
+    /** For one who looks over somebody's shoulder (watch.js): the server then sends the traffic there; and where that player is in this picture, o: the vehicle */
+    watch(q) { if (link()) net.say({ t: 'watch', id: q }); },
+    where(q, now) { const p = folk.get(q); if (!p?.s) return null; for (const o of drive.held()) if (o.mesh && (o.who || []).includes(q)) return { o, x: o.x, y: o.mesh.position.y, z: o.z }; const d = p.track.at(now); return d && { x: d[0], y: d[1], z: d[2], face: d[3] }; },
     key: o => o && (o.who || []).join(), riders: o => names(o, id).length,
     /** For the map */
     people: () => [...folk.values()].filter(p => p.s).map(p => { const c = [...drive.held(), H].find(o => o.who?.[0] === p.id && p.s.c); return { id: p.id, col: p.col, x: c ? p.s.c[0] : p.s.p[0], z: c ? p.s.c[2] : p.s.p[2] }; }),

@@ -30,7 +30,7 @@ export const COLOURS = ['#2f5d8a', '#b5472f', '#3f7d4e', '#c08a2b', '#7a4a86', '
 // The traffic (web/traffic/): its vehicles have numbers from 10000 on and are sat in and pushed like all others. The server drives them for everybody
 // v {k: the server's clock in ms, l: seven numbers for each vehicle nearby, see near() in sim.js} · sig {l: places of the traffic signals [[x, z], …]}, also in welcome
 // Each player is told of as {id, col, look: the body, if one was chosen, gone, s}; welcome has col and look of one's own
-// Browser to server: hello {ver, token, world} · s (where I am, below) · sit {v, m, c} · swap · leave {c} · race {do: 'open' (to: which finish), 'join', 'start' or 'out'}
+// Browser to server: hello {ver, token, world} · s (where I am, below) · sit {v, m, c} · swap · leave {c} · race {do: 'open' (to: which finish), 'join', 'start' or 'out'} · watch {id: whom I am looking at, or null}
 // Server to browser: welcome {.., can: rights, race: as below and at: where I was} · can {can} when they change · join · left · gone · back · u (where the others are) · seats {v, m, who, n, c} · no {why} · bye {why}
 //    race {phase: 'none', 'open' (who comes along?), 'run' or 'over', by, to, ms, left, l: [[name, 'in', 'done' or 'out', ms], …]} (rules.js) · put {p} a racer goes back to there, without p to the start · home {l} parked vehicles that stand where they belong again
 // s: k time in ms, j jump number (a new one: appear there, do not slide), m mode (w walk, f fly, s in or on something), p feet [x, y, z], f direction of the body, l [yaw, pitch] of the view, a 1 when away

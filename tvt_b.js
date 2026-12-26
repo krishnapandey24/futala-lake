@@ -1,9 +1,9 @@
 // From the headquarters of Western Coalfields to TV Tower Square, section b: bend and houses (stops 1542 to 1563, s 512 to 778). July 2022 up to stop 1546, November 2025 from 1547 on.
 // Places come from the pictures: V(stop) is the camera of a stop, F(stop, x, y) a point of the ground, X(stop, x, stop, x) the crossing of two sight lines, W(stop, p, q) the wall from p to q in the coordinates of that picture. Heights are above the road at the camera.
-import { fillRect, line } from './exact.js?007f6083';
-import { L, R, HC, CAM, at, so, off, beside } from './tvt_road.js?007f6083';
-import { tools } from './wcl_tools.js?007f6083';
-import { makeView } from './trace.js?007f6083';
+import { fillRect, line } from './exact.js?876d625d';
+import { L, R, HC, CAM, at, so, off, beside } from './tvt_road.js?876d625d';
+import { tools } from './wcl_tools.js?876d625d';
+import { makeView } from './trace.js?876d625d';
 
 const HEAD = { 1542: 204, 1543: 200, 1544: 200, 1545: 197, 1546: 196, 1547: 195, 1548: 195, 1549: 194, 1550: 191, 1551: 190, 1552: 186, 1553: 183, 1554: 180, 1555: 177, 1556: 176, 1557: 176, 1558: 176, 1559: 176, 1560: 176, 1561: 176, 1562: 176, 1563: 176, 1564: 173 };
 const EXTRA = { '1543a': 235, '1543b': 130, '1544a': 235, '1545a': 232, '1546b': 231, '1547a': 160, '1547b': 222, '1549a': 225, '1550a': 140, '1552a': 218, '1553a': 215, '1554a': 138, '1555a': 215, '1557a': 215, '1557b': 138, '1558a': 138, '1558b': 215, '1559a': 218, '1559b': 138, '1560a': 218, '1560b': 138, '1561a': 218, '1562a': 218, '1562b': 138, '1563a': 215, '1563b': 138, '1553r': 318, '1555r': 318, '1556r': 35, '1542w': 294, '1546w': 286, '1550w': 281, '1554w': 270, '1558w': 266, '1562w': 266 };

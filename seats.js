@@ -1,5 +1,5 @@
 // Where everybody sits. How many seats a model has is in protocol.js, because the server must know it too.
-import { SEATS } from './protocol.js?007f6083';
+import { SEATS } from './protocol.js?876d625d';
 export const modelOf = o => o.real ? o.real.m.file : o.kind.replace(/[A-Z]$/, '');
 export const seatsOf = o => SEATS[modelOf(o)] ?? 1;
 // middle of the hips, measured on the models: x to the front, y up. rows: [x, y, how far to the side the outer two sit, how many]

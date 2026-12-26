@@ -1,8 +1,8 @@
 // Katol Road from Friends Colony Square to Gittikhadan Chowk: what runs along the whole road. Tarmac, earth beside it, the divider with its kerbs, paving, weeds, lamps, signs and the three phone masts that stand in it, all painted lines, zebra crossings and rumble bars.
 // Places from the satellite picture laid straight along the road, heights from Street View. s: metres along the middle of the divider (kat_road.js), o: metres to its NORTH; the ways of wcl_tools.js count to the right, so o changes its sign there.
-import { fillRect } from './exact.js?007f6083';
-import { L, R, BASE, MEDIAN, at, so } from './kat_road.js?007f6083';
-import { along } from './wcl_tools.js?007f6083';
+import { fillRect } from './exact.js?876d625d';
+import { L, R, BASE, MEDIAN, at, so } from './kat_road.js?876d625d';
+import { along } from './wcl_tools.js?876d625d';
 
 const TAR = ['595E66', '5D626A', '555A62', '5B6067'], EAST = ['62676E', '666B72', '5E636A'], EDGE = ['6F7173', '747576', '6A6C6F'], EARTH = ['8F7F6B', '96866F', '877865', '9C8C76'], FADE = ['CFCCC2', 'C6C3B9', 'BDBAB0', 'D4D1C8'], WORN = ['A5A29A', '9C9992', 'AEABA2'];
 const OCHRE = ['B5903F', 'A9853A', 'BF9A4C', 'A08044', 'B8A27A'], SOOT = ['34322F', '3E3B37', '2E2C2A', '4A4640'], GREEN = ['6E8038', '7C8C42', '5E7030', '8A9850'], HAY = ['9A8E5A', 'A89A68', '8A8050'], PAVED = ['8A7A68', '917F6B', '807161', '978673'], STEEL = '8B9092';

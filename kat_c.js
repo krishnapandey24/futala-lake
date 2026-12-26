@@ -1,10 +1,10 @@
 // Katol Road from Friends Colony Square to Gittikhadan Chowk, section C: Gittikhadan market and chowk, both sides (stops 1788 to 1820 and 1986 to 2020, November 2025).
 // Front lines come from points seen in two or three pictures: G(view, [s, o], [s, o]) is a wall between two such points, left and right as seen from the road; everything on it is written in picture coordinates (1280 x 800). S(s, o) is a thing standing on the ground there.
-import { fillRect, line, SERIF } from './exact.js?007f6083';
-import { L, R, HC, at, beside } from './kat_road.js?007f6083';
-import { CAM } from './kat_cam.js?007f6083';
-import { tools } from './wcl_tools.js?007f6083';
-import { makeView, span, POLES } from './trace.js?007f6083';
+import { fillRect, line, SERIF } from './exact.js?876d625d';
+import { L, R, HC, at, beside } from './kat_road.js?876d625d';
+import { CAM } from './kat_cam.js?876d625d';
+import { tools } from './wcl_tools.js?876d625d';
+import { makeView, span, POLES } from './trace.js?876d625d';
 
 /** red or coloured goods three-wheeler in a frame: rear axle at (u, d), nose along the turned u, bed open or with high sides (cage) */
 const makeApe = f => (u, d, c, a, { load, cage, bed = c } = {}) => { const q = f.turned(u, d, a), W = .7, D = '2A2A2C'; q.box('plain', D, .1, 2.9, .34, .44, -.3, .3);

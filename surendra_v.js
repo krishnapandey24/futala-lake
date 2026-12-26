@@ -1,8 +1,8 @@
 // Surendragarh lane (galli) from the main street at 21.16978, 79.04850 west to the cross street, its south side and the house at its far end.
 // Street View never went in here. Everything was measured in photos taken on foot on 26 December 2026 (recorder/matching/README.md tells how):
 // at([east, north], [east, north]) is a wall between two measured corners, left to right as seen from the lane; the rest is in metres along it.
-import { board, patch } from './surendra_a.js?007f6083';
-import { kit } from './surendra_e.js?007f6083';
+import { board, patch } from './surendra_a.js?876d625d';
+import { kit } from './surendra_e.js?876d625d';
 
 const K = '1D1D1F', W = 'DDE1E3', LEAF = ['4F6A2E', '5E7A34', '6F8A3C', '3F5A28'], DRY = ['7A3A26', '8E4A2C', '5E3422', 'A8623A', '6A5A34'];
 /** what both sides of the lane use */

@@ -1,77 +1,78 @@
-import { makePeople } from './people.js?007f6083';
+import { makePeople } from './people.js?876d625d';
 import * as THREE from 'three';
-import { player, ready as readyText } from './login.js?007f6083';
-import { makeBody } from './avatar.js?007f6083';
-import { loadCast, makeActors } from './characters.js?007f6083';
-import { makeTogether } from './together.js?007f6083';
+import { player, ready as readyText } from './login.js?876d625d';
+import { makeBody } from './avatar.js?876d625d';
+import { loadCast, makeActors } from './characters.js?876d625d';
+import { makeTogether } from './together.js?876d625d';
 import { Sky } from './vendor/Sky.js';
-import { makeMap } from './map.js?007f6083';
-import { makeRaces } from './race.js?007f6083';
-import { START } from './rules.js?007f6083';
-import { loadScene, loadFile } from './unpack.js?007f6083';
-import { bake, surface } from './look.js?007f6083';
-import { makeDrive, kindOf } from './drive.js?007f6083';
-import { makeFlow } from './traffic/view.js?007f6083';
-import { makeEffects } from './effects.js?007f6083';
-import { makeTumble } from './tumble.js?007f6083';
-import { loadVehicles, refine, choose, drivable, underneath, onlyShadow } from './vehicles.js?007f6083';
-import { makeSound } from './sound.js?007f6083';
-import { makeHeli, landmark } from './heli.js?007f6083';
-import { may, onRights, REFUSED } from './rights.js?007f6083';
-import { makeGnat } from './gnat.js?007f6083';
-import { makeView, remembered } from './firstperson.js?007f6083';
-import { step as show, bytes, breathe, done, fail } from './loading.js?007f6083';
-import { makePlaces } from './exact.js?007f6083';
-import { friendsColony } from './friendscolony.js?007f6083';
-import { surendraA } from './surendra_a.js?007f6083';
-import { surendraB } from './surendra_b.js?007f6083';
-import { surendraC, surendraD, surendraWires } from './surendra_c.js?007f6083';
-import { surendraE, surendraF } from './surendra_e.js?007f6083';
-import { surendraG } from './surendra_g.js?007f6083';
-import { surendraH } from './surendra_h.js?007f6083';
-import { surendraP } from './surendra_p.js?007f6083';
-import { surendraQ } from './surendra_q.js?007f6083';
-import { surendraR } from './surendra_r.js?007f6083';
-import { surendraS } from './surendra_s.js?007f6083';
-import { surendraT } from './surendra_t.js?007f6083';
-import { surendraU } from './surendra_u.js?007f6083';
-import { surendraV } from './surendra_v.js?007f6083';
-import { surendraW } from './surendra_w.js?007f6083';
-import { mgA } from './mg_a.js?007f6083';
-import { mgB } from './mg_b.js?007f6083';
-import { mgC } from './mg_c.js?007f6083';
-import { mgD } from './mg_d.js?007f6083';
-import { mgE } from './mg_e.js?007f6083';
-import { mgF } from './mg_f.js?007f6083';
-import { semAL, semAR } from './sem_a.js?007f6083';
-import { semBL, semBR } from './sem_b.js?007f6083';
-import { semCL, semCR } from './sem_c.js?007f6083';
-import { semDL, semDR } from './sem_d.js?007f6083';
-import { semEL, semER } from './sem_e.js?007f6083';
-import { semFL, semFR } from './sem_f.js?007f6083';
-import { telGate, telSteps, telHall, telRear } from './tel_temple.js?007f6083';
-import { telMid } from './tel_m.js?007f6083';
-import { telAL, telAR } from './tel_a.js?007f6083';
-import { telBL, telBR } from './tel_b.js?007f6083';
-import { telCL, telCR } from './tel_c.js?007f6083';
-import { telDL } from './tel_d.js?007f6083';
-import { telER } from './tel_e.js?007f6083';
-import { wclMid } from './wcl_m.js?007f6083';
-import { wclAL, wclAR } from './wcl_a.js?007f6083';
-import { wclBL, wclBR } from './wcl_b.js?007f6083';
-import { wclCL, wclCR } from './wcl_c.js?007f6083';
-import { tvtMid } from './tvt_m.js?007f6083';
-import { tvtAL, tvtAR } from './tvt_a.js?007f6083';
-import { tvtBL, tvtBR } from './tvt_b.js?007f6083';
-import { tvtCL, tvtCR } from './tvt_c.js?007f6083';
-import { katMid } from './kat_m.js?007f6083';
-import { katAL, katAR } from './kat_a.js?007f6083';
-import { katBL, katBR } from './kat_b.js?007f6083';
-import { katCL, katCR } from './kat_c.js?007f6083';
-import { surendraN, surendraO } from './surendra_n.js?007f6083';
-import { farPieces, sendAhead } from './far.js?007f6083';
-import { makeLean } from './lean.js?007f6083';
-import { makeHidden } from './hidden.js?007f6083';
+import { makeMap } from './map.js?876d625d';
+import { makeRaces } from './race.js?876d625d';
+import { START } from './rules.js?876d625d';
+import { loadScene, loadFile } from './unpack.js?876d625d';
+import { bake, surface } from './look.js?876d625d';
+import { makeDrive, kindOf } from './drive.js?876d625d';
+import { makeFlow } from './traffic/view.js?876d625d';
+import { makeWatch } from './watch.js?876d625d';
+import { makeEffects } from './effects.js?876d625d';
+import { makeTumble } from './tumble.js?876d625d';
+import { loadVehicles, refine, choose, drivable, underneath, onlyShadow } from './vehicles.js?876d625d';
+import { makeSound } from './sound.js?876d625d';
+import { makeHeli, landmark } from './heli.js?876d625d';
+import { may, onRights, REFUSED } from './rights.js?876d625d';
+import { makeGnat } from './gnat.js?876d625d';
+import { makeView, remembered } from './firstperson.js?876d625d';
+import { step as show, bytes, breathe, done, fail } from './loading.js?876d625d';
+import { makePlaces } from './exact.js?876d625d';
+import { friendsColony } from './friendscolony.js?876d625d';
+import { surendraA } from './surendra_a.js?876d625d';
+import { surendraB } from './surendra_b.js?876d625d';
+import { surendraC, surendraD, surendraWires } from './surendra_c.js?876d625d';
+import { surendraE, surendraF } from './surendra_e.js?876d625d';
+import { surendraG } from './surendra_g.js?876d625d';
+import { surendraH } from './surendra_h.js?876d625d';
+import { surendraP } from './surendra_p.js?876d625d';
+import { surendraQ } from './surendra_q.js?876d625d';
+import { surendraR } from './surendra_r.js?876d625d';
+import { surendraS } from './surendra_s.js?876d625d';
+import { surendraT } from './surendra_t.js?876d625d';
+import { surendraU } from './surendra_u.js?876d625d';
+import { surendraV } from './surendra_v.js?876d625d';
+import { surendraW } from './surendra_w.js?876d625d';
+import { mgA } from './mg_a.js?876d625d';
+import { mgB } from './mg_b.js?876d625d';
+import { mgC } from './mg_c.js?876d625d';
+import { mgD } from './mg_d.js?876d625d';
+import { mgE } from './mg_e.js?876d625d';
+import { mgF } from './mg_f.js?876d625d';
+import { semAL, semAR } from './sem_a.js?876d625d';
+import { semBL, semBR } from './sem_b.js?876d625d';
+import { semCL, semCR } from './sem_c.js?876d625d';
+import { semDL, semDR } from './sem_d.js?876d625d';
+import { semEL, semER } from './sem_e.js?876d625d';
+import { semFL, semFR } from './sem_f.js?876d625d';
+import { telGate, telSteps, telHall, telRear } from './tel_temple.js?876d625d';
+import { telMid } from './tel_m.js?876d625d';
+import { telAL, telAR } from './tel_a.js?876d625d';
+import { telBL, telBR } from './tel_b.js?876d625d';
+import { telCL, telCR } from './tel_c.js?876d625d';
+import { telDL } from './tel_d.js?876d625d';
+import { telER } from './tel_e.js?876d625d';
+import { wclMid } from './wcl_m.js?876d625d';
+import { wclAL, wclAR } from './wcl_a.js?876d625d';
+import { wclBL, wclBR } from './wcl_b.js?876d625d';
+import { wclCL, wclCR } from './wcl_c.js?876d625d';
+import { tvtMid } from './tvt_m.js?876d625d';
+import { tvtAL, tvtAR } from './tvt_a.js?876d625d';
+import { tvtBL, tvtBR } from './tvt_b.js?876d625d';
+import { tvtCL, tvtCR } from './tvt_c.js?876d625d';
+import { katMid } from './kat_m.js?876d625d';
+import { katAL, katAR } from './kat_a.js?876d625d';
+import { katBL, katBR } from './kat_b.js?876d625d';
+import { katCL, katCR } from './kat_c.js?876d625d';
+import { surendraN, surendraO } from './surendra_n.js?876d625d';
+import { farPieces, sendAhead } from './far.js?876d625d';
+import { makeLean } from './lean.js?876d625d';
+import { makeHidden } from './hidden.js?876d625d';
 
 const $ = id => document.getElementById(id), msg = $('msg');
 const R = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
@@ -426,7 +427,7 @@ function flyStep(dt) {
   body.visible = false; camera.position.copy(me); camera.lookAt(me.x - Math.sin(yaw) * cp, me.y + Math.sin(pitch), me.z - Math.cos(yaw) * cp);
 }
 let lookedAt = 0; // when the mouse last moved
-let team = null, races = null; // the others, when playing together; the race
+let team = null, races = null, watch = null; // the others, when playing together; the race; looking over somebody's shoulder
 const fx = makeEffects({ scene, camera, level, sunset: () => sunset });
 const tumble = makeTumble({ me, body, camera, level, push, crossed, keepIn, gap, free, say: t => say(t), shove: (p, every) => drive.shove(p, every), walled, yaw: a => a === undefined ? yaw : yaw = a, pitch: a => a === undefined ? pitch : pitch = a, wall: (x, z) => (grid.get(key(x, z)) || []).some(o => { if (!o.tall) return false; const q = nearest(o, x, z); return Math.hypot(x - q[0], z - q[1]) < .3; }), up: f => { face = f; speed = 0; vel.set(0, 0, 0); camD = 3.4; } });
 const clearOff = l => l.forEach(([k, o]) => { const c = grid.get(k), i = c.indexOf(o); if (i >= 0) c.splice(i, 1); }); let flow = null;
@@ -478,11 +479,11 @@ function jumpTo(x, z) { // walking: the nearest open ground; flying: the same he
   shownX = 1e9; dirty = true; return Math.hypot(me.x - x, me.z - z);
 }
 const map = makeMap({ signals: { list: () => flow.signals(), change: (x, z, near) => flow.change(x, z, near), set: l => flow.signals(l), streets: () => flow.net.roads }, people: () => team?.people() || [], meta, edge: EDGE, places: PLACES, here: () => ({ x: me.x, z: me.z, yaw }), jump: (x, z) => x === null ? go(z) : jumpTo(x, z), closed: far => { begin(); if (far > 12) say(`You can't walk there, so this is the nearest street (${Math.round(far)} m away).${may('fly') ? ' Press F to fly.' : ''}`); } });
-function openMap() { if (!ready || !player.open) return; if (races.racing()) { say('No map during a race. Find your own way'); return; } team.start(); for (const k in keys) keys[k] = false; playing = false; map.show(); $('start').hidden = true; if (document.pointerLockElement) document.exitPointerLock(); }
+function openMap() { if (!ready || !player.open) return; if (races.racing()) { say('No map during a race. Find your own way'); return; } watch.stop(); team.start(); for (const k in keys) keys[k] = false; playing = false; map.show(); $('start').hidden = true; if (document.pointerLockElement) document.exitPointerLock(); }
 const sound = makeSound({ traffic: () => [...drive.held()].filter(o => o !== drive.current() && o.who?.[0]).concat(flow.near()), me, H, camera, keys, trees: meta.trees, shore: meta.shore, paved, load: f => loadFile('sounds/' + f), playing: () => playing, third: () => third, flying: aloft, airspeed: () => heli.on() ? heli.speed() / 3.6 : vel.length(), heli: () => heli, sunset: () => sunset, phase: () => phase, speed: () => speed, current: () => drive.current(), drive: () => drive.state });
 const WALK = 1.6, RUN = 5.2;
 const typing = e => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName);
-addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || typing(e)) return; if (races.isOpen()) { if (e.code === 'KeyR' || e.code === 'Escape') races.hide(); return; } if (map.isOpen()) { if (e.code === 'KeyM' || e.code === 'Escape') { map.hide(); begin(); } return; } if (e.code === 'KeyM' && !e.repeat) { openMap(); return; } if (e.code === 'KeyR' && !e.repeat) { openRace(); return; } keys[e.code] = true; if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault(); if (e.repeat || !playing) return; if (e.code === 'KeyF') setFly(!fly); if (e.code === 'KeyE' && !fly && !tumble.on() && !races.held()) team.use(); if (e.code === 'KeyC' && !fly && !heli.on()) team.swap(); if (e.code === 'KeyV') swapView(); if (e.code === 'KeyT') { sunset = !sunset; setTime(); } if (/^(Digit[0-9]|KeyG)$/.test(e.code)) { if (races.racing()) say('No jumping during a race'); else go(e.code === 'KeyG' ? 10 : (+e.code.slice(5) + 9) % 10); } if (e.code === 'KeyN') say(sound.toggle() ? 'Sound on' : 'Sound off, N to switch it on'); });
+addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || typing(e)) return; if (races.isOpen()) { if (e.code === 'KeyR' || e.code === 'Escape') races.hide(); return; } if (map.isOpen()) { if (e.code === 'KeyM' || e.code === 'Escape') { map.hide(); begin(); } return; } if (e.code === 'KeyM' && !e.repeat) { openMap(); return; } if (e.code === 'KeyR' && !e.repeat) { openRace(); return; } if (watch.on()) { if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault(); if (e.repeat || !playing) return; const by = { KeyA: -1, ArrowLeft: -1, KeyD: 1, ArrowRight: 1 }[e.code]; if (by) watch.next(by); if (e.code === 'KeyQ') watch.stop(); if (!/^Key[TN]$/.test(e.code)) return; } keys[e.code] = true; if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault(); if (e.repeat || !playing) return; if (e.code === 'KeyQ' && !aloft()) { watch.start(); return; } if (e.code === 'KeyF') setFly(!fly); if (e.code === 'KeyE' && !fly && !tumble.on() && !races.held()) team.use(); if (e.code === 'KeyC' && !fly && !heli.on()) team.swap(); if (e.code === 'KeyV') swapView(); if (e.code === 'KeyT') { sunset = !sunset; setTime(); } if (/^(Digit[0-9]|KeyG)$/.test(e.code)) { if (races.racing()) say('No jumping during a race'); else go(e.code === 'KeyG' ? 10 : (+e.code.slice(5) + 9) % 10); } if (e.code === 'KeyN') say(sound.toggle() ? 'Sound on' : 'Sound off, N to switch it on'); });
 addEventListener('keyup', e => { keys[e.code] = false; }); addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 const el = renderer.domElement; let drag = false;
 const look = e => { lookedAt = performance.now(); yaw -= Math.max(-150, Math.min(150, e.movementX)) * .0023; pitch = Math.max(-1.2, Math.min(1.2, pitch - Math.max(-150, Math.min(150, e.movementY)) * .0021)); };
@@ -497,7 +498,7 @@ const people = makePeople({ driven: (x, z) => flow.driven(x, z), actors, me, lev
   built: (x, z) => { let n = 0; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) if ((grid.get(key(x + i * CELL, z + j * CELL)) || []).some(o => o.tall)) n++; return Math.min(1, n / 16); } });
 let shownX = 1e9, shownZ = 1e9, shownY = 0, ready = false, fps = 60, slow = 0; const v = V3(), eye = V3(), tgt = V3();
 function step(dt) {
-  drive.world(dt); fx.step(dt); if (tumble.on()) { if (aloft()) tumble.stop(); else { tumble.step(dt); going = 0; pov.step(dt); follow(); return; } }
+  drive.world(dt); fx.step(dt); if (watch.on()) { watch.step(dt, clockNow); if (watch.on()) { going = 0; heli.step(dt); pov.step(dt); follow(); return; } } if (tumble.on()) { if (aloft()) tumble.stop(); else { tumble.step(dt); going = 0; pov.step(dt); follow(); return; } }
   if (fly) { flyStep(dt); heli.step(dt); pov.step(dt); follow(); return; }
   if (heli.step(dt)) { pov.step(dt); follow(); return; }
   if (drive.current()) { if (drive.step(dt)) { if (drive.seat()) pov.ride(dt); else pov.step(dt, {}); follow(); return; } if (tumble.on()) { pov.step(dt); follow(); return; } }
@@ -519,26 +520,29 @@ function step(dt) {
   pov.step(dt, { phase, amount: g, run, x: (me.x - ox) / Math.max(dt, 1e-4), z: (me.z - oz) / Math.max(dt, 1e-4), time: clock.value }); follow();
 }
 flow = makeFlow({ scene, camera, sun, actors, me, level, gap, crossed, paint, kindOf, data: net, signals, aloft, plain: f => vehicles.find(o => o.set && o.kind.startsWith(f)).set.i.geometry, post: (x, z, r) => { log = []; disc(x, z, r); const l = log; log = null; return l; }, unpost: clearOff });
-team = makeTogether({ races: () => races, put: p => putRacer(p, 0), flow, fall: () => tumble.at(), falling: () => tumble.face(), scene, camera, actors, me, drive, heli, say, wear: (c, id, look) => { shirt = c; wear(c, id, look); pov.dress(look); }, colour: () => shirt, mode: () => fly ? 'f' : 'w', face: () => face, yaw: () => yaw, pitch: () => pitch, third: () => third, away: () => document.hidden || map.isOpen(), horn: () => playing && !!keys.KeyH && !!drive.current() && !drive.seat(), pause: () => { playing = false; document.exitPointerLock?.(); },
+team = makeTogether({ stays: () => watch?.stays(), races: () => races, put: p => putRacer(p, 0), flow, fall: () => tumble.at(), falling: () => tumble.face(), scene, camera, actors, me, drive, heli, say, wear: (c, id, look) => { shirt = c; wear(c, id, look); pov.dress(look); }, colour: () => shirt, mode: () => fly ? 'f' : 'w', face: () => face, yaw: () => yaw, pitch: () => pitch, third: () => third, away: () => document.hidden || map.isOpen(), horn: () => playing && !!keys.KeyH && !!drive.current() && !drive.seat(), pause: () => { playing = false; document.exitPointerLock?.(); },
   spread: () => { if (fly || heli.on() || drive.current() || Math.hypot(me.x - PLACES[0][0], me.z - PLACES[0][1]) > 1) return; for (let i = 0; i < 40; i++) { const a = Math.random() * 6.28, r = 1.2 + Math.random() * 3, x = PLACES[0][0] + Math.cos(a) * r, z = PLACES[0][1] + Math.sin(a) * r; if (free(x, z) && gap(x, z) > .6 && !crossed(PLACES[0][0], PLACES[0][1], x, z)) { me.x = x; me.z = z; me.y = level(x, z); return; } } } }); // so that not everyone starts on the same spot
 flow.join(drive, () => team.state() === 'on');
 /** To the start of a race, n: which of the places there; or p: to where one was */
 function putRacer(p, n) {
-  noteUntil = 1; tumble.stop(); if (map.isOpen()) map.hide(); if (heli.on()) heli.exit(true); drive.exit(true); if (fly) setFly(false); speed = 0; vel.set(0, 0, 0); pitch = -.04; shownX = 1e9; dirty = true;
+  noteUntil = 1; watch.stop(true); tumble.stop(); if (map.isOpen()) map.hide(); if (heli.on()) heli.exit(true); drive.exit(true); if (fly) setFly(false); speed = 0; vel.set(0, 0, 0); pitch = -.04; shownX = 1e9; dirty = true;
   if (p) { me.set(...p); push(me); me.y = level(me.x, me.z); return; } const [x0, z0, a] = START; me.set(x0, 0, z0); yaw = face = a;
   for (let r = 0, k = 0; r < 14; r += 1.3) for (let i = 0, m = r ? Math.floor(r * 4.8) : 1; i < m; i++) { const b = i / m * 6.2832, x = x0 + Math.cos(b) * r, z = z0 + Math.sin(b) * r; if (free(x, z) && gap(x, z) > .5 && !crossed(x0, z0, x, z) && k++ === n) { me.x = x; me.z = z; r = 99; break; } }
   push(me); me.y = level(me.x, me.z);
 }
-races = makeRaces({ scene, level, team: () => team, say, put: putRacer, home: () => { if (heli.on()) heli.exit(true); drive.exit(true); team.home(); }, tip: () => { noteUntil ||= 1; }, here: () => [me.x, me.y, me.z], begin, pause: () => { for (const k in keys) keys[k] = false; playing = false; $('start').hidden = true; if (document.pointerLockElement) document.exitPointerLock(); }, beep: (f, s) => sound.beep(f, s) });
+watch = makeWatch({ me, camera, body, H, team: () => team, races: () => races, say, face: () => face, yaw: a => a === undefined ? yaw : yaw = a, pitch: a => a === undefined ? pitch : pitch = a, idle: () => (performance.now() - lookedAt) / 1000, tip: () => { noteUntil ||= 1; },
+  wall: (x, z) => (grid.get(key(x, z)) || []).some(o => { if (!o.tall) return false; const q = nearest(o, x, z); return Math.hypot(x - q[0], z - q[1]) < .3; }), moved: () => { shownX = 1e9; dirty = true; for (const k in keys) keys[k] = false; },
+  seated: () => !!drive.current(), busy: () => heli.on() ? 'Land and get out first' : tumble.on() ? 'Get up first' : drive.current() && Math.abs(drive.state.f) > 1 ? 'Stop first, then Q to watch' : '', out: () => { if (fly) setFly(false); drive.exit(true); speed = 0; vel.set(0, 0, 0); } });
+races = makeRaces({ watch: () => watch, scene, level, team: () => team, say, put: putRacer, home: () => { if (heli.on()) heli.exit(true); drive.exit(true); team.home(); }, tip: () => { noteUntil ||= 1; }, here: () => [me.x, me.y, me.z], begin, pause: () => { for (const k in keys) keys[k] = false; playing = false; $('start').hidden = true; if (document.pointerLockElement) document.exitPointerLock(); }, beep: (f, s) => sound.beep(f, s) });
 function openRace() { if (!ready || !player.open) return; if (map.isOpen()) map.hide(); team.start(); races.show(); }
 onRights(() => { if (fly && !may('fly')) { setFly(false); if (fly) { go(0); setFly(false); } } if (!noteUntil) noteUntil = 1; }); // taken back in the air: down to the street
 /** Everybody in the picture: oneself, the other players and the people in the streets */
 let broken = false;
 function figures(now, dt) { camera.updateMatrixWorld(); actors.begin(); try { showMe(dt, { drive, seated: team.seated, face, speed: going, look: [yaw, pitch], fall: tumble.on() ? [tumble.at(), tumble.face()] : null }); team.after(now, dt); flow.people(dt); people.step(dt); } catch (e) { if (!broken) console.error('figures', e); broken = true; } actors.end(); } // a fault in a figure must never stop the picture
-let last = performance.now(), tick = 0, turn = 0, gearShown = '';
+let last = performance.now(), clockNow = last, tick = 0, turn = 0, gearShown = '';
 sun.shadow.autoUpdate = false; let due = false; const draw = () => { if (!(turn++ & 1)) due = true; if (pov.fresh() || (due && !sunFar.shadow.needsUpdate && !above.shadow.needsUpdate)) { sun.shadow.needsUpdate = true; due = false; } lean.look(); ahead.before(); hidden.before(); renderer.render(scene, camera); hidden.after(); ahead.after(); }; // the sun's nearby shadows are redrawn every second frame, but not together with one of the wide ones
 function loop(now) {
-  requestAnimationFrame(loop); races.step(now); const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; if (noteUntil && now > noteUntil) { noteUntil = 0; $('tip').textContent = fly ? FLYTIP : heli.on() ? 'Space up, Shift down, W S A D fly, land and press E to get out' : drive.current() ? drive.seat() ? 'C to change seats, E to get out' : 'E to get out' : races.racing() ? 'E to get in or on a vehicle, R to give up' : `R for a race, ${may('fly') ? 'F to fly, ' : ''}V for first person, M for the map`.replace('first', third ? 'first' : 'third'); } if (map.isOpen()) { sound.step(dt); return; } clock.value += dt; team.before(now, dt); flow.step(now, dt); step(dt); figures(now, dt); draw(); sound.step(dt);
+  requestAnimationFrame(loop); clockNow = now; races.step(now); const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; if (noteUntil && now > noteUntil) { noteUntil = 0; $('tip').textContent = fly ? FLYTIP : heli.on() ? 'Space up, Shift down, W S A D fly, land and press E to get out' : drive.current() ? drive.seat() ? 'C to change seats, E to get out' : 'E to get out' : watch.on() ? 'Mouse to look around, R for the list' : races.racing() ? 'E to get in or on a vehicle, R to give up' : `R for a race, ${may('fly') ? 'F to fly, ' : ''}V for first person, M for the map`.replace('first', third ? 'first' : 'third'); } if (map.isOpen()) { sound.step(dt); return; } clock.value += dt; team.before(now, dt); flow.step(now, dt); step(dt); figures(now, dt); draw(); sound.step(dt);
   if (raw < .5) fps += (1 / Math.max(raw, .001) - fps) * .04;
   if (drive.current()) { $('speed').firstChild.data = drive.speed(); const n = drive.gear(); if (n !== gearShown) $('gear').textContent = gearShown = n; }
   if (tick % 5 === 0) heli.signs(fly || !!drive.current() || !!drive.closest());
@@ -549,5 +553,5 @@ show(3, 1); show(4, .1, 'last step, a few seconds'); msg.textContent = 'Almost r
 setTime(); step(.016); figures(performance.now(), .016); await renderer.compileAsync(scene, camera); show(4, .6); await breathe(0); draw(); draw(); // the first picture sends everything nearby to the graphics chip
 ready = true; done();
 refine(f => loadFile(`vehicles/${f}`), left => { let best = null, d = 1e9; for (const o of drive.all) if (o.real && left.includes(o.real.m)) { const q = Math.hypot(o.x - me.x, o.z - me.z); if (q < d) { d = q; best = o.real.m; } } return best; }, breathe); // the finest version of each vehicle, the nearest first, while one already plays
-window.game = { races, putRacer, flow, gap, hidden, tumble, fx, actors, figures, team, people, drive, heli, pov, swapView, sound, map, openMap, jumpTo, me, H, level, allowed, onRoad, setFly, camera, flying: () => fly, go, keys, step, push, grid, renderer, scene, sunset: b => { sunset = b; setTime(); }, view: b => third = b, aim: (y, p = -.04) => { yaw = face = y; pitch = p; }, play: b => { playing = b; $('start').hidden = b; }, stats: () => ({ fps: Math.round(fps), ratio, tris: renderer.info.render.triangles, calls: renderer.info.render.calls }), draw };
+window.game = { watch, races, putRacer, flow, gap, hidden, tumble, fx, actors, figures, team, people, drive, heli, pov, swapView, sound, map, openMap, jumpTo, me, H, level, allowed, onRoad, setFly, camera, flying: () => fly, go, keys, step, push, grid, renderer, scene, sunset: b => { sunset = b; setTime(); }, view: b => third = b, aim: (y, p = -.04) => { yaw = face = y; pitch = p; }, play: b => { playing = b; $('start').hidden = b; }, stats: () => ({ fps: Math.round(fps), ratio, tris: renderer.info.render.triangles, calls: renderer.info.render.calls }), draw };
 requestAnimationFrame(loop);

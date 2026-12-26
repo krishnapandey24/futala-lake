@@ -1,8 +1,8 @@
 // The players: which body each one has, how it moves on foot and sits in a vehicle, and the names over the heads. The bodies themselves are in characters.js.
 import * as THREE from 'three';
-import { mount, ride, seatFrame } from './riding.js?007f6083';
-import { posture } from './tumble.js?007f6083';
-import { LOOKS } from './protocol.js?007f6083';
+import { mount, ride, seatFrame } from './riding.js?876d625d';
+import { posture } from './tumble.js?876d625d';
+import { LOOKS } from './protocol.js?876d625d';
 const PLAYERS = LOOKS.slice(0, 8), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 /** The body chosen with the account, otherwise by the name: the same name always has the same body, on every computer */
 export const bodyOf = (id, look) => { if (LOOKS.includes(look)) return look; let h = 5; for (const c of id || '') h = (h * 33 + c.charCodeAt(0)) >>> 0; return id ? PLAYERS[h % PLAYERS.length] : 'hoodie'; };

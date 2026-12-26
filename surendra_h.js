@@ -1,9 +1,9 @@
 // Surendragarh main street, east side of the south end, stops 19.5 to 27. See surendra_a.js for how to read it.
 // Corners were measured from two cameras each (east and north in metres of the map). The shops stand .3 to 1 m above the road: ramps.
-import { fillRect } from './exact.js?007f6083';
-import { makeView } from './trace.js?007f6083';
-import { board, patch, dot, figure, goods } from './surendra_a.js?007f6083';
-import { kit } from './surendra_e.js?007f6083';
+import { fillRect } from './exact.js?876d625d';
+import { makeView } from './trace.js?876d625d';
+import { board, patch, dot, figure, goods } from './surendra_a.js?876d625d';
+import { kit } from './surendra_e.js?876d625d';
 
 const CAM = { 27: [21.1696473, 79.0485701], 265: [21.1695567, 79.0485709], 26: [21.1694642, 79.048586], 25: [21.1693747, 79.0485748], 24: [21.1692851, 79.0485656], 235: [21.1691963, 79.0485597], 23: [21.1691024, 79.0485511], 225: [21.1690135, 79.0485349], 22: [21.1689239, 79.0485108], 215: [21.1688355, 79.0484897], 21: [21.1687466, 79.0484611], 205: [21.168662, 79.0484344], 20: [21.1685796, 79.0484035], 195: [21.1684406, 79.0484373] };
 const HEAD = { 27: 85, 265: 87, 26: 88, 25: 92, 24: 95, 235: 100, 23: 100, 225: 102, 22: 102, 215: 105, 21: 105, 205: 105, 20: 100, 195: 85 };
@@ -347,7 +347,7 @@ export function surendraH(front, { rnd, between, ground }) {
     f.solid([[a, .05], [b, .05], [b, D], [a, D]]); { const p = [[368.6, 1937.45], [377, 1935.6], [377, 1940.4]].map(q => f.loc(q)); f.face('damp', 'A8A498', [[p[0][0], -.9, p[0][1]], [p[1][0], -.9, p[1][1]], [p[1][0], zc, p[1][1]], [p[0][0], zc, p[0][1]]]); f.slab('concrete', '7A766C', [[a, -.3], [b, -.3], p[1], p[2]], zc + .1, zc + .22); }
   }
   { // ---- dark cow at the counter
-    const g = V(22).plane(5), q = spot(22, 712, 640), [u, d] = g.f.loc(q), v = stand(q, 102 + 90 - 180 - 6); void u; void d; void v; const h = T(22, [q[0], q[1] + 2], [q[0] - .2, q[1] - 2], 700), c = '3A2A26'; h.beast(700, 646, 2.05, Math.PI + .1, c, { legs: '33241F', long: .92, tail: .5, fat: 1.25 }); const [x, y] = h.on(700, 646), w = h.f.turned(x, y, Math.PI + .1); for (const s of [-1, 1]) w.rod('plain', '8A7A68', [[.92, 1.42, s * .1], [.94, 1.56, s * .2], [1.02, 1.68, s * .17]], [.03, .022, .008], 6); w.rod('plain', 'C8562E', [[.72, 1.3, -.12], [.78, 1.2, 0], [.72, 1.3, .12]], .015, 5); g.f.solid([]);
+    const g = V(22).plane(5), q = spot(22, 712, 640), [u, d] = g.f.loc(q), v = stand(q, 102 + 90 - 180 - 6); void u; void d; void v; const h = T(22, [q[0], q[1] + 2], [q[0] - .2, q[1] - 2], 700), c = '3A2A26'; h.beast(700, 646, 2.05, Math.PI + .1, c, { legs: '33241F', long: .92, tail: .5, fat: 1.25 }); const [x, y] = h.on(700, 646), w = h.f.turned(x, y, Math.PI + .1); for (const s of [-1, 1]) w.rod('plain', '8A7A68', [[.92, 1.42, s * .1], [.94, 1.56, s * .2], [1.02, 1.68, s * .17]], [.03, .022, .008], 6); w.rod('plain', 'C8562E', [[.72, 1.3, -.12], [.78, 1.2, 0], [.72, 1.3, .12]], .015, 5);
   }
   { // ---- gate covered with green cloth, overgrown behind it, girl on the ground
     const P = [368.3, 1937.35], Q = [367, 1933.5], g = T(22, P, Q, 900), f = g.f, a = g.U(764), m = g.U(959), b = g.U(1084), G = '1E7058'; for (const [u0, u1, y0, y1] of [[a, m - .03, 415, 566], [m + .03, b, 400, 568]]) { const n = Math.round((u1 - u0) / .16), z0 = g.Z(y1), z1 = g.Z(y0), dd = i => .035 * Math.sin(i * 1.9) + .02 * Math.sin(i * 4.7); for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) { const p = (i, j) => [u0 + (u1 - u0) * i / n, z0 + (z1 - z0) * j / 3 + (j === 0 ? .03 * Math.sin(i * 1.3) : 0), dd(i) * (1 - j / 4) + .05]; f.face('plain', ['1E7058', '237A60', '1A664F', '20745B'][(i * 3 + j) % 4], [p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j + 1)]); } f.rod('plain', '4A3A32', [[u0, z1 - .02, 0], [u1, z1 - .02, 0]], .025, 5).rod('plain', '6A3A2A', [[u0, z0 + .06, .01], [u1, z0 + .06, .01]], .03, 5); for (const u of [u0, u1]) f.rod('plain', '4A3A32', [[u, z0 - .1, 0], [u, z1, 0]], .03, 5); } void G; g.quad('room', '14100E', [908, 492, 918, 524], .1).box('plain', '2A2420', [956, 470, 966, 505], .05, .12); f.block(a, b, -.1, .1);

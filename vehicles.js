@@ -36,8 +36,8 @@ export const MODELS = [
   { file: 'hunter', name: 'Royal Enfield Hunter 350', of: 'scooter', share: 0, colours: [0x17305e, BLACK, 0x5d6468, 0x6b1a17], k: { ...BIKE, size: [1.0, .34], top: kmh(114), acc: 3.0, grip: 6.1, seat: [-.27, .80, 0], eye: [-.1, 1.54, 0] } },
   { file: 'auto', name: 'auto rickshaw', of: 'auto', share: 1, colours: [WHITE], k: { open: true, rear: true, tall: .6, soft: 1.5, size: [1.28, .66], top: 15, acc: 1.6, brake: 5.5, back: 2.5, lock: .7, grip: 6, seat: [.28, .70, 0], eye: [.42, 1.36, 0], cam: [5.2, 1.7], glass: .14 } },
 ];
-import { LARGE } from './large.js?007f6083'; // where a large truck or a bus has room
-import { KNOWN } from './known.js?007f6083'; // vehicles whose model and colour are written down from Street View
+import { LARGE } from './large.js?876d625d'; // where a large truck or a bus has room
+import { KNOWN } from './known.js?876d625d'; // vehicles whose model and colour are written down from Street View
 const LETTER = { W: WHITE, K: BLACK, S: SILVER, R: RED, Y: 0xd9a514, O: 0xc4661a, B: 0x1f4f9a, C: 0xd8cfae };
 const STEER = { splendor: [[.905, .855], [-.301, .555]], shine: [[.945, .945], [-.31, .642]], activa: [[.90, .95], [-.36, .72]], pulsar: [[1.064, .717], [-.53, 1]], bullet: [[1.03, .845], [-.452, .892]], fz: [[1.051, .81], [-.414, .910]], hunter: [[1.063, .838], [-.435, .900]] }; // steering axis on the photo: a point and the direction
 

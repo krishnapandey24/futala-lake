@@ -4,7 +4,7 @@ A walkable 3D model of Futala Lake, Seminary Hills Road, Futala Road with the Te
 
 **Play: https://krishnapandey24.github.io/futala-lake/** (computer with keyboard and mouse; a username and password are needed)
 
-**Race:** R opens a race from Futala Lake to one of five places in the city, alone or together. No track and no map: run or take any vehicle, whoever arrives first wins.
+**Race:** R opens a race from Futala Lake to one of five places in the city, alone or together. No track and no map: run or take any vehicle, whoever arrives first wins. After arriving, Q watches those still racing, A and D change between them.
 
 W A S D to walk, Shift to run, F to fly, M for the map, T for sunset, V for first person. Walk up to a vehicle and press E to drive it or to ride along, C to change seats, H for the horn, N for sound on or off. The Mi-8 helicopter by the lake can be flown too: E to get in, Space up, Shift down. Up to 10 people play in the same world.
 
